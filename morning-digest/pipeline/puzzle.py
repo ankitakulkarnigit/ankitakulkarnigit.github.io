@@ -155,7 +155,7 @@ def build_crossword(words, seed: int, max_words: int = 8, tries: int = 300):
     return {"width": w, "height": h, "grid": rows_out, "entries": entries}, [p[0] for p in placed]
 
 
-def scramble_set(words, used, seed: int, n: int = 5):
+def scramble_set(words, used, seed: int, n: int = 2):
     """Words for the daily letter shuffle: prefer ones the crossword didn't use."""
     rng = random.Random(seed + 7)
     pool = [p for p in clean_words(words) if p[0] not in used and 4 <= len(p[0]) <= 8]
