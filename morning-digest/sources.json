@@ -1,0 +1,19 @@
+{
+  "topics": ["AI & Tech", "System Design", "Marketing & Ad Tech", "Careers", "Health & Wellbeing", "Mindset & Growth"],
+  "sources": [
+    {"name": "Marketing Brew · Data & Tech", "type": "marketingbrew_topic", "url": "https://www.marketingbrew.com/topic/data-tech", "home": "https://www.marketingbrew.com/topic/data-tech", "topic": "Marketing & Ad Tech"},
+    {"name": "Career Brew", "type": "rss", "url": "https://careerbrew.substack.com/feed", "home": "https://careerbrew.substack.com/", "topic": "Careers"},
+    {"name": "ByteByteGo", "type": "rss", "url": "https://blog.bytebytego.com/feed", "home": "https://blog.bytebytego.com/", "topic": "System Design"},
+    {"name": "Dr Karan's Weekly Dose", "type": "kit", "url": "https://drkaran.kit.com/", "home": "https://drkaran.kit.com/", "topic": "Health & Wellbeing"},
+    {"name": "The Mindset", "type": "rss", "url": "https://tmindset.substack.com/feed", "home": "https://tmindset.substack.com/", "topic": "Mindset & Growth"},
+    {"name": "Yudi J", "type": "kit", "url": "https://yudij.kit.com/", "home": "https://yudij.kit.com/", "topic": "Mindset & Growth"}
+  ],
+  "settings": {
+    "max_age_days": 7,
+    "max_items_per_source": 5,
+    "model": "claude-opus-5-5",
+    "skip_keywords": ["black friday", "cyber monday", "% off", "coupon", "promo code",
+      "discount code", "limited time offer", "biggest sale", "sale ends", "sale is live",
+      "sale is now live", "last chance", "last call", "flash sale"]
+  }
+}

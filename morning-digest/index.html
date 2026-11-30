@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Digest · Ankita Kulkarni</title>
+<meta name="description" content="A personal morning digest: newsletters summarized by Claude, grouped by topic, with a daily Gita verse and two small word games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script>
+  // Apply the saved theme before the page paints.
+  try { var t = localStorage.getItem("digest-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble"><feTurbulence baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  </svg>
+
+  <nav class="bar" aria-label="Digest">
+    <div class="bar-in">
+      <a class="brand" href="#today">Morning Digest</a>
+      <ul class="tabs">
+        <li><a href="#today" data-tab="today">Today</a></li>
+        <li><a href="#play" data-tab="play">Play</a></li>
+        <li><a href="#saved" data-tab="saved">Saved</a></li>
+        <li><a href="#sources" data-tab="sources">Sources</a></li>
+        <li><a href="#you" data-tab="you">You</a></li>
+      </ul>
+      <button class="theme-btn sketch" id="themeBtn" type="button" aria-label="Switch light or dark" title="Switch light / dark">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><g filter="url(#wobble)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="13" r="5"/><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5 5l2 2M19 19l2 2M5 21l2-2M19 7l2-2"/></g></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="wrap" id="app" tabindex="-1">
+    <p class="loading">Brewing your digest…</p>
+  </main>
+
+  <footer class="foot wrap">
+    <svg class="divider" viewBox="0 0 560 40" aria-hidden="true"><path filter="url(#wobble)" d="M4 20 C 90 0, 160 40, 280 20 S 470 0, 556 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/></svg>
+    <p id="buildNote"></p>
+    <p>Built by <a href="../">Ankita Kulkarni</a> · <a href="https://github.com/ankitakulkarnigit/ankitakulkarnigit.github.io/tree/master/morning-digest">How it works</a> · Your preferences stay in this browser.</p>
+  </footer>
+
+<script src="app.js"></script>
+</body>
+</html>

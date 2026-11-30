@@ -1,0 +1,341 @@
+{
+ "generated_at": "2026-11-30T22:20:00+00:00",
+ "model": "claude-opus-5-5",
+ "topics": [
+  "AI & Tech",
+  "System Design",
+  "Marketing & Ad Tech",
+  "Careers",
+  "Health & Wellbeing",
+  "Mindset & Growth"
+ ],
+ "sources": [
+  {
+   "name": "Marketing Brew · Data & Tech",
+   "home": "https://www.marketingbrew.com/topic/data-tech",
+   "topic": "Marketing & Ad Tech",
+   "count": 1
+  },
+  {
+   "name": "Career Brew",
+   "home": "https://careerbrew.substack.com/",
+   "topic": "Careers",
+   "count": 3
+  },
+  {
+   "name": "ByteByteGo",
+   "home": "https://blog.bytebytego.com/",
+   "topic": "System Design",
+   "count": 2
+  },
+  {
+   "name": "Dr Karan's Weekly Dose",
+   "home": "https://drkaran.kit.com/",
+   "topic": "Health & Wellbeing",
+   "count": 2
+  },
+  {
+   "name": "The Mindset",
+   "home": "https://tmindset.substack.com/",
+   "topic": "Mindset & Growth",
+   "count": 4
+  },
+  {
+   "name": "Yudi J",
+   "home": "https://yudij.kit.com/",
+   "topic": "Mindset & Growth",
+   "count": 1
+  }
+ ],
+ "items": [
+  {
+   "id": "https://careerbrew.substack.com/p/career-brew-30th-nov-51-hottest-early",
+   "source": "Career Brew",
+   "title": "🔴 Career Brew (🎓☕) - 30th Nov - 51 Hottest Early to Mid Career Jobs - Do Not Miss",
+   "url": "https://careerbrew.substack.com/p/career-brew-30th-nov-51-hottest-early",
+   "published": "2026-11-30T12:00:00+00:00",
+   "author": null,
+   "minutes": 3,
+   "summary": "Career Brew's November 30 newsletter lists 51 early- to mid-career US job openings across AI/ML, analyst, product management, internship, software and data roles. The top-paying listings are Clera's Founding AI/ML Engineer at up to $400,000 a year and GitHub's Senior Product Manager at up to $339,000. Other notable openings include JPMorgan Chase's AI ML Lead at up to $235,000 and Google's YouTube GenAI Software Engineer III at up to $210,000.",
+   "topics": [
+    "Careers"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://blog.bytebytego.com/p/airbnbs-same-day-bug-fix-pipeline",
+   "source": "ByteByteGo",
+   "title": "Airbnb’s Same-Day Bug Fix Pipeline for Prod LLMs",
+   "url": "https://blog.bytebytego.com/p/airbnbs-same-day-bug-fix-pipeline",
+   "published": "2026-11-30T12:00:00+00:00",
+   "author": null,
+   "minutes": 11,
+   "summary": "Airbnb cut LLM bug fixes to a same-day loop by caching reference answers and judge scores per sample, making evaluations reproducible when judge noise of about 1% rivaled the 1 to 3% gains being measured. Narrow issues are fixed with small LoRA \"micro adapters\" that train in under an hour on one GPU. Each patch must pass expert-domain regression checks and canary deployment with automatic rollback.",
+   "topics": [
+    "System Design"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://drkaran.kit.com/posts/predicting-heart-attacks-30-years-ahead",
+   "source": "Dr Karan's Weekly Dose",
+   "title": "🔮 Predicting Heart Attacks 30 Years Ahead",
+   "url": "https://drkaran.kit.com/posts/predicting-heart-attacks-30-years-ahead",
+   "published": "2026-11-30T12:00:00+00:00",
+   "author": null,
+   "minutes": 8,
+   "summary": "Warning signs of heart attacks and strokes can show up decades early, according to a study pooling four long-running cohorts. Women who later had a cardiovascular event averaged 121 vs 117 mmHg systolic blood pressure 30 years beforehand, and inflammation marker CRP also differed decades ahead. Dr Karan advises people in their 30s and 40s to check blood pressure and cholesterol regularly and get 150 minutes of weekly exercise.",
+   "topics": [
+    "Health & Wellbeing"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://tmindset.substack.com/p/the-loop-keeping-you-stuck-tony-robbins",
+   "source": "The Mindset",
+   "title": "The Loop Keeping You Stuck: Tony Robbins on MasterClass",
+   "url": "https://tmindset.substack.com/p/the-loop-keeping-you-stuck-tony-robbins",
+   "published": "2026-11-29T12:00:00+00:00",
+   "author": null,
+   "minutes": 4,
+   "summary": "When you're stuck, the fix may be breaking a repeating loop rather than pushing harder, says Tony Robbins in this MasterClass-sponsored issue. Robbins helped Andre Agassi climb from No. 24 to No. 2 by 1994 by shifting his focus from what was going wrong. His advice is to name the loop, stand up and take three slow breaths, then ask what you can finish in 15 minutes.",
+   "topics": [
+    "Mindset & Growth"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://tmindset.substack.com/p/weekend-q-and-a-sessions-im-always",
+   "source": "The Mindset",
+   "title": "Weekend Q&A Sessions: I’m Always-On",
+   "url": "https://tmindset.substack.com/p/weekend-q-and-a-sessions-im-always",
+   "published": "2026-11-28T12:00:00+00:00",
+   "author": null,
+   "minutes": 5,
+   "summary": "If you feel like you're always working, give each workday a fixed start, a hard or easy work period, and a fixed end time, even when work is unfinished, like athletes balancing hard and easy training days. Before stopping, note what moved forward, what's still open, the next specific action and when you'll return, then close the laptop. If interest doesn't return, delay, reduce, delegate or stop some commitments.",
+   "topics": [
+    "Mindset & Growth"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://drkaran.kit.com/posts/what-i-have-to-say-about-supplementing",
+   "source": "Dr Karan's Weekly Dose",
+   "title": "What I have to say about supplementing",
+   "url": "https://drkaran.kit.com/posts/what-i-have-to-say-about-supplementing",
+   "published": "2026-11-27T12:00:00+00:00",
+   "author": null,
+   "minutes": 4,
+   "summary": "Dr. Karan, founder of LOAM, says gut health depends on feeding your microbiome fiber daily, and his LOAM supplement is meant for long-term use, though beans, lentils, oats, nuts, seeds, fruits and vegetables work too. He says there are no clinical trials showing LOAM treats SIBO or H. pylori, and sensitive guts should start low and go slow. The post also promotes a Black Friday sale.",
+   "topics": [
+    "Health & Wellbeing"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://tmindset.substack.com/p/redesign-ai-work-so-your-skills-grow",
+   "source": "The Mindset",
+   "title": "Redesign AI Work So Your Skills Grow With It",
+   "url": "https://tmindset.substack.com/p/redesign-ai-work-so-your-skills-grow",
+   "published": "2026-11-26T12:00:00+00:00",
+   "author": null,
+   "minutes": 1,
+   "summary": "To keep your skills growing while using AI, deliberately keep some of the struggle yourself rather than letting AI draft everything you then tidy and ship. The Mindset's free Notion \"Tension Practice kit\" walks you through running one real task this week. By Friday you pick one skill to keep doing yourself, using AI as a sparring partner so you can explain your reasoning when a client asks why.",
+   "topics": [
+    "Mindset & Growth"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://blog.bytebytego.com/p/the-life-of-a-database-row-what-really",
+   "source": "ByteByteGo",
+   "title": "The Life of a Database Row: What Really Happens Behind the Scenes",
+   "url": "https://blog.bytebytego.com/p/the-life-of-a-database-row-what-really",
+   "published": "2026-11-26T12:00:00+00:00",
+   "author": null,
+   "minutes": 1,
+   "summary": "A simple INSERT, UPDATE, or DELETE can trigger work across memory, transaction logs, indexes, older row versions, background cleanup, and even other machines. That is why a committed row may still be waiting for its data page to reach disk, and a deleted row can keep taking up storage. The ByteByteGo piece traces a row's life through write-ahead logging, vacuum and compaction, and replication.",
+   "topics": [
+    "System Design"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://careerbrew.substack.com/p/career-brew-25th-nov-57-hottest-early",
+   "source": "Career Brew",
+   "title": "🔴 Career Brew (🎓☕) - 25th Nov - 57 Hottest Early to Mid Career Jobs - Do Not Miss",
+   "url": "https://careerbrew.substack.com/p/career-brew-25th-nov-57-hottest-early",
+   "published": "2026-11-25T12:00:00+00:00",
+   "author": null,
+   "minutes": 3,
+   "summary": "Career Brew's November 25 list rounds up 57 early- to mid-career US job openings across AI/ML, analyst, product management, internship, software and data roles. Top-paying picks include Together AI's Forward Deployed Engineer at up to $300,000, Google's Senior Product Manager at up to $278,000 and JPMorgan Chase's Applied AI ML Lead at up to $260,000. Internships include Microsoft's quantum research intern at up to $13,480 a month.",
+   "topics": [
+    "Careers"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://www.marketingbrew.com/stories/tech-ad-spend-growth-ai-industry-slowdown",
+   "source": "Marketing Brew · Data & Tech",
+   "title": "Tech ad spend continues to grow, but AI industry worries could usher in a slowdown: report",
+   "url": "https://www.marketingbrew.com/stories/tech-ad-spend-growth-ai-industry-slowdown",
+   "published": "2026-11-25T12:00:00+00:00",
+   "author": null,
+   "minutes": 3,
+   "summary": "US tech ad spending is projected to grow 8% year over year in Q4, down from 13% growth in Q1 through Q3, which totaled $10.6 billion, according to ad intelligence firm Guideline. Software drove much of the gain, rising 36%. Guideline's Sean Wright warns that investor jitters and slowing AI adoption could prompt cost cuts that hit ad budgets.",
+   "topics": [
+    "Marketing & Ad Tech"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://careerbrew.substack.com/p/career-brew-24th-nov-54-hottest-early",
+   "source": "Career Brew",
+   "title": "🔴 Career Brew (🎓☕) - 24th Nov - 54 Hottest Early to Mid Career Jobs - Do Not Miss",
+   "url": "https://careerbrew.substack.com/p/career-brew-24th-nov-54-hottest-early",
+   "published": "2026-11-24T12:00:00+00:00",
+   "author": null,
+   "minutes": 2,
+   "summary": "Career Brew's November 24 newsletter lists 54 early- to mid-career US job openings across software, data, analyst, management and internship roles. Top-paying software roles include Meta's iOS Software Engineer at up to $257,000 a year and Stripe's Core Technology engineer at up to $235,200. Microsoft's research internships in deep learning and quantum applications pay up to $13,480 a month.",
+   "topics": [
+    "Careers"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://tmindset.substack.com/p/when-the-work-moves-but-you-arent",
+   "source": "The Mindset",
+   "title": "When the Work Moves But You Aren’t",
+   "url": "https://tmindset.substack.com/p/when-the-work-moves-but-you-arent",
+   "published": "2026-11-24T12:00:00+00:00",
+   "author": null,
+   "minutes": 1,
+   "summary": "Relying on AI can boost output while quietly eroding your own skills, so it's worth asking whether you could still do the work without the tool. One engineer with over 25 years of experience built a product entirely with AI and then felt \"hesitation in every move\" when editing code by hand. The Mindset is launching a two-week series on its \"Tension Principle\" for getting stronger, not just faster.",
+   "topics": [
+    "Mindset & Growth"
+   ],
+   "ai": true
+  },
+  {
+   "id": "https://yudij.kit.com/posts/5-jobs-still-sponsoring-h-1b-in-2026-for-f-1-and-opt-students",
+   "source": "Yudi J",
+   "title": "5 Jobs Still Sponsoring H-1B in 2026 for F-1 and OPT Students",
+   "url": "https://yudij.kit.com/posts/5-jobs-still-sponsoring-h-1b-in-2026-for-f-1-and-opt-students",
+   "published": "2026-11-23T12:00:00+00:00",
+   "author": null,
+   "minutes": 4,
+   "summary": "Despite a brutal market for F-1 and OPT students, five fields still sponsor H-1B visas because skilled talent is scarce: robotics, chip design, Cloud/DevOps/MLOps, supply chain and construction, and AI. AI pays the most, at $120K to $500K base, but competition is fierce, so hiring manager Yudi J urges building real projects now. Chip designers at Qualcomm, AMD, Intel and Nvidia earn about $90K to $250K.",
+   "topics": [
+    "Mindset & Growth"
+   ],
+   "ai": true
+  }
+ ],
+ "games": {
+  "date": "2026-11-30",
+  "from_news": false,
+  "crossword": {
+   "width": 9,
+   "height": 9,
+   "grid": [
+    "##FOCUS##",
+    "#M##O###L",
+    "MENTOR##A",
+    "#T##K#F#T",
+    "GRATITUDE",
+    "#I##E#N#N",
+    "#C####N#C",
+    "######E#Y",
+    "JOURNAL##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FOCUS",
+     "clue": "Deep work runs on this"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MENTOR",
+     "clue": "Guide who has walked the path before"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "GRATITUDE",
+     "clue": "Counting what already went right"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 8,
+     "col": 0,
+     "answer": "JOURNAL",
+     "clue": "Notebook for the day's reflections"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "COOKIE",
+     "clue": "Small browser file ad trackers love"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "METRIC",
+     "clue": "Number on a dashboard you watch"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 8,
+     "answer": "LATENCY",
+     "clue": "Delay a fast system tries to shave"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 6,
+     "answer": "FUNNEL",
+     "clue": "Marketing shape that narrows toward a sale"
+    }
+   ]
+  },
+  "shuffle": [
+   {
+    "answer": "QUEUE",
+    "clue": "Line where messages wait their turn"
+   },
+   {
+    "answer": "BRANCH",
+    "clue": "Parallel line of work in git"
+   },
+   {
+    "answer": "RESUME",
+    "clue": "One-page story of your career"
+   },
+   {
+    "answer": "REPLICA",
+    "clue": "Copy of a database kept in sync"
+   },
+   {
+    "answer": "SUNRISE",
+    "clue": "Moment the day's first light appears"
+   }
+  ]
+ }
+}

@@ -137,6 +137,14 @@ h2 span{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marke
 .cards .k{display:block;font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1;color:var(--orange)}
 .cards .v{display:block;font-weight:600;overflow-wrap:anywhere;margin-top:4px}
 
+.project{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(20px,3vw,32px)}
+.project .shot{display:block;border-radius:12px;border:2.5px solid var(--ink);overflow:hidden;transform:rotate(-1deg);background:var(--paper)}
+.project .shot img{display:block;width:100%;height:auto}
+.project h3{font-family:Caveat,cursive;font-weight:700;font-size:clamp(34px,4vw,42px);line-height:1;margin-bottom:8px}
+.project p{margin:0 0 14px}
+.project .tags{margin:4px 0 0}
+.project .actions{margin-top:20px}
+
 footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 footer .x{font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--orange)}
@@ -147,7 +155,7 @@ footer .x{font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--
   nav ul{order:2;width:100%;margin:0 -12px 6px}
 }
 @media (max-width:760px){
-  .hero .wrap,.about,.split{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.about,.split,.project{grid-template-columns:minmax(0,1fr)}
   .portrait{max-width:300px;grid-row:1}
   .jobs li{grid-template-columns:minmax(0,1fr)}
 }
@@ -176,6 +184,7 @@ try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#learning">Certifications &amp; writing</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -312,6 +321,32 @@ try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.
         </div>
       </li>
     </ul>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 560 40" aria-hidden="true"><path filter="url(#wobble)" d="M4 20 C 90 0, 160 40, 280 20 S 470 0, 556 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/></svg>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <h2><span>Projects</span></h2>
+    <!-- EDIT: copy an <article class="project sketch"> block to add a project -->
+    <article class="project sketch">
+      <a class="shot" href="morning-digest/" aria-label="Open Morning Digest">
+        <img src="morning-digest/preview.jpg" alt="Morning Digest: a greeting, a Bhagavad Gita verse, today's puzzles and topic filters above summarized newsletter posts" width="1200" height="780" loading="lazy">
+      </a>
+      <div>
+        <h3>Morning Digest</h3>
+        <p>My six favourite newsletters, read for me every morning. A daily GitHub Action fetches new posts, has Claude summarize and tag each one, and publishes a single page I can filter by topic, with a Bhagavad Gita verse to start the day and a mini crossword built from the day's news.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Python</li><li>Claude API</li><li>RSS</li><li>GitHub Actions</li><li>Vanilla JS</li>
+        </ul>
+        <div class="actions">
+          <a class="btn sketch primary" href="morning-digest/">Read today's digest</a>
+          <a class="btn sketch" href="https://github.com/ankitakulkarnigit/ankitakulkarnigit.github.io/tree/master/morning-digest">See the code</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
