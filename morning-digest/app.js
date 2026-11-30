@@ -7,6 +7,7 @@
 
   var REPO = "ankitakulkarnigit/ankitakulkarnigit.github.io";
   var SOURCES_EDIT_URL = "https://github.com/" + REPO + "/edit/master/morning-digest/sources.json";
+  var RUN_URL = "https://github.com/" + REPO + "/actions/workflows/pages.yml";
   var STORE_KEY = "morning-digest:v1";
   var app = document.getElementById("app");
   var DATA = null, GITA = null;
@@ -17,7 +18,7 @@
     name: "", topics: [], hiddenSources: [], hideRead: false,
     read: {}, saved: {}, keptVerses: [], lastVisit: null, visitDay: null, visitStamp: null,
     games: {}, streak: { last: null, count: 0, best: 0 }, pending: [], verseOffset: 0,
-    welcomed: false
+    welcomed: false, owner: false
   };
   var S = load();
 
@@ -120,7 +121,7 @@
 
     var html = '<p class="date">' + esc(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + "</p>" +
       "<h1>" + greeting() + '<span class="hl">' + name + "!</span></h1>" +
-      '<p class="lede">' + lede + "</p>";
+      '<p class="lede">' + lede + "</p>" + refreshNote();
 
     if (!S.welcomed) html += welcomeCard();
     html += gitaCard();
@@ -173,6 +174,24 @@
       '<button class="icon-btn" type="button" data-save aria-pressed="' + isSaved + '">' + (isSaved ? "★ Saved" : "☆ Save for later") + "</button>" +
       '<button class="icon-btn" type="button" data-read aria-pressed="' + isRead + '">' + (isRead ? "✓ Read" : "Mark as read") + "</button>" +
       "</div></article>";
+  }
+
+  // True when the last build happened before today (in the reader's time zone).
+  function isStale() {
+    var g = new Date(DATA.generated_at);
+    return g.getFullYear() + "-" + pad(g.getMonth() + 1) + "-" + pad(g.getDate()) !== today();
+  }
+
+  // The daily build runs on GitHub. Only someone with write access to the repo can start it,
+  // so the button links to GitHub's own "Run workflow" page and the site holds no token.
+  function refreshNote() {
+    if (!isStale()) return "";
+    var when = "Last updated " + ago(DATA.generated_at) + ".";
+    if (!S.owner) return '<p class="note" style="margin:.4rem 0 0">' + when + " Today's edition is on its way.</p>";
+    return '<div class="row" style="margin:.7rem 0 0"><span class="note">' + when + " Today's build hasn't run yet.</span>" +
+      '<a class="btn sketch small primary" href="' + RUN_URL + '" target="_blank" rel="noopener" id="refreshBtn">Refresh on GitHub ↻</a></div>' +
+      '<p class="note" id="refreshHelp" hidden style="margin:.3rem 0 0">On GitHub, click <b>Run workflow</b>, then <b>Run workflow</b> again. ' +
+      "The new digest is live in about 2 minutes. Reload this page then.</p>";
   }
 
   function welcomeCard() {
@@ -236,6 +255,8 @@
         save(); route();
       });
     });
+    var rb = $("#refreshBtn");
+    if (rb) rb.addEventListener("click", function () { $("#refreshHelp").hidden = false; });
     var hr = $("#hideRead");
     if (hr) hr.addEventListener("change", function () { S.hideRead = hr.checked; save(); route(); });
     $$("[data-verse-step]").forEach(function (b) {
@@ -407,6 +428,9 @@
       '<div class="row" style="margin-top:.6rem"><button class="btn sketch primary" type="submit">Save</button><span id="youMsg" class="note" role="status"></span></div></form>' +
       '<div class="sketch card alt"><p style="margin:0 0 .5rem"><span class="streak">🔥 ' + plural(g.count, "day") + "</span> puzzle streak · best " + plural(g.best || 0, "day") + "</p>" +
       '<p class="muted" style="margin:0">' + plural(Object.keys(S.read).length, "piece") + " read · " + plural(Object.keys(S.saved).length, "saved") + " · " + plural(S.keptVerses.length, "verse") + " kept</p></div>" +
+      '<div class="sketch card alt"><label style="display:flex;gap:.7rem;align-items:center;cursor:pointer;font-weight:600">' +
+      '<input class="switch" type="checkbox" id="ownerMode"' + (S.owner ? " checked" : "") + "> I run this digest</label>" +
+      '<p class="note" style="margin:.4rem 0 0">Shows a refresh button on days the morning build hasn\'t run yet. It opens the build on GitHub, which only the repo owner can start.</p></div>' +
       '<div class="sketch card"><p style="margin:0 0 .6rem;font-weight:600">Start fresh</p>' +
       '<div class="row"><button class="btn sketch small" type="button" data-clear="read">Clear reading history</button>' +
       '<button class="btn sketch small" type="button" data-clear="all">Reset everything</button></div></div>';
@@ -414,6 +438,7 @@
 
   afterRender.you = function () {
     var f = $("#you");
+    $("#ownerMode").addEventListener("change", function (e) { S.owner = e.target.checked; save(); });
     $$("[data-pick]", f).forEach(function (b) {
       b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
     });
