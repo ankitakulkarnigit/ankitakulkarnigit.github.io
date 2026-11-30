@@ -1,966 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ankita Kulkarni - Software Engineer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #6366f1;
-            --secondary: #8b5cf6;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --gray: #64748b;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: var(--dark);
-            color: var(--light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            padding: 1rem 5%;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-            cursor: pointer;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            padding: 2rem 5%;
-        }
-
-        .hero-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            opacity: 0.1;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            max-width: 1200px;
-            z-index: 1;
-            width: 100%;
-        }
-
-        .hero-text {
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-text .subtitle {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: var(--gray);
-            margin-bottom: 1rem;
-        }
-
-        .hero-text .description {
-            font-size: 1rem;
-            color: var(--gray);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
-        }
-
-        /* Code Window */
-        .code-window {
-            width: 100%;
-            background: rgba(20, 20, 31, 0.9);
-            border-radius: 16px;
-            padding: 1rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: fadeInRight 1s ease;
-        }
-
-        .window-header {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .window-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .dot-red { background: #ff5f56; }
-        .dot-yellow { background: #ffbd2e; }
-        .dot-green { background: #27c93f; }
-
-        .code-content {
-            font-family: 'Monaco', 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .code-line {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .line-number {
-            color: #4b5563;
-            user-select: none;
-        }
-
-        .keyword { color: #c678dd; }
-        .function { color: #61afef; }
-        .string { color: #98c379; }
-        .comment { color: #5c6370; font-style: italic; }
-
-        /* Section Styles */
-        section {
-            padding: 6rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-            scroll-margin-top: 100px;
-        }
-
-        section h2 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: 3rem;
-            text-align: center;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .about-text p {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .skill-tag {
-            padding: 0.5rem 1.5rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid var(--primary);
-            border-radius: 50px;
-            color: var(--primary);
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        /* Experience Section */
-        .experience-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 2.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .experience-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .experience-card h3 {
-            color: var(--light);
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-card .company {
-            color: var(--primary);
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-card .date {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-        }
-
-        .experience-card .description {
-            color: var(--gray);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
-            border-color: var(--primary);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            opacity: 0.9;
-        }
-
-        .project-info {
-            padding: 1.5rem;
-        }
-
-        .project-info h3 {
-            color: var(--light);
-            margin-bottom: 0.5rem;
-        }
-
-        .project-info p {
-            color: var(--gray);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Articles Section */
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .article-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            text-decoration: none;
-            display: block;
-        }
-
-        .article-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
-            border-color: var(--primary);
-        }
-
-        .article-header {
-            padding: 1.5rem;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .article-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--gray);
-            font-size: 0.85rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .article-header h3 {
-            color: var(--light);
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .article-body {
-            padding: 1.5rem;
-        }
-
-        .article-body p {
-            color: var(--gray);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        .read-more {
-            color: var(--primary);
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            transition: gap 0.3s ease;
-        }
-
-        .article-card:hover .read-more {
-            gap: 0.6rem;
-        }
-
-        /* Certificates Section */
-        .certificates-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .certificate-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .certificate-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .certificate-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .certificate-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .certificate-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .certificate-card h3 {
-            color: var(--light);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .certificate-issuer {
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .certificate-date {
-            color: var(--gray);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .certificate-link {
-            display: inline-block;
-            padding: 0.5rem 1.5rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid var(--primary);
-            border-radius: 20px;
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .certificate-link:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Contact Section */
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .contact-content p {
-            color: var(--gray);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50px;
-            color: var(--light);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .contact-link:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--gray);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            nav ul {
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 1rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankita Kulkarni</title>
+<meta name="description" content="Ankita Kulkarni, software engineer working on data platforms and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE: calm, confident, professional. Plenty of air.
+  IDEA: a data pipeline, quietly drawn: dots flowing into one clear point.
+  PICTURE: large round photo placeholder sitting on a soft flowing-line motif.
+  COLOUR and TYPE: sky field, white, deep ink, one orange accent; Outfit + Inter.
+  LAYOUT: colour band hero, then About, Experience, Contact in one column.
+
+  HOW TO EDIT: all text lives in the HTML below, marked with "EDIT" comments.
+  To change colours, change the values in :root just below.
+*/
+:root{
+  color-scheme:light dark;
+  --sky:light-dark(#4fb3e8,#1d4f73);      /* hero band */
+  --sky-soft:light-dark(#e8f5fc,#12283b); /* light tint used for tags */
+  --bg:light-dark(#ffffff,#0b1726);       /* page background */
+  --ink:light-dark(#10223a,#e9f1f8);      /* main text */
+  --muted:light-dark(#4a5b70,#a8b8c9);    /* secondary text */
+  --line:light-dark(#dde6ee,#22364b);     /* borders */
+  --accent:light-dark(#d8600c,#ff8a33);   /* links and highlights */
+  --hero-ink:light-dark(#10223a,#ffffff);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
+
+/* ---------- Top navigation ---------- */
+nav{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:1px solid rgb(0 0 0 / .06)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:60px}
+nav .brand{font-family:Outfit,sans-serif;font-weight:600;font-size:19px;color:var(--hero-ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:10px 12px;color:var(--hero-ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:8px}
+nav ul a:hover{background:rgb(255 255 255 / .25)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--sky);color:var(--hero-ink);padding:clamp(40px,7vw,96px) 0 clamp(48px,7vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6.5vw,68px);font-weight:600;letter-spacing:-.01em}
+.hero .role{font-size:clamp(19px,2.2vw,23px);font-weight:500;margin:14px 0 0}
+.hero .lede{max-width:34em;margin:18px 0 0;font-size:17px}
+.hero .where{margin:10px 0 0;font-size:15px;opacity:.85}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.ghost{border:2px solid var(--hero-ink);color:var(--hero-ink)}
+.btn:hover{transform:translateY(-1px)}
+
+/* Photo placeholder: replace the .photo div with <img class="photo" src="me.jpg" alt="Ankita Kulkarni"> */
+.portrait{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+.portrait svg.flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.photo{position:absolute;inset:14%;border-radius:50%;background:light-dark(#f4fafe,#16324a);border:6px solid light-dark(#ffffff,#2b5a80);box-shadow:0 18px 40px rgb(16 34 58 / .18);display:grid;place-items:center;object-fit:cover;width:72%;height:72%;color:var(--muted);text-align:center;font-size:14px}
+.photo span{display:block;font-family:Outfit,sans-serif;font-size:clamp(44px,7vw,72px);font-weight:600;color:var(--sky);line-height:1}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(48px,7vw,88px) 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,40px);font-weight:600;margin-bottom:24px}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.about p{margin:0 0 16px;max-width:38em}
+.values{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.values li{padding:18px 20px;border:1px solid var(--line);border-radius:14px}
+.values h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.values p{margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0}
+.tags li{background:var(--sky-soft);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+
+/* Experience timeline */
+.jobs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.jobs li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.jobs li:first-child{border-top:0;padding-top:0}
+.jobs .when{color:var(--muted);font-size:15px;white-space:nowrap;padding-top:2px}
+.jobs h3{font-size:20px;font-weight:600}
+.jobs .org{color:var(--muted);font-size:15px;margin:2px 0 8px}
+.jobs p{margin:0;max-width:40em}
+
+/* Certifications and writing */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0;padding-top:0}
+.list .t{font-weight:600}
+.list a.t{color:var(--ink);text-decoration-color:var(--accent)}
+.list a.t:hover{color:var(--accent)}
+.list .m{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.status{display:inline-block;background:var(--sky-soft);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:500;margin-left:6px;white-space:nowrap}
+.more{display:inline-block;margin-top:18px;font-weight:600}
+
+/* Contact */
+.contact{background:var(--sky-soft)}
+.contact .intro{max-width:36em;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.cards a{display:block;height:100%;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.cards a:hover{border-color:var(--accent)}
+.cards .k{display:block;font-size:14px;color:var(--muted)}
+.cards .v{display:block;font-weight:600;overflow-wrap:anywhere;margin-top:2px}
+
+footer{padding:28px 0;font-size:14px;color:var(--muted)}
+
+@media (max-width:760px){
+  .hero .wrap,.about{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:280px;grid-row:1}
+  .jobs li{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .flow .dot{animation:drift 7s ease-in-out infinite}
+  .flow .dot:nth-child(2n){animation-delay:-2.5s}
+  .flow .dot:nth-child(3n){animation-delay:-4.5s}
+  @keyframes drift{50%{transform:translate(4px,-6px)}}
+  .btn{transition:transform .15s}
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#articles">Articles</a></li>
-            <li><a href="#certificates">Certificates</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Hi! 👋 I'm Ankita Kulkarni</h1>
-                <p class="subtitle">Software Engineer at Barclays</p>
-                <p class="description">Passionate about building high-performance web applications with expertise in Machine Learning and Big Data. With 5+ years of experience designing scalable solutions.</p>
-                <a href="#projects" class="cta-button">View My Work</a>
-            </div>
-            <div class="code-window">
-                <div class="window-header">
-                    <div class="window-dot dot-red"></div>
-                    <div class="window-dot dot-yellow"></div>
-                    <div class="window-dot dot-green"></div>
-                </div>
-                <div class="code-content">
-                    <div class="code-line">
-                        <span class="line-number">1</span>
-                        <span><span class="keyword">class</span> <span class="function">SoftwareEngineer</span>:</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">2</span>
-                        <span>&nbsp;&nbsp;<span class="keyword">def</span> <span class="function">__init__</span>(self):</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">3</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;self.name = <span class="string">"Ankita"</span></span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">4</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;self.role = <span class="string">"SWE at Barclays"</span></span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">5</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;self.skills = [</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">6</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Machine Learning"</span>,</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">7</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Big Data"</span>,</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">8</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Web Development"</span></span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">9</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;]</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">10</span>
-                        <span></span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">11</span>
-                        <span>&nbsp;&nbsp;<span class="keyword">def</span> <span class="function">build_amazing_things</span>(self):</span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">12</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Let's create something great!</span></span>
-                    </div>
-                    <div class="code-line">
-                        <span class="line-number">13</span>
-                        <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"Innovation"</span></span>
-                    </div>
-                </div>
-            </div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Ankita Kulkarni</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#learning">Certifications &amp; writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <!-- EDIT: name, role and one-line intro -->
+      <h1>Ankita Kulkarni</h1>
+      <p class="role">Software Engineer · Data platforms &amp; machine learning</p>
+      <p class="lede">I build fast, reliable data pipelines and the machine learning that runs on top of them, so teams can trust their data and act on it.</p>
+      <p class="where">Software Engineer at Barclays · San Jose, California</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/kulkarniankita555/">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="portrait" aria-hidden="false">
+      <!-- Decorative flowing lines behind the photo -->
+      <svg class="flow" viewBox="0 0 400 400" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" style="color:light-dark(#ffffff,#4fb3e8)" opacity=".55">
+          <path d="M-20 90 C 90 60, 150 150, 200 200"/>
+          <path d="M-20 200 C 80 200, 140 200, 200 200"/>
+          <path d="M-20 310 C 90 340, 150 250, 200 200"/>
+          <path d="M200 200 C 260 150, 320 80, 420 70"/>
+          <path d="M200 200 C 270 250, 330 330, 420 340"/>
+        </g>
+        <g fill="currentColor" style="color:light-dark(#ffffff,#4fb3e8)">
+          <circle class="dot" cx="30" cy="80" r="5"/>
+          <circle class="dot" cx="20" cy="200" r="4"/>
+          <circle class="dot" cx="38" cy="318" r="6"/>
+          <circle class="dot" cx="370" cy="72" r="5"/>
+          <circle class="dot" cx="380" cy="334" r="4"/>
+        </g>
+        <circle cx="370" cy="72" r="9" fill="none" stroke="#ff7a1a" stroke-width="2"/>
+      </svg>
+      <!-- EDIT: replace this placeholder with your photo, e.g.
+           <img class="photo" src="ankita.jpg" alt="Ankita Kulkarni"> -->
+      <div class="photo" role="img" aria-label="Photo placeholder">
+        <div><span>AK</span>Your photo here</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <!-- EDIT: about paragraphs -->
+      <p>I'm a software engineer with more than five years of experience building high-performance web and data platforms. Today I work at Barclays, where I lead work on ingestion pipelines that process millions of transactions a day, and I've cut processing times in half by rethinking how legacy jobs run on Spark and Kafka.</p>
+      <p>Machine learning is the part of my work I get most excited about. I've built a recommendation engine prototype that reached 84% AUC, image-recognition tools that spot counterfeit trading cards, and production ML workflows on Airflow. Before that I built chatbots and healthcare proofs of concept at NTT Data in Pune.</p>
+      <p>I hold an M.S. in Computer Science from California State University, Fullerton, and a B.S. in Computer Science from the University of Pune. Outside work I write about data and ML on Medium and keep building side projects, from a habit tracker to an AI finance assistant.</p>
+      <!-- EDIT: skills -->
+      <ul class="tags" aria-label="Skills">
+        <li>Python</li><li>Spark</li><li>Kafka</li><li>AWS</li><li>Airflow</li>
+        <li>TensorFlow</li><li>scikit-learn</li><li>SQL</li><li>Angular</li><li>React</li><li>Docker &amp; Kubernetes</li>
+      </ul>
+    </div>
+
+    <!-- EDIT: what you care about -->
+    <ul class="values" aria-label="What I care about">
+      <li>
+        <h3>Impact you can measure</h3>
+        <p>I like work that shows up in the numbers: faster pipelines, fewer manual hours, better models.</p>
+      </li>
+      <li>
+        <h3>Always learning</h3>
+        <p>New languages, frameworks and certifications keep me sharp. Right now: advanced ML and AWS architecture.</p>
+      </li>
+      <li>
+        <h3>Sharing what I learn</h3>
+        <p>I write beginner-friendly articles on ML and data streaming, and enjoy leading and supporting my team.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <!-- EDIT: copy a <li> block to add a role -->
+    <ul class="jobs">
+      <li>
+        <div class="when">2023 – present</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="org">Barclays · San Jose, CA</p>
+          <p>Lead a team of four building a high-volume ingestion pipeline, cut a legacy job from 2.5 to 1.3 hours with Spark and Kafka, and prototyped an ML recommendation engine.</p>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <p>Hi! I'm a passionate Software Engineer at Barclays with expertise in building modern web applications. I love turning complex problems into simple, beautiful solutions.</p>
-                <p>With 5+ years of experience in the field, I've worked on diverse projects ranging from Machine Learning pipelines to Big Data processing systems and high-performance web applications.</p>
-                <div class="skills">
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">Machine Learning</span>
-                    <span class="skill-tag">Big Data</span>
-                    <span class="skill-tag">TensorFlow</span>
-                    <span class="skill-tag">Spark</span>
-                </div>
-            </div>
-            <div class="about-text">
-                <p>I believe in continuous learning and staying up-to-date with the latest technologies. My passion lies in software development, especially when it comes to Machine Learning and Big Data technologies.</p>
-                <p>I'm always exploring new languages and frameworks to deliver high-quality, scalable solutions that make a real impact.</p>
-            </div>
+      </li>
+      <li>
+        <div class="when">2021 – 2023</div>
+        <div>
+          <h3>Full Stack Developer</h3>
+          <p class="org">Greg Morris Cards · Los Angeles, CA</p>
+          <p>Modernized the company websites with Angular and TypeScript for a 48% performance gain and built AI-powered fraud detection that made card grading 77% more efficient.</p>
         </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <h2>Experience</h2>
-        <div class="experience-card" style="margin-bottom: 2%;">
-            <h3>Software Engineer</h3>
-            <p class="company">Barclays</p>
-            <p class="date">2023 - Present</p>
-            <p class="description">
-                Designing and implementing high-performance web applications with a focus on scalability and efficiency. Leading initiatives in Machine Learning integration and Big Data processing to drive business insights and innovation. Working with diverse tech stacks and collaborating with cross-functional teams to deliver robust solutions.
-            </p>
-            <div class="skills">
-                <span class="skill-tag">Machine Learning</span>
-                <span class="skill-tag">Big Data</span>
-                <span class="skill-tag">Hadoop</span>
-                <span class="skill-tag">Spark</span>
-                <span class="skill-tag">AWS/Cloud Architecture</span>
-                <span class="skill-tag">Team Leadership</span>
-            </div>
+      </li>
+      <li>
+        <div class="when">2017 – 2019</div>
+        <div>
+          <h3>Software Developer</h3>
+          <p class="org">NTT Data · Pune, India</p>
+          <p>Built multi-platform chatbots and healthcare proofs of concept, earning a SPOT Award, and set up CI/CD pipelines with Jenkins and Docker.</p>
         </div>
-        <div class="experience-card" style="margin-bottom: 2%;">
-            <h3>Full Stack Engineer</h3>
-            <p class="company">Greg Morris Cards</p>
-            <p class="date">2021 - 2023</p>
-            <p class="description">
-                Modernized GMC websites (public & intranet) with React, HTML, and JavaScript, while enhancing performance by 48% and delivering high-availability solutions on AWS (ELB, Route 53, IAM, EC2, S3). Built AI-powered fraud detection tools using Python, OpenCV, Scikit-Image, and NumPy, improving card grading efficiency by 77% (16 vs 9 cards per scan); automated reporting with Python, Shell, and RabbitMQ. Developed REST APIs with complex bid-increment logic for Greg Morris Auctions, streamlining auction operations and earning team-wide recognition.
+      </li>
+    </ul>
+  </div>
+</section>
 
-            </p>
-            <div class="skills">
-                <span class="skill-tag">Image Recognition</span>
-                <span class="skill-tag">Tensorflow</span>
-                <span class="skill-tag">Web Development</span>
-                <span class="skill-tag">Amazon Web Services</span>
-                <span class="skill-tag">Team Leadership</span>
-            </div>
-        </div>
-        <div class="experience-card" style="margin-bottom: 2%;">
-            <h3>Software Engineer</h3>
-            <p class="company">NTT Data</p>
-            <p class="date">2017 - 2019</p>
-            <p class="description">
-                Performed exploratory data analysis (EDA) and presented findings on chatbot engagement patterns across platforms. Delivered Blockchain + IoT and AI healthcare POC with dashboards and analytical insights for patient monitoring data, earning a SPOT Award. Supported Agile analytics workflows, integrating Jenkins and SQL-based reporting pipelines.; achieved JLPT N4 certification.
-            </p>
-            <div class="skills">
-                <span class="skill-tag">Machine Learning</span>
-                <span class="skill-tag">Block Chain</span>
-                <span class="skill-tag">Web Development</span>
-                <span class="skill-tag">Cloud Architecture</span>
-            </div>
-        </div>
-    </section>
+<!-- ================= CERTIFICATIONS & WRITING ================= -->
+<section id="learning">
+  <div class="wrap split">
+    <div>
+      <h2>Certifications</h2>
+      <!-- EDIT: copy a <li> to add a certification. Remove the "In progress" span once you finish one. -->
+      <ul class="list">
+        <li><a class="t" href="https://www.credly.com/badges/d76b6fa0-0b62-4011-b410-c2c9aec4e02f/email">AWS Certified Cloud Practitioner</a><span class="m">Amazon Web Services · 2024</span></li>
+        <li><a class="t" href="https://www.coursera.org/account/accomplishments/verify/CZMZNSZF5W89">Supervised Machine Learning: Regression and Classification</a><span class="m">Stanford on Coursera · 2025</span></li>
+        <li><a class="t" href="https://www.coursera.org/account/accomplishments/verify/3J6OJW2V9OT9">Advanced Machine Learning Algorithms</a><span class="m">Stanford on Coursera · 2025</span></li>
+        <li><span class="t">Unsupervised Learning, Recommenders, Reinforcement Learning</span><span class="status">In progress</span><span class="m">Stanford on Coursera</span></li>
+        <li><span class="t">AWS Certified Solutions Architect</span><span class="status">In progress</span><span class="m">Amazon Web Services</span></li>
+        <li><span class="t">JLPT N4</span><span class="m">Japanese Language Proficiency Test · 2017</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Writing</h2>
+      <!-- EDIT: copy a <li> to add a new article -->
+      <ul class="list">
+        <li><a class="t" href="https://medium.com/@kulkarniankita555/regression-vs-classification-a-beginners-guide-to-supervised-machine-learning-fd788b39bc00">Regression vs Classification: A Beginner's Guide to Supervised Machine Learning</a><span class="m">Medium · September 2025</span></li>
+        <li><a class="t" href="https://medium.com/@kulkarniankita555/apache-kafka-the-backbone-of-real-time-data-streaming-90ed1e45f396">Apache Kafka: The Backbone of Real-Time Data Streaming</a><span class="m">Medium · June 2025</span></li>
+        <li><a class="t" href="https://medium.com/@kulkarniankita555/the-impact-of-blockchain-solutions-in-investments-and-banking-70efb1ca5e57">The Impact of Blockchain Solutions in Investments and Banking</a><span class="m">Medium · January 2024</span></li>
+      </ul>
+      <a class="more" href="https://medium.com/@kulkarniankita555">All articles on Medium</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image">🤖</div>
-                <div class="project-info">
-                    <h3>ML Prediction Engine</h3>
-                    <p>High-performance machine learning pipeline for real-time predictions using TensorFlow and Apache Spark. Processes millions of data points with sub-second latency.</p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">📊</div>
-                <div class="project-info">
-                    <h3>Data Analytics Platform</h3>
-                    <p>Full-stack web application for visualizing and analyzing Big Data streams with real-time dashboards and interactive exploration tools.</p>
-                </div>
-            </div>
-            <a href="https://ankitakulkarnigit.github.io/day-in-a-life/" target="_blank" rel="noopener noreferrer">
-            <div class="project-card">
-                <div class="project-image">🚀</div>
-                <div class="project-info">
-                    <h3>Day In A Life</h3>
-                    <p>Day in a Life is a personal daily habit tracker built as a single-page web app. It lets you to check off customizable daily goals (nutrition, fitness, study, etc.), Track streaks, earn XP, and level up as you stay consistent, View progress through an activity heatmap, charts, and achievements, Generate an Instagram-shareable summary card, Sync data across devices via Firebase Firestore with Google Sign-In. It is backed by Firebase for auth and data persistence.</p>
-                </div>
-            </div>
-            </a>
-            <a href="https://github.com/ankitakulkarnigit/finance-intelligence-agent" target="_blank" rel="noopener noreferrer">
-                <div class="project-card">
-                <div class="project-image">🔍</div>
-                <div class="project-info">
-                    <h3>Finance Intelligent Agent</h3>
-                    <p>AI-powered financial market intelligence system using Google Gemini, LangChain, RAG & multi-agent orchestration. Real-time stock analysis, sentiment analysis, and ML-based predictions.</p>
-                </div>
-            </div>
-            </a>
-        </div>
-    </section>
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="intro">I'm always happy to hear about data, machine learning and software engineering opportunities, or just to talk shop.</p>
+    <!-- EDIT: contact links -->
+    <ul class="cards">
+      <li><a href="mailto:kulkarniankita555@gmail.com"><span class="k">Email</span><span class="v">kulkarniankita555@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/kulkarniankita555/"><span class="k">LinkedIn</span><span class="v">in/kulkarniankita555</span></a></li>
+      <li><a href="https://github.com/ankitakulkarnigit"><span class="k">GitHub</span><span class="v">ankitakulkarnigit</span></a></li>
+      <li><a href="https://medium.com/@kulkarniankita555"><span class="k">Medium</span><span class="v">@kulkarniankita555</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
 
-    <!-- Articles Section -->
-    <section id="articles">
-        <h2>Medium Articles</h2>
-        <div class="articles-grid">
-            <a href="https://medium.com/@kulkarniankita555/regression-vs-classification-a-beginners-guide-to-supervised-machine-learning-fd788b39bc00" class="article-card" target="_blank">
-                <div class="article-header">
-                    <div class="article-meta">
-                        <span>📝</span>
-                        <span>4 min read</span>
-                        <span>•</span>
-                        <span>Sept 2025</span>
-                    </div>
-                    <h3>Regression vs Classification: A Beginner’s Guide to Supervised Machine Learning</h3>
-                </div>
-                <div class="article-body">
-                    <p>Breaks down regression vs classification in machine learning with real-world examples and Python implementations using scikit-learn's Diabetes and Iris datasets, covering essential concepts like model evaluation metrics (MSE, accuracy) and techniques to avoid overfitting.</p>
-                    <span class="read-more">Read More →</span>
-                </div>
-            </a>
+<footer>
+  <div class="wrap">© 2026 Ankita Kulkarni</div>
+</footer>
 
-            <a href="https://medium.com/@kulkarniankita555/apache-kafka-the-backbone-of-real-time-data-streaming-90ed1e45f396" class="article-card" target="_blank">
-                <div class="article-header">
-                    <div class="article-meta">
-                        <span>📝</span>
-                        <span>4 min read</span>
-                        <span>•</span>
-                        <span>June 2025</span>
-                    </div>
-                    <h3>Apache Kafka: The Backbone of Real-Time Data Streaming</h3>
-                </div>
-                <div class="article-body">
-                    <p>Deep dive into Apache Kafka for real-time data streaming, demonstrating Python implementation with filtering logic, Docker setup, security configurations (SSL/SASL), and production best practices for building scalable, fault-tolerant event-driven systems.</p>
-                    <span class="read-more">Read More →</span>
-                </div>
-            </a>
-
-            <a href="https://medium.com/@kulkarniankita555/the-impact-of-blockchain-solutions-in-investments-and-banking-70efb1ca5e57" class="article-card" target="_blank">
-                <div class="article-header">
-                    <div class="article-meta">
-                        <span>📝</span>
-                        <span>6 min read</span>
-                        <span>•</span>
-                        <span>Jan 2024</span>
-                    </div>
-                    <h3>The Impact of Blockchain Solutions in Investments and Banking</h3>
-                </div>
-                <div class="article-body">
-                    <p>Explores how blockchain technology is transforming banking and investments through enhanced security, transparency, and efficiency. Covers tokenization of assets for fractional ownership, smart contracts for automated agreements, and real-world implementations like JPMorgan's JPM Coin, while addressing challenges like regulatory hurdles and scalability concerns.</p>
-                    <span class="read-more">Read More →</span>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section id="certificates">
-        <h2>Certifications</h2>
-        <div class="certificates-grid">
-            <div class="certificate-card">
-                <div class="certificate-icon">🎓</div>
-                <h3>Supervised Machine Learning: Regression and Classification</h3>
-                <p class="certificate-issuer">Coursera - Stanford University</p>
-                <p class="certificate-date">Issued: 2025</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/CZMZNSZF5W89" class="certificate-link" target="_blank">View Certificate</a>
-            </div>
-            <div class="certificate-card">
-                <div class="certificate-icon">🎓</div>
-                <h3>Advanced Machine Learning Algorithms</h3>
-                <p class="certificate-issuer">Coursera - Stanford University</p>
-                <p class="certificate-date">Issued: 2025</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/3J6OJW2V9OT9" class="certificate-link" target="_blank">View Certificate</a>
-            </div>
-            <div class="certificate-card">
-                <div class="certificate-icon">🎓</div>
-                <h3>Unsupervised Learning, Recommenders, Reinforcement Learning</h3>
-                <p class="certificate-issuer">Coursera - Stanford University</p>
-                <p class="certificate-date"></p>
-                <span class="certificate-link" style="opacity: 0.6; cursor: default;">In Progress</span>
-            </div>
-            <div class="certificate-card">
-                <div class="certificate-icon">🏆</div>
-                <h3>AWS Certified Cloud Practitioner</h3>
-                <p class="certificate-issuer">Amazon Web Services</p>
-                <p class="certificate-date">Issued: 2024</p>
-                <a href="https://www.credly.com/badges/d76b6fa0-0b62-4011-b410-c2c9aec4e02f/email" class="certificate-link" target="_blank">View Certificate</a>
-            </div>
-            <div class="certificate-card">
-                <div class="certificate-icon">🏆</div>
-                <h3>AWS Certified Solutions Architect</h3>
-                <p class="certificate-issuer">Amazon Web Services</p>
-                <p class="certificate-date"></p>
-                <span class="certificate-link" style="opacity: 0.6; cursor: default;">In Progress</span>
-            </div>
-            <div class="certificate-card">
-                <div class="certificate-icon">🌐</div>
-                <h3>JLPT N4 Certification</h3>
-                <p class="certificate-issuer">Japanese Language Proficiency Test</p>
-                <p class="certificate-date">Issued: 2017</p>
-                <a href="#" class="certificate-link" target="_blank">View Certificate</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2>Get In Touch</h2>
-        <div class="contact-content">
-            <p>I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!</p>
-            <div class="contact-links">
-                <a href="mailto:your.email@example.com" class="contact-link">
-                    📧 Email
-                </a>
-                <a href="https://github.com/ankitakulkarnigit" class="contact-link" target="_blank">
-                    🐙 GitHub
-                </a>
-                <a href="https://linkedin.com/in/kulkarniankita555" class="contact-link" target="_blank">
-                    💼 LinkedIn
-                </a>
-<!--                 <a href="https://twitter.com/yourusername" class="contact-link" target="_blank">
-                    🐦 Twitter
-                </a> -->
-                <a href="https://medium.com/@kulkarniankita555" class="contact-link" target="_blank">
-                    ✍️ Medium
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2025 Ankita Kulkarni | All Rights Reserved</p>
-    </footer>
-
-    <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
 </body>
-
 </html>
-
-
-
-
