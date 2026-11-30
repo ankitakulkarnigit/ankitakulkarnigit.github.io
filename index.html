@@ -60,6 +60,17 @@ nav ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
 nav ul a{display:inline-block;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:10px}
 nav ul a:hover{background:var(--marker)}
 
+
+/* Light/dark switch in the menu */
+.nav-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.theme-btn{width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.theme-btn::before{background:var(--card)}
+.theme-btn:hover::before{background:var(--marker)}
+.theme-btn:focus-visible{outline:3px dashed var(--orange);outline-offset:3px;border-radius:12px}
+.theme-btn svg{width:26px;height:26px;overflow:visible}
+.theme-btn .moon,.is-dark .theme-btn .sun{display:none}
+.is-dark .theme-btn .moon{display:inline}
+
 /* ---------- Hero ---------- */
 .hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,88px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -130,6 +141,11 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 footer .x{font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--orange)}
 
+@media (max-width:600px){
+  .nav-right{display:contents}
+  .theme-btn{order:1;margin-left:auto}
+  nav ul{order:2;width:100%;margin:0 -12px 6px}
+}
 @media (max-width:760px){
   .hero .wrap,.about,.split{grid-template-columns:minmax(0,1fr)}
   .portrait{max-width:300px;grid-row:1}
@@ -141,6 +157,10 @@ footer .x{font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--
   .btn{transition:transform .15s}
 }
 </style>
+<script>
+/* Light/dark mode: remembers the visitor's choice; otherwise follows their device setting */
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
 </head>
 <body>
 
@@ -152,12 +172,18 @@ footer .x{font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">Ankita Kulkarni</a>
+    <div class="nav-right">
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#learning">Certifications &amp; writing</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-btn sketch" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch light / dark">
+      <svg class="sun" viewBox="0 0 26 26" aria-hidden="true"><g filter="url(#wobble)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="13" r="5.5" fill="var(--marker)"/><path d="M13 1.5v3M13 21.5v3M1.5 13h3M21.5 13h3M4.8 4.8l2.1 2.1M19.1 19.1l2.1 2.1M21.2 4.8l-2.1 2.1M6.9 19.1l-2.1 2.1"/></g></svg>
+      <svg class="moon" viewBox="0 0 26 26" aria-hidden="true"><g filter="url(#wobble)" fill="var(--marker)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M18 3.5a10 10 0 1 0 5 15A8 8 0 0 1 18 3.5z"/></g><path d="M7 5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="var(--orange)"/></svg>
+    </button>
+    </div>
   </div>
 </nav>
 
@@ -341,5 +367,23 @@ footer .x{font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--
   <div class="wrap"><span>© 2026 Ankita Kulkarni</span><span class="x">✕ you found the treasure</span></div>
 </footer>
 
+
+<script>
+{
+  const root=document.documentElement, btn=document.getElementById('themeBtn');
+  const sys=window.matchMedia('(prefers-color-scheme: dark)');
+  const current=()=>root.dataset.theme||(sys.matches?'dark':'light');
+  const show=()=>{const d=current()==='dark';root.classList.toggle('is-dark',d);btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+  btn.addEventListener('click',()=>{
+    const next=current()==='dark'?'light':'dark';
+    root.dataset.theme=next;
+    try{localStorage.setItem('theme',next)}catch(e){}
+    show();
+  });
+  sys.addEventListener('change',show);
+  new MutationObserver(show).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  show();
+}
+</script>
 </body>
 </html>
