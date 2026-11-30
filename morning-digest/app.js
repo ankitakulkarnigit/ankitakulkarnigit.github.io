@@ -10,7 +10,7 @@
   var RUN_URL = "https://github.com/" + REPO + "/actions/workflows/pages.yml";
   var STORE_KEY = "morning-digest:v1";
   var app = document.getElementById("app");
-  var DATA = null, GITA = null;
+  var DATA = null, GITA = null, WORDS = null;
 
   // ------------------------------------------------------------ storage
 
@@ -18,7 +18,8 @@
     name: "", topics: [], hiddenSources: [], hideRead: false,
     read: {}, saved: {}, keptVerses: [], lastVisit: null, visitDay: null, visitStamp: null,
     games: {}, streak: { last: null, count: 0, best: 0 }, pending: [], verseOffset: 0,
-    welcomed: false, owner: false
+    welcomed: false, owner: false,
+    sleuth: null, sleuthStats: { played: 0, won: 0, dist: [0, 0, 0, 0, 0, 0] }
   };
   var S = load();
 
@@ -225,8 +226,10 @@
   function gamesTeaser() {
     var g = gameState();
     var cw = g.cw.done, sh = g.sh.solved.length, total = DATA.games.shuffle.length;
-    var status = cw && sh >= total ? "Both done today. See you tomorrow!" :
-      (cw ? "Crossword done" : "Mini crossword") + " · " + (sh >= total ? "Shuffle done" : "Word shuffle " + sh + "/" + total);
+    var ws = sleuthToday(), wd = ws && ws.done;
+    var status = cw && sh >= total && wd ? "All three done today. See you tomorrow!" :
+      (cw ? "Crossword done" : "Mini crossword") + " · " + (sh >= total ? "Shuffle done" : "Word shuffle " + sh + "/" + total) +
+      " · " + (wd ? "Word Sleuth done" : "Word Sleuth");
     return '<div class="sketch card teaser"><div><p class="k" style="margin:0">Today\'s puzzles' + (DATA.games.from_news ? ", made from today's news" : "") + "</p>" +
       '<p class="muted" style="margin:0;font-size:.92rem">' + status + (S.streak.count ? " · 🔥 " + plural(S.streak.count, "day") + " streak" : "") + "</p></div>" +
       '<a class="btn sketch primary" href="#play">Play</a></div>';
@@ -471,6 +474,116 @@
     return g;
   }
 
+  // ---- Word Sleuth: a daily five-letter word, six guesses.
+
+  function loadWords() {
+    if (WORDS) return Promise.resolve(WORDS);
+    return fetch("data/words.json").then(function (r) { return r.json(); }).then(function (w) {
+      var valid = {};
+      w.valid.split(" ").forEach(function (x) { valid[x] = 1; });
+      // A fixed shuffle of the answer list, walked one word per day, so words don't repeat for over a year.
+      var order = w.answers.slice(), r = rng(20261130);
+      for (var j = order.length - 1; j > 0; j--) { var k = Math.floor(r() * (j + 1)), t = order[j]; order[j] = order[k]; order[k] = t; }
+      WORDS = { order: order, valid: valid };
+      return WORDS;
+    });
+  }
+  function sleuthAnswer() { var n = WORDS.order.length; return WORDS.order[((dayIndex() % n) + n) % n].toUpperCase(); }
+  function sleuthToday() { return S.sleuth && S.sleuth.date === today() ? S.sleuth : null; }
+
+  // Marks for one guess: "hit" right spot, "near" elsewhere in the word, "miss" otherwise. Handles repeated letters.
+  function sleuthMarks(guess, answer) {
+    var marks = [], left = {}, i;
+    for (i = 0; i < 5; i++) {
+      if (guess[i] === answer[i]) marks[i] = "hit"; else left[answer[i]] = (left[answer[i]] || 0) + 1;
+    }
+    for (i = 0; i < 5; i++) {
+      if (marks[i]) continue;
+      if (left[guess[i]]) { marks[i] = "near"; left[guess[i]]--; } else marks[i] = "miss";
+    }
+    return marks;
+  }
+
+  function setupSleuth() {
+    var box = $("#sleuth");
+    if (!box) return;
+    if (!sleuthToday()) { S.sleuth = { date: today(), guesses: [], done: false, won: false }; save(); }
+    var st = S.sleuth, answer = sleuthAnswer(), typed = "", msg = "";
+    var rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+    var said = { hit: "right spot", near: "wrong spot", miss: "not in word" };
+
+    function render() {
+      var best = {}, rank = { hit: 3, near: 2, miss: 1 };
+      st.guesses.forEach(function (gs) {
+        sleuthMarks(gs, answer).forEach(function (m, i) {
+          var c = gs[i];
+          if (!best[c] || rank[m] > rank[best[c]]) best[c] = m;
+        });
+      });
+      var grid = "";
+      for (var r = 0; r < 6; r++) {
+        var gs = st.guesses[r], marks = gs ? sleuthMarks(gs, answer) : null;
+        var word = gs || (r === st.guesses.length && !st.done ? typed : "");
+        grid += '<div class="sl-row"' + (marks ? ' aria-label="Guess ' + (r + 1) + ": " + gs + ", " +
+          marks.map(function (m, i) { return gs[i] + " " + said[m]; }).join(", ") + '"' : "") + ">";
+        for (var i = 0; i < 5; i++) {
+          var ch = word[i] || "", rot = ((hash(r + "," + i) % 7) - 3) * 0.6;
+          grid += '<span class="sl-tile' + (marks ? " " + marks[i] : ch ? " filled" : "") + '" style="--r:' + rot + 'deg">' + esc(ch) + "</span>";
+        }
+        grid += "</div>";
+      }
+      var kb = rows.map(function (row, ri) {
+        return '<div class="kb-row">' + (ri === 2 ? '<button type="button" class="kb wide" data-k="ENTER">Enter</button>' : "") +
+          row.split("").map(function (c) { return '<button type="button" class="kb ' + (best[c] || "") + '" data-k="' + c + '">' + c + "</button>"; }).join("") +
+          (ri === 2 ? '<button type="button" class="kb wide" data-k="BACK" aria-label="Delete letter">⌫</button>' : "") + "</div>";
+      }).join("");
+      var end = "";
+      if (st.done) {
+        var t = S.sleuthStats;
+        end = '<p class="celebrate">' + (st.won ? ["First try?! ✦", "Brilliant ✦", "Sharp! ✦", "Nicely done ✦", "Got it ✦", "Phew, just in time ✦"][st.guesses.length - 1] : "Today's word was " + esc(answer)) + "</p>" +
+          '<p class="note">Played ' + t.played + " · won " + Math.round(100 * t.won / Math.max(1, t.played)) + "% · a new word tomorrow.</p>";
+      }
+      box.innerHTML = '<div class="sl-grid" role="group" aria-label="Guesses">' + grid + "</div>" +
+        '<p class="sl-msg" role="status">' + esc(msg) + "</p>" + end +
+        (st.done ? "" : '<div class="kb-wrap" role="group" aria-label="Keyboard">' + kb + "</div>");
+      $$("[data-k]", box).forEach(function (b) { b.addEventListener("click", function () { press(b.dataset.k); }); });
+    }
+
+    function press(k) {
+      if (st.done) return;
+      msg = "";
+      if (k === "BACK") typed = typed.slice(0, -1);
+      else if (k === "ENTER") {
+        if (typed.length < 5) msg = "Five letters, please.";
+        else if (!WORDS.valid[typed.toLowerCase()]) msg = "Not in my word list. Try another.";
+        else {
+          st.guesses.push(typed); typed = "";
+          var last = st.guesses[st.guesses.length - 1];
+          if (last === answer || st.guesses.length === 6) {
+            st.done = true; st.won = last === answer;
+            var t = S.sleuthStats; t.played++;
+            if (st.won) { t.won++; t.dist[st.guesses.length - 1]++; }
+            markPlayed();
+          }
+          save();
+        }
+      } else if (/^[A-Z]$/.test(k) && typed.length < 5) typed += k;
+      render();
+    }
+
+    function onKey(e) {
+      if (!document.body.contains(box)) { document.removeEventListener("keydown", onKey); return; }
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Enter") { if (t && t.tagName === "BUTTON" && !t.dataset.k) return; e.preventDefault(); press("ENTER"); }
+      else if (e.key === "Backspace") { e.preventDefault(); press("BACK"); }
+      else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+    }
+    document.addEventListener("keydown", onKey);
+    render();
+  }
+
   function markPlayed() {
     var d = today();
     var s = S.streak;
@@ -532,6 +645,10 @@
             '<button class="icon-btn" type="button" data-hint>Hint</button><span class="msg" role="status"></span></form>') + "</li>";
       }).join("") + "</ol>" +
       '<p class="celebrate" id="shMsg">' + (g.sh.solved.length >= sh.length ? "All " + sh.length + " unscrambled! ✦" : "") + "</p>";
+    html += '<div class="section-head"><span class="num">03</span><h2>Word Sleuth</h2></div>' +
+      '<p class="muted" style="margin:.3rem 0 .6rem;font-size:.92rem">Find today\'s five-letter word in six guesses. ' +
+      '<span class="key-demo hit">A</span> right spot · <span class="key-demo near">B</span> in the word, wrong spot · <span class="key-demo miss">C</span> not in the word</p>' +
+      '<div id="sleuth"><p class="muted">Loading…</p></div>';
     return html;
   }
 
@@ -546,6 +663,7 @@
   afterRender.play = function () {
     var g = gameState(), cw = DATA.games.crossword;
     if (cw) setupCrossword(g, cw);
+    loadWords().then(setupSleuth, function () { $("#sleuth").innerHTML = '<p class="muted">Word Sleuth didn\'t load. Try refreshing.</p>'; });
     $$("[data-sh]").forEach(function (li) {
       var f = $("form", li);
       if (!f) return;
