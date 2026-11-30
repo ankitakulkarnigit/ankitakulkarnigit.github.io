@@ -1,0 +1,63 @@
+# Builds and publishes the whole site to GitHub Pages.
+# Daily, it also refreshes the Morning Digest (morning-digest/data/digest.json):
+# fetches the newsletters in morning-digest/sources.json, summarizes new posts with Claude,
+# and builds the day's puzzles. Needs the ANTHROPIC_API_KEY repository secret;
+# without it the digest still builds, with excerpts instead of summaries.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 13 * * *"   # 13:00 UTC = 5 AM Pacific (6 AM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install digest dependencies
+        run: pip install -r morning-digest/pipeline/requirements.txt
+
+      - name: Build today's digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LIVE: https://ankitakulkarnigit.github.io/morning-digest/data/digest.json
+        run: |
+          if ! python morning-digest/pipeline/build_web.py --previous "$LIVE"; then
+            echo "::warning::Digest build failed; keeping the last published digest."
+            curl -fsSL "$LIVE" -o morning-digest/data/digest.json || true
+          fi
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.DS_Store' \
+                   --exclude '__pycache__' --exclude 'morning-digest/pipeline' ./ _site/
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
