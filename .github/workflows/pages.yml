@@ -7,7 +7,7 @@ name: Publish site
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   schedule:
     - cron: "0 13 * * *"   # 13:00 UTC = 5 AM Pacific (6 AM in summer)
   workflow_dispatch:

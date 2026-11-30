@@ -6,7 +6,7 @@
   "use strict";
 
   var REPO = "ankitakulkarnigit/ankitakulkarnigit.github.io";
-  var SOURCES_EDIT_URL = "https://github.com/" + REPO + "/edit/main/morning-digest/sources.json";
+  var SOURCES_EDIT_URL = "https://github.com/" + REPO + "/edit/master/morning-digest/sources.json";
   var STORE_KEY = "morning-digest:v1";
   var app = document.getElementById("app");
   var DATA = null, GITA = null;
