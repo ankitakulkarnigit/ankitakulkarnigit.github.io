@@ -177,6 +177,27 @@ label.field span { display: block; margin-bottom: .25rem; }
 .shuffle-list .msg { font-size: .85rem; font-weight: 600; }
 .celebrate { font-family: var(--hand); font-weight: 700; font-size: 1.8rem; color: var(--orange); margin: .5rem 0; }
 
+/* Word Sleuth */
+.sl-grid { display: grid; gap: 6px; width: max-content; margin: .4rem 0 0; }
+.sl-row { display: grid; grid-template-columns: repeat(5, 3rem); gap: 6px; }
+.sl-tile {
+  height: 3rem; display: grid; place-items: center; font: 700 1.5rem var(--sans); color: var(--ink);
+  background: var(--card); border: 2.5px dashed var(--dot); border-radius: 12px 8px 13px 9px; transform: rotate(var(--r, 0deg));
+}
+.sl-tile.filled { border: 2.5px solid var(--ink); }
+.sl-tile.hit, .key-demo.hit, .kb.hit { background: var(--marker); border: 2.5px solid var(--ink); }
+.sl-tile.near, .key-demo.near, .kb.near { background: var(--sky); border: 2.5px dotted var(--ink); }
+.sl-tile.miss, .key-demo.miss, .kb.miss { background: var(--dot); border: 2.5px solid var(--muted); color: var(--muted); }
+.sl-tile.hit, .key-demo.hit { border-radius: 50%; }   /* circled = right spot, so it isn't colour alone */
+.key-demo { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; font: 700 .8rem var(--sans); border-radius: 6px; vertical-align: -3px; }
+.sl-msg { min-height: 1.4em; font-weight: 600; color: var(--orange); margin: .6rem 0 .2rem; }
+.kb-wrap { display: grid; gap: 6px; margin-top: .4rem; max-width: 32rem; }
+.kb-row { display: flex; gap: 5px; justify-content: center; }
+.kb { flex: 1; min-width: 0; height: 2.8rem; font: 600 .95rem var(--sans); color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 9px 7px 10px 8px; cursor: pointer; padding: 0; }
+.kb.wide { flex: 1.6; font-size: .8rem; }
+.kb:hover { background: var(--peach); }
+@media (max-width: 640px) { .sl-row { grid-template-columns: repeat(5, min(3rem, 15vw)); } .sl-tile { height: min(3rem, 15vw); } }
+
 /* Sources */
 .src { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; border-bottom: 2px dashed var(--dot); }
 .src .grow { flex: 1; }
