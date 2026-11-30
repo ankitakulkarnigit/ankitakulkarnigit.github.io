@@ -507,7 +507,8 @@
   function setupSleuth() {
     var box = $("#sleuth");
     if (!box) return;
-    if (!sleuthToday()) { S.sleuth = { date: today(), guesses: [], done: false, won: false }; save(); }
+    if (!sleuthToday()) { S.sleuth = { date: today(), guesses: [], done: false, won: false, hints: [] }; save(); }
+    if (!S.sleuth.hints) S.sleuth.hints = [];
     var st = S.sleuth, answer = sleuthAnswer(), typed = "", msg = "";
     var rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
     var said = { hit: "right spot", near: "wrong spot", miss: "not in word" };
@@ -541,12 +542,35 @@
       if (st.done) {
         var t = S.sleuthStats;
         end = '<p class="celebrate">' + (st.won ? ["First try?! ✦", "Brilliant ✦", "Sharp! ✦", "Nicely done ✦", "Got it ✦", "Phew, just in time ✦"][st.guesses.length - 1] : "Today's word was " + esc(answer)) + "</p>" +
-          '<p class="note">Played ' + t.played + " · won " + Math.round(100 * t.won / Math.max(1, t.played)) + "% · a new word tomorrow.</p>";
+          '<p class="note">' + (st.won && st.hints.length ? "Solved with " + plural(st.hints.length, "hint") + " · " : "") +
+          "Played " + t.played + " · won " + Math.round(100 * t.won / Math.max(1, t.played)) + "% · a new word tomorrow.</p>";
       }
-      box.innerHTML = '<div class="sl-grid" role="group" aria-label="Guesses">' + grid + "</div>" +
+      var hintLine = st.hints.length ? '<p class="note sl-hints">' + st.hints.slice().sort().map(function (i) {
+        return "Letter " + (i + 1) + " is <b>" + esc(answer[i]) + "</b>";
+      }).join(" · ") + "</p>" : "";
+      var canHint = !st.done && st.hints.length < 3 && unknownSpots().length > 1;
+      box.innerHTML = '<div class="sl-grid" role="group" aria-label="Guesses">' + grid + "</div>" + hintLine +
+        (st.done ? "" : '<p style="margin:.5rem 0 0"><button class="btn sketch small" type="button" id="slHint"' + (canHint ? "" : " disabled") + ">Hint: reveal a letter" +
+          (st.hints.length ? " (" + (3 - st.hints.length) + " left)" : "") + "</button></p>") +
         '<p class="sl-msg" role="status">' + esc(msg) + "</p>" + end +
         (st.done ? "" : '<div class="kb-wrap" role="group" aria-label="Keyboard">' + kb + "</div>");
       $$("[data-k]", box).forEach(function (b) { b.addEventListener("click", function () { press(b.dataset.k); }); });
+      var hb = $("#slHint", box);
+      if (hb) hb.addEventListener("click", function () {
+        var spots = unknownSpots();
+        if (!spots.length || st.hints.length >= 3) return;
+        st.hints.push(spots[0]); save(); msg = ""; render();
+      });
+    }
+
+    // Positions not yet found in a guess and not yet hinted, left to right.
+    function unknownSpots() {
+      var out = [];
+      for (var i = 0; i < 5; i++) {
+        var found = st.guesses.some(function (gs) { return gs[i] === answer[i]; });
+        if (!found && st.hints.indexOf(i) < 0) out.push(i);
+      }
+      return out;
     }
 
     function press(k) {
@@ -583,6 +607,8 @@
     document.addEventListener("keydown", onKey);
     render();
   }
+
+  function hintNote(n) { return n ? " (" + plural(n, "hint") + ")" : ""; }
 
   function markPlayed() {
     var d = today();
@@ -622,9 +648,10 @@
             return '<li data-clue="' + e.num + d + '"><b>' + e.num + "</b>" + esc(e.clue) + "</li>";
           }).join("") + "</ol>";
         }).join("") + "</div></div>" +
-        '<div class="row" style="margin-top:.8rem"><button class="btn sketch small" type="button" id="cwCheck">Check</button>' +
+        '<div class="row" style="margin-top:.8rem"><button class="btn sketch small" type="button" id="cwHint">Hint: fill a square</button>' +
+        '<button class="btn sketch small" type="button" id="cwCheck">Check</button>' +
         '<button class="btn sketch small" type="button" id="cwReveal">Reveal</button>' +
-        '<span id="cwMsg" class="celebrate" role="status">' + (g.cw.done ? "Solved! ✦" : "") + "</span></div>";
+        '<span id="cwMsg" class="celebrate" role="status">' + (g.cw.done ? (g.cw.revealed ? "Revealed" : "Solved! ✦" + hintNote(g.cw.hints)) : "") + "</span></div>";
     }
 
     // Shuffle
@@ -642,9 +669,10 @@
           (ok ? '<p class="msg">✓ ' + esc(w.answer) + "</p>" :
             '<form><input type="text" aria-label="Your answer" maxlength="' + w.answer.length + '" autocomplete="off" spellcheck="false">' +
             '<button class="btn sketch small" type="submit">Check</button>' +
-            '<button class="icon-btn" type="button" data-hint>Hint</button><span class="msg" role="status"></span></form>') + "</li>";
+            '<button class="icon-btn" type="button" data-hint' + (hint >= w.answer.length - 1 ? " disabled" : "") + '>Hint: next letter</button><span class="msg" role="status"></span></form>') + "</li>";
       }).join("") + "</ol>" +
-      '<p class="celebrate" id="shMsg">' + (g.sh.solved.length >= sh.length ? "All " + sh.length + " unscrambled! ✦" : "") + "</p>";
+      '<p class="celebrate" id="shMsg">' + (g.sh.solved.length >= sh.length ? "All " + sh.length + " unscrambled! ✦" +
+        hintNote(Object.keys(g.sh.hints).reduce(function (n, k) { return n + g.sh.hints[k]; }, 0)) : "") + "</p>";
     html += '<div class="section-head"><span class="num">03</span><h2>Word Sleuth</h2></div>' +
       '<p class="muted" style="margin:.3rem 0 .6rem;font-size:.92rem">Find today\'s five-letter word in six guesses. ' +
       '<span class="key-demo hit">A</span> right spot · <span class="key-demo near">B</span> in the word, wrong spot · <span class="key-demo miss">C</span> not in the word</p>' +
@@ -740,7 +768,7 @@
       var full = Object.keys(answer).every(function (k) { return g.cw.cells[k] === answer[k]; });
       if (full && !g.cw.done) {
         g.cw.done = true; markPlayed();
-        $("#cwMsg").textContent = "Solved! ✦";
+        $("#cwMsg").textContent = "Solved! ✦" + hintNote(g.cw.hints);
         $$(".cell[data-cell]", grid).forEach(function (c) { c.classList.add("solved"); });
       }
       save();
@@ -749,6 +777,7 @@
     $$(".cell[data-cell]", grid).forEach(function (cell) {
       var inp = $("input", cell);
       if (g.cw.done) cell.classList.add("solved");
+      if ((g.cw.hinted || []).indexOf(cell.dataset.cell) >= 0) cell.classList.add("hinted");
       inp.addEventListener("mousedown", function (ev) {
         if (cur === cell) { ev.preventDefault(); dir = dir === "across" ? "down" : "across"; paint(); }
       });
@@ -794,6 +823,21 @@
         c.classList.toggle("wrong", !!bad); if (bad) wrong++;
       });
       if (!g.cw.done) $("#cwMsg").textContent = wrong ? plural(wrong, "square") + " to fix" : "So far so good!";
+    });
+    $("#cwHint").addEventListener("click", function () {
+      if (g.cw.done) return;
+      function needs(c) { return $("input", c).value.toUpperCase() !== answer[c.dataset.cell]; }
+      // The selected square if it needs it, else the next one in the selected word, else the first anywhere.
+      var target = cur && needs(cur) ? cur : null;
+      if (!target && cur) { var e = wordOf(cur, dir); if (e) target = cellsOf(e).filter(needs)[0]; }
+      if (!target) target = $$(".cell[data-cell]", grid).filter(needs)[0];
+      if (!target) return;
+      $("input", target).value = answer[target.dataset.cell];
+      target.classList.remove("wrong"); target.classList.add("hinted");
+      g.cw.hints = (g.cw.hints || 0) + 1;
+      g.cw.hinted = (g.cw.hinted || []).concat(target.dataset.cell);
+      cur = target; persist(); paint();
+      if (!g.cw.done) $("#cwMsg").textContent = plural(g.cw.hints, "hint") + " used";
     });
     $("#cwReveal").addEventListener("click", function () {
       $$(".cell[data-cell]", grid).forEach(function (c) { $("input", c).value = answer[c.dataset.cell]; c.classList.remove("wrong"); });

@@ -157,6 +157,7 @@ label.field span { display: block; margin-bottom: .25rem; }
 .cw .cell.cur { background: var(--marker); }
 .cw .cell.wrong input { color: var(--orange); text-decoration: line-through; }
 .cw .cell.solved { background: var(--mint); }
+.cw .cell.hinted::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
 .cw .cell b { position: absolute; top: 1px; left: 3px; font: 600 .6rem var(--sans); color: var(--muted); pointer-events: none; }
 .cur-clue { font-weight: 600; min-height: 1.6em; margin: .8rem 0; padding: .45rem .8rem; background: var(--sky); border-radius: 10px; }
 .clues h4 { font-family: var(--hand); font-size: 1.5rem; margin: 0 0 .2rem; }
@@ -190,6 +191,8 @@ label.field span { display: block; margin-bottom: .25rem; }
 .sl-tile.miss, .key-demo.miss, .kb.miss { background: var(--dot); border: 2.5px solid var(--muted); color: var(--muted); }
 .sl-tile.hit, .key-demo.hit { border-radius: 50%; }   /* circled = right spot, so it isn't colour alone */
 .key-demo { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; font: 700 .8rem var(--sans); border-radius: 6px; vertical-align: -3px; }
+.sl-hints { margin: .6rem 0 0; }
+.btn[disabled], .icon-btn[disabled] { opacity: .45; cursor: default; }
 .sl-msg { min-height: 1.4em; font-weight: 600; color: var(--orange); margin: .6rem 0 .2rem; }
 .kb-wrap { display: grid; gap: 6px; margin-top: .4rem; max-width: 32rem; }
 .kb-row { display: flex; gap: 5px; justify-content: center; }
