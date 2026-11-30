@@ -61,9 +61,9 @@ nav ul a:hover{background:rgb(255 255 255 / .25)}
 .btn.ghost{border:2px solid var(--hero-ink);color:var(--hero-ink)}
 .btn:hover{transform:translateY(-1px)}
 
-/* Photo placeholder: replace the .photo div with <img class="photo" src="me.jpg" alt="Ankita Kulkarni"> */
-.portrait{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
-.portrait svg.flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* Round profile photo */
+.portrait{color:inherit;position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+.portrait svg.flow{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .photo{position:absolute;inset:14%;border-radius:50%;background:light-dark(#f4fafe,#16324a);border:6px solid light-dark(#ffffff,#2b5a80);box-shadow:0 18px 40px rgb(16 34 58 / .18);display:grid;place-items:center;object-fit:cover;width:72%;height:72%;color:var(--muted);text-align:center;font-size:14px}
 .photo span{display:block;font-family:Outfit,sans-serif;font-size:clamp(44px,7vw,72px);font-weight:600;color:var(--sky);line-height:1}
 
@@ -156,7 +156,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
       </div>
     </div>
 
-    <div class="portrait" aria-hidden="false">
+    <div class="portrait">
       <!-- Decorative flowing lines behind the photo -->
       <svg class="flow" viewBox="0 0 400 400" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.5" style="color:light-dark(#ffffff,#4fb3e8)" opacity=".55">
@@ -175,11 +175,8 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
         </g>
         <circle cx="370" cy="72" r="9" fill="none" stroke="#ff7a1a" stroke-width="2"/>
       </svg>
-      <!-- EDIT: replace this placeholder with your photo, e.g.
-           <img class="photo" src="ankita.jpg" alt="Ankita Kulkarni"> -->
-      <div class="photo" role="img" aria-label="Photo placeholder">
-        <div><span>AK</span>Your photo here</div>
-      </div>
+      <!-- EDIT: to change your photo, replace packages/images/profile.jpg (a square image works best) -->
+      <img class="photo" src="packages/images/profile.jpg" alt="Ankita Kulkarni" width="640" height="640">
     </div>
   </div>
 </header>
