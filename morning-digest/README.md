@@ -57,6 +57,12 @@ calls Claude (browsers can't read most feeds directly, and the API key must stay
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. **Actions → Publish site → Run workflow** to build the first digest.
 
+## Shipping a change to app.js or app.css
+
+GitHub Pages lets browsers cache files for about 10 minutes, while the data files are always re-fetched.
+So when you change `app.js` or `app.css`, bump the `?v=` stamp on them in `index.html`. Otherwise a visitor
+can get fresh data with yesterday's code.
+
 ## Run it locally
 
 ```sh
