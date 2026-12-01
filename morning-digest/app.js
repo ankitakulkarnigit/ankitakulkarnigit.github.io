@@ -208,6 +208,15 @@
       '<button class="icon-btn" type="button" data-skip>Skip for now</button></div></form>';
   }
 
+  // The plain-English rendering leads; Arnold's 1885 verse is one tap away.
+  function verseBody(p) {
+    var original = '<blockquote class="orig">' + esc(p.text) + "</blockquote>" +
+      '<p class="orig-src">From <em>' + esc(GITA.title.split(";")[0]) + "</em>, tr. " + esc(GITA.translator) + " (" + GITA.year + ")</p>";
+    if (!p.plain) return original;
+    return '<p class="plain">' + esc(p.plain) + "</p>" +
+      '<details class="orig-wrap"><summary>Read the original 1885 wording</summary>' + original + "</details>";
+  }
+
   function gitaCard() {
     if (!GITA || !GITA.passages.length) return "";
     var list = GITA.passages;
@@ -215,8 +224,8 @@
     var p = list[i], kept = S.keptVerses.indexOf(i) >= 0;
     return '<figure class="sketch gita" data-verse="' + i + '">' +
       '<p class="k">' + (S.verseOffset ? "A verse to sit with" : "Today's verse") + "</p>" +
-      "<blockquote>" + esc(p.text) + "</blockquote>" +
-      '<figcaption class="cite"><span>Bhagavad Gita, Chapter ' + ROMAN[p.chapter] + " · from <em>" + esc(GITA.title.split(";")[0]) + "</em>, tr. " + esc(GITA.translator) + " (" + GITA.year + ")</span>" +
+      verseBody(p) +
+      '<figcaption class="cite"><span>Bhagavad Gita, Chapter ' + ROMAN[p.chapter] + "</span>" +
       '<span class="row"><button class="icon-btn" type="button" data-verse-step="-1" aria-label="Previous verse">‹</button>' +
       '<button class="icon-btn" type="button" data-keep aria-pressed="' + kept + '">' + (kept ? "♥ Kept" : "♡ Keep") + "</button>" +
       '<button class="icon-btn" type="button" data-verse-step="1" aria-label="Next verse">›</button>' +
@@ -338,8 +347,8 @@
       html += S.keptVerses.map(function (i) {
         var p = GITA.passages[i];
         if (!p) return "";
-        return '<figure class="sketch gita" data-verse="' + i + '"><blockquote>' + esc(p.text) + "</blockquote>" +
-          '<figcaption class="cite"><span>Chapter ' + ROMAN[p.chapter] + ", tr. " + esc(GITA.translator) + "</span>" +
+        return '<figure class="sketch gita" data-verse="' + i + '">' + verseBody(p) +
+          '<figcaption class="cite"><span>Bhagavad Gita, Chapter ' + ROMAN[p.chapter] + "</span>" +
           '<span class="row"><button class="icon-btn" type="button" data-keep aria-pressed="true">♥ Kept</button></span></figcaption></figure>';
       }).join("");
     }

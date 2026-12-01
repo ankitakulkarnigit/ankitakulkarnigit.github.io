@@ -99,7 +99,12 @@ label.field span { display: block; margin-bottom: .25rem; }
 .gita { padding: 1.4rem 1.6rem 1.2rem; margin: 1.6rem 0 1.2rem; transform: rotate(-.3deg); }
 .gita::before { background: var(--peach); }
 .gita .k { font-family: var(--hand); font-weight: 700; font-size: 1.5rem; color: var(--orange); margin: 0 0 .3rem; line-height: 1; }
-.gita blockquote { margin: 0; font-size: 1.08rem; line-height: 1.55; white-space: pre-line; font-style: italic; }
+.gita .plain { margin: 0; font-size: 1.15rem; line-height: 1.55; font-weight: 500; }
+.gita blockquote { margin: 0; font-size: 1rem; line-height: 1.55; white-space: pre-line; font-style: italic; }
+.gita .orig-wrap { margin: .6rem 0 0; }
+.gita .orig-wrap summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--orange); width: max-content; }
+.gita .orig-wrap[open] summary { margin-bottom: .4rem; }
+.gita .orig-src { margin: .3rem 0 0; font-size: .78rem; color: var(--muted); }
 .gita .cite { margin: .7rem 0 0; font-size: .82rem; color: var(--muted); display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .gita .cite .row { margin-left: auto; gap: .1rem; }
 
