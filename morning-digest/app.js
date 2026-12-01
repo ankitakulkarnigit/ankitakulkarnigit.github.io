@@ -625,7 +625,7 @@
   function viewPlay() {
     var g = gameState(), cw = DATA.games.crossword;
     var html = "<h1>Play</h1>" +
-      '<p class="lede">' + (DATA.games.from_news ? "Two small puzzles made from today's stories." : "Two small puzzles for your coffee break.") +
+      '<p class="lede">' + (DATA.games.from_news ? "Three small puzzles for your coffee break. The crossword and shuffle come from today's stories." : "Three small puzzles for your coffee break.") +
       (S.streak.count ? ' <span class="streak">🔥 ' + plural(S.streak.count, "day") + "</span>" : "") + "</p>";
 
     // Crossword
@@ -671,7 +671,7 @@
             '<button class="btn sketch small" type="submit">Check</button>' +
             '<button class="icon-btn" type="button" data-hint' + (hint >= w.answer.length - 1 ? " disabled" : "") + '>Hint: next letter</button><span class="msg" role="status"></span></form>') + "</li>";
       }).join("") + "</ol>" +
-      '<p class="celebrate" id="shMsg">' + (g.sh.solved.length >= sh.length ? "All " + sh.length + " unscrambled! ✦" +
+      '<p class="celebrate" id="shMsg">' + (g.sh.solved.length >= sh.length ? (sh.length === 2 ? "Both" : "All " + sh.length) + " unscrambled! ✦" +
         hintNote(Object.keys(g.sh.hints).reduce(function (n, k) { return n + g.sh.hints[k]; }, 0)) : "") + "</p>";
     html += '<div class="section-head"><span class="num">03</span><h2>Word Sleuth</h2></div>' +
       '<p class="muted" style="margin:.3rem 0 .6rem;font-size:.92rem">Find today\'s five-letter word in six guesses. ' +
@@ -858,6 +858,7 @@
       fetch("data/gita.json").then(function (r) { return r.json(); }).catch(function () { return null; })
     ]).then(function (res) {
       DATA = res[0]; GITA = res[1];
+      DATA.games.shuffle = DATA.games.shuffle.slice(0, 2);  // two words a day, even from older builds
       // "New since your last visit": compare with the previous day's visit, not the last page load.
       var d = today();
       if (S.visitDay !== d) { S.lastVisit = S.visitStamp || null; S.visitDay = d; }
