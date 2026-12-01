@@ -245,6 +245,11 @@ pre.snippet { background: var(--card); border: 2px dashed var(--ink); border-rad
 .stop a.t { color: var(--ink); text-decoration: none; }
 .stop a.t:hover { color: var(--orange); text-decoration: underline wavy var(--orange) 1.5px; }
 @keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+.trail-sec { font: 700 1.35rem/1 var(--hand); color: var(--orange); padding: 1rem 0 .3rem 3.4rem; position: relative; }
+.trail-sec:first-child { padding-top: 0; }
+.pill.video { background: var(--sky); color: var(--ink); text-decoration: none; }
+.pill.video:hover { background: var(--marker); }
+.heads-up::before { background: var(--peach); }
 .study-teaser::before { background: var(--sky); }
 .next-list { list-style: none; margin: .2rem 0 .2rem; padding: 0; font-size: .95rem; }
 .crumbs { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }

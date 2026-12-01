@@ -514,21 +514,16 @@
   function quizNeed(st) { return Math.ceil(st.quiz.length * 0.75); }
 
   function lessonGate(st) {
-    var tk = ticks(st.id);
+    var tk = ticks(st.id), n = st.practice.length;
+    var got = st.practice.filter(function (p, i) { return tk["p" + i]; }).length;
+    var all = { ok: got === n, text: (st.kind === "contest" ? "Ticked off on S30" : /^s30-sd-/.test(st.id) && st.kind === "lesson" ? "Session studied and design sketched" : n === 1 ? "Problem solved" : "All " + n + " problems solved") + (n > 1 ? " (" + got + " of " + n + ")" : "") };
     if (st.kind === "checkpoint") {
-      var solved = st.practice.every(function (p, i) { return tk["p" + i]; });
       var rub = (st.rubric || []).filter(function (r, i) { return tk["r" + i]; }).length;
-      return [
-        { ok: solved, text: "Both problems solved" },
-        { ok: rub >= 4, text: "Rubric: 4 of " + st.rubric.length + " (you have " + rub + ")" }
-      ];
+      return [all, { ok: rub >= 4, text: "Rubric: 4 of " + st.rubric.length + " (you have " + rub + ")" }];
     }
-    var best = studyState().quiz[st.id], need = quizNeed(st), core = -1;
-    st.practice.forEach(function (p, i) { if (p.core && core < 0) core = i; });
-    return [
-      { ok: best >= need, text: "Quiz: " + need + " of " + st.quiz.length + " or better" + (best != null ? " (best so far " + best + ")" : "") },
-      { ok: !!tk["p" + core], text: /^sd-/.test(st.id) ? "Core exercise done in your own notes" : "Core problem solved" }
-    ];
+    if (!st.quiz || !st.quiz.length) return [all];
+    var best = studyState().quiz[st.id], need = quizNeed(st);
+    return [{ ok: best >= need, text: "Quiz: " + need + " of " + st.quiz.length + " or better" + (best != null ? " (best so far " + best + ")" : "") }, all];
   }
 
   function stickers(t) {
@@ -564,7 +559,7 @@
       '<div class="stat sketch"><b>' + pct + "%</b><span>of the trail</span></div></div>";
     if (nx) {
       html += '<div class="sketch card teaser"><div><p class="k" style="margin:0">Next stop: ' + esc(nx.stop.title) + "</p>" +
-        '<p class="muted" style="margin:0;font-size:.92rem">' + (nx.stop.ready ? (nx.stop.kind === "checkpoint" ? "A timed mock, about " + (nx.stop.minutes || 45) + " minutes" : "About " + (nx.stop.minutes || 45) + " minutes: read, one template, practice, a short quiz") : "Being written. It will appear here soon.") + "</p></div>" +
+        '<p class="muted" style="margin:0;font-size:.92rem">' + (nx.stop.ready ? esc(nx.stop.summary) : "Being written. It will appear here soon.") + "</p></div>" +
         (nx.stop.ready ? '<a class="btn sketch primary" href="#study/' + esc(nx.stop.id) + '">' + (ticks(nx.stop.id).seen ? "Continue" : "Start") + "</a>" : "") + "</div>";
     } else {
       html += '<div class="sketch card teaser"><p class="k" style="margin:0">Trail complete. Brilliant work!</p></div>';
@@ -572,16 +567,17 @@
     html += '<div class="meter" role="img" aria-label="' + pct + '% complete"><i style="width:' + pct + '%"></i></div>' + stickers(t) +
       '<div class="section-head"><span class="num">~</span><h2>The trail</h2></div><ol class="trail">' +
       list.map(function (s, i) {
+        var head = i === 0 || list[i - 1].section !== s.section ? '<li class="trail-sec">' + esc(s.section) + "</li>" : "";
         var done = isDone(s.id), open = isOpen(list, i), cur = open && !done;
         var state = done ? "done" : cur ? "cur" : "locked", cp = s.kind === "checkpoint";
         var mark = done ? "✓" : cur ? "→" : String(i + 1);
         var title = (done || cur) && s.ready ? '<a class="t" href="#study/' + esc(s.id) + '">' + esc(s.title) + "</a>" : '<span class="t">' + esc(s.title) + "</span>";
         var subline = state === "locked" ? (isOpen(list, i - 1) ? "Opens after " + esc(list[i - 1].title) : "Locked") :
           cur && !s.ready ? "Being written" : esc(s.summary);
-        return '<li class="stop ' + state + (cp ? " cp" : "") + '"><span class="dot" aria-hidden="true"><span>' + (cp && !done ? "★" : mark) + "</span></span><div>" +
+        return head + '<li class="stop ' + state + (cp ? " cp" : "") + '"><span class="dot" aria-hidden="true"><span>' + (cp && !done ? "★" : mark) + "</span></span><div>" +
           title + '<div class="s">' + (done ? '<span class="visually-hidden">Done. </span>' : cur ? '<span class="visually-hidden">Current stop. </span>' : '<span class="visually-hidden">Locked. </span>') + subline + "</div></div></li>";
       }).join("") + "</ol>" +
-      '<p class="note">Practice problems come from the S30 curriculum and open on LeetCode. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
+      '<p class="note">Stops follow your S30 curriculum sheet. Problems open on LeetCode; video links open on the S30 site and need your S30 sign-in. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
     return html;
   }
 
@@ -600,7 +596,7 @@
     if (!tk.seen) { tk.seen = 1; save(); }
     var head = '<p class="crumbs"><a href="#study">Study</a> · ' + esc(STUDY[f.track].title) + " · Stop " + (f.i + 1) + " of " + list.length + "</p>" +
       "<h1>" + esc(st.title) + "</h1>" +
-      '<div class="lesson-meta"><span class="tag">' + (st.minutes || 45) + " min</span>" + (st.s30 ? '<span class="tag">From S30: ' + esc(st.s30) + "</span>" : "") +
+      '<div class="lesson-meta"><span class="tag">' + (st.minutes || 45) + " min</span>" + (st.s30 ? '<span class="tag">S30 · ' + esc(st.s30) + "</span>" : "") +
       (isDone(st.id) ? '<span class="tag done-tag">Done ' + esc(fmtDate(studyState().done[st.id])) + "</span>" : "") + "</div>";
     var html = head + (st.body || []).map(block).join("");
     var cp = st.kind === "checkpoint";
@@ -609,18 +605,19 @@
       html += '<div class="sketch card timer-card"><div class="timer" id="timer" role="timer">' + fmtTimer(timerFor === st.id ? timerLeft : (st.minutes || 45) * 60) + "</div>" +
         '<div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn sketch primary" type="button" id="tStart">Start timer</button><button class="btn sketch" type="button" id="tReset">Reset</button></div></div>';
     }
-    html += (cp ? "" : stepH("Practise")) +
+    html += (cp ? "" : stepH(st.kind === "contest" ? "On S30" : /^s30-sd-/.test(st.id) ? "Do" : "Problems")) +
       st.practice.map(function (p, i) {
         return '<div class="prob"><input type="checkbox" id="pr' + i + '" data-tick="p' + i + '"' + (tk["p" + i] ? " checked" : "") + '><label class="grow" for="pr' + i + '">' +
           (p.url ? '<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>" : esc(p.title)) +
-          (p.core ? ' <span class="pill core">core</span>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
+          (p.core ? ' <span class="pill core">core</span>' : "") +
+          (p.video ? ' <a class="pill video" href="' + esc(safeUrl(p.video)) + '" target="_blank" rel="noopener">S30 video</a>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
       }).join("");
     if (cp) {
       html += '<h3 class="step-h">Score yourself</h3><p class="note">Tick what you actually did.</p>' +
         st.rubric.map(function (r, i) {
           return '<label class="rub"><input type="checkbox" data-tick="r' + i + '"' + (tk["r" + i] ? " checked" : "") + "> " + esc(r) + "</label>";
         }).join("");
-    } else {
+    } else if (st.quiz && st.quiz.length) {
       quizRun = { id: st.id, answers: {} };
       html += stepH("Quick check") + st.quiz.map(function (q, qi) {
         return '<div class="q"><p>' + (qi + 1) + ". " + inline(q.q) + "</p>" + q.options.map(function (o, oi) {
@@ -631,7 +628,7 @@
     var nx = list[f.i + 1];
     html += '<div class="sketch card gate" id="gate"><h3>' + (cp ? "Pass the checkpoint" : "Finish this stop") + '</h3><ul id="gateList"></ul>' +
       '<div class="row">' + (isDone(st.id) ? "" : '<button class="btn sketch primary" type="button" id="complete" disabled>Mark complete</button>') +
-      (cp ? "" : '<button class="btn sketch" type="button" id="retake">Retake quiz</button>') + "</div>" +
+      (st.quiz && st.quiz.length ? '<button class="btn sketch" type="button" id="retake">Retake quiz</button>' : "") + "</div>" +
       '<p class="celebrate" id="toast" aria-live="polite">' + (isDone(st.id) && nx ? 'Done. Next up: <a href="#study/' + esc(nx.id) + '">' + esc(nx.title) + "</a>" : "") + "</p>" +
       (cp ? '<p class="note">Didn\'t pass? The stop stays open. Review the lessons it covers and try again the next day.</p>' : "") + "</div>";
     return html;
@@ -640,6 +637,7 @@
   function block(b) {
     if (b.h) return '<h3 class="step-h">' + esc(b.h) + "</h3>";
     if (b.p) return "<p>" + inline(b.p) + "</p>";
+    if (b.note) return '<div class="sketch card heads-up"><p>' + inline(b.note) + "</p></div>";
     if (b.list) return "<ul class=\"lesson-list\">" + b.list.map(function (x) { return "<li>" + inline(x) + "</li>"; }).join("") + "</ul>";
     if (b.code) return '<pre class="code"><code>' + esc(b.code).replace(/(#[^\n]*)/g, '<span class="c">$1</span>') + "</code></pre>";
     if (b.table) {

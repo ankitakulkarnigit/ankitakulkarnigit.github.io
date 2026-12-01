@@ -1,14 +1,16 @@
 {
  "track": "dsa",
  "title": "DSA",
+ "source": "S30 curriculum sheet",
  "stops": [
   {
-   "id": "dsa-01-bigo",
-   "section": "Arrays & strings",
-   "title": "Big-O and how to practise",
+   "id": "s30-dsa-001-warmup-data-structures-and-big-o",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Warmup: data structures and Big-O",
+   "summary": "Warmup: Watch the S30 warm-up session on data structures",
    "minutes": 35,
    "s30": "Warmup",
-   "summary": "Time and space cost, reading constraints, the 4-step solve loop",
    "body": [
     {
      "h": "Learn"
@@ -80,20 +82,8 @@
    ],
    "practice": [
     {
-     "title": "Two Sum",
-     "url": "https://leetcode.com/problems/two-sum/",
-     "note": "Do the brute force first, then the hash map. Say both costs.",
-     "core": true
-    },
-    {
-     "title": "Contains Duplicate",
-     "url": "https://leetcode.com/problems/contains-duplicate/",
-     "note": "Three ways: nested loops, sorting, a set. Compare their costs."
-    },
-    {
-     "title": "Best Time to Buy and Sell Stock",
-     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
-     "note": "One pass, remembering the cheapest price so far."
+     "title": "Watch the S30 warm-up session on data structures",
+     "video": "https://www.thes30.com/problem/62f0b25c076e970004445d2c/solutions"
     }
    ],
    "quiz": [
@@ -142,164 +132,399 @@
      "why": "A working slow answer is worth more than a half-finished fast one, and spotting its repeated work is usually how you find the faster idea."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "dsa-02-prefix",
-   "section": "Arrays & strings",
-   "title": "Arrays and prefix sums",
-   "minutes": 45,
-   "s30": "Arrays-1, Hashing-2",
-   "summary": "Product of Array Except Self, Subarray Sum Equals K, Contiguous Array",
+   "id": "s30-dsa-002-design-1",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Design 1",
+   "summary": "Design: Design HashMap, Min Stack",
+   "minutes": 60,
+   "s30": "Design-1",
    "body": [
     {
-     "h": "Learn"
+     "h": "Key ideas"
     },
     {
-     "p": "A **prefix sum** array stores running totals: `prefix[i]` is the sum of the first i numbers. Once you have it, the sum of any slice `nums[l..r]` is `prefix[r+1] - prefix[l]`, an O(1) answer after one O(n) pass."
+     "p": "Design problems ask you to build a data structure with a given set of operations, each at a target cost. Start by listing the operations and the cost each one needs, then pick the pieces that give you those costs."
     },
     {
-     "p": "The trick gets really useful with a hash map. A subarray ending at index j sums to k exactly when some earlier prefix equals `current - k`. So you walk once, keep a count of every prefix sum seen so far, and add up matches. This works even with negative numbers, where a sliding window fails."
+     "list": [
+      "**Design HashMap.** An array of buckets. `hash(key) % size` picks a bucket; each bucket holds a small list (chaining) for keys that collide. With a decent hash and enough buckets, get, put and remove are O(1) on average.",
+      "**Min Stack.** Every push also records the minimum so far, either as a pair `(value, min_so_far)` on one stack or on a second stack. The minimum then never needs recomputing when you pop."
+     ]
     },
     {
-     "p": "The same idea works for products and other running values: build the answer from what is on the left and what is on the right of each index."
-    },
-    {
-     "h": "The template"
-    },
-    {
-     "code": "def count_subarrays_with_sum(nums, k):\n    seen = {0: 1}          # prefix sum -> how many times we've seen it\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)   # earlier prefixes that make a k-sum\n        seen[total] = seen.get(total, 0) + 1\n    return count"
-    },
-    {
-     "h": "Worked trace: nums = [1, 2, 1, -1, 2], k = 3"
-    },
-    {
-     "table": {
-      "head": [
-       "x",
-       "running total",
-       "total − k",
-       "matches",
-       "count"
-      ],
-      "rows": [
-       [
-        "1",
-        "1",
-        "−2",
-        "0",
-        "0"
-       ],
-       [
-        "2",
-        "3",
-        "0",
-        "1 (the empty prefix)",
-        "1"
-       ],
-       [
-        "1",
-        "4",
-        "1",
-        "1",
-        "2"
-       ],
-       [
-        "−1",
-        "3",
-        "0",
-        "1",
-        "3"
-       ],
-       [
-        "2",
-        "5",
-        "2",
-        "0",
-        "3"
-       ]
-      ]
-     }
-    },
-    {
-     "p": "The three subarrays are [1, 2], [2, 1] and [1, 2, 1, −1]."
+     "code": "class MinStack:\n    def __init__(self):\n        self.st = []                      # (value, min so far)\n    def push(self, x):\n        m = min(x, self.st[-1][1]) if self.st else x\n        self.st.append((x, m))\n    def pop(self):\n        self.st.pop()\n    def top(self):\n        return self.st[-1][0]\n    def getMin(self):\n        return self.st[-1][1]             # O(1): stored, not searched"
     }
    ],
    "practice": [
     {
-     "title": "Product of Array Except Self",
-     "url": "https://leetcode.com/problems/product-of-array-except-self/",
-     "note": "A left-products pass, then a right-products pass. No division.",
-     "core": true
+     "title": "Design HashMap",
+     "url": "https://leetcode.com/problems/design-hashmap/",
+     "video": "https://www.thes30.com/problem/5c91d611fdc132001682c132/solutions"
     },
     {
-     "title": "Subarray Sum Equals K",
-     "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
-     "note": "The template above, nearly word for word."
-    },
-    {
-     "title": "Contiguous Array",
-     "url": "https://leetcode.com/problems/contiguous-array/",
-     "note": "Treat 0 as −1; equal counts means a prefix sum repeats. Store the first index of each sum."
+     "title": "Min Stack",
+     "url": "https://leetcode.com/problems/min-stack/description/",
+     "video": "https://www.thes30.com/problem/5c91d827fdc132001682c134/solutions"
     }
    ],
    "quiz": [
     {
-     "q": "With prefix[0] = 0 and prefix[i] = sum of the first i numbers, what is the sum of nums[2..5]?",
+     "q": "In a chained hash map, what happens when two keys hash to the same bucket?",
      "options": [
-      "prefix[5] − prefix[2]",
-      "prefix[6] − prefix[2]",
-      "prefix[6] − prefix[1]",
-      "prefix[5] − prefix[1]"
+      "The second key overwrites the first",
+      "Both live in that bucket's list, and a lookup scans the list",
+      "The map doubles in size right away",
+      "The second insert fails"
      ],
      "answer": 1,
-     "why": "prefix[6] covers indices 0 to 5, and prefix[2] covers 0 and 1. Subtracting leaves 2 to 5."
+     "why": "Chaining keeps colliding keys side by side. Lookups stay O(1) on average as long as each list stays short."
     },
     {
-     "q": "Why does the hash map start as {0: 1}?",
+     "q": "Why does Min Stack store the minimum with every element?",
      "options": [
-      "To avoid a KeyError",
-      "So a subarray that starts at index 0 is counted",
-      "Because k is never 0",
-      "It speeds up the lookups"
+      "To sort the stack",
+      "So getMin stays O(1) even after pops",
+      "To save memory",
+      "Because Python lists can't be searched"
      ],
      "answer": 1,
-     "why": "If the running total itself equals k, the matching earlier prefix is the empty one, with sum 0."
+     "why": "After a pop, the minimum of what's left is already stored on the new top. Nothing has to be rescanned."
     },
     {
-     "q": "Why does this beat a sliding window for Subarray Sum Equals K?",
+     "q": "What is the worst-case cost of get in a chained hash map?",
      "options": [
-      "It uses less memory",
-      "It still works with negative numbers",
-      "It runs in O(log n)",
-      "It doesn't need the array to be read"
+      "O(1)",
+      "O(log n)",
+      "O(n), if every key lands in one bucket",
+      "O(n²)"
      ],
-     "answer": 1,
-     "why": "With negatives, growing a window can lower the sum, so you can't tell when to shrink. Prefix sums don't care about the sign."
+     "answer": 2,
+     "why": "A bad hash function or adversarial keys can pile everything into one list. In interviews, state average O(1) and mention this."
     },
     {
-     "q": "In Contiguous Array, what does it mean when the same running total appears twice?",
+     "q": "Your hash map's buckets are getting long. What is the usual fix?",
      "options": [
-      "The array is sorted",
-      "The slice between those two points has equal 0s and 1s",
-      "There is a duplicate value",
-      "The answer is 0"
+      "Switch to a stack",
+      "Resize: allocate more buckets and rehash every key",
+      "Delete old keys",
+      "Sort each bucket"
      ],
      "answer": 1,
-     "why": "With 0 counted as −1, a slice that sums to zero has equal numbers of each, and a zero-sum slice is exactly where a prefix repeats."
+     "why": "When the load factor (keys ÷ buckets) passes a threshold, real hash maps grow and rehash. Each resize is O(n), but it's rare, so inserts stay O(1) amortised."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "dsa-03-hashing",
-   "section": "Arrays & strings",
-   "title": "Hashing",
-   "minutes": 40,
+   "id": "s30-dsa-003-design-2",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Design 2",
+   "summary": "Design, Stack: Implement Queue using Stacks, Design HashSet",
+   "minutes": 60,
+   "s30": "Design-2",
+   "body": [
+    {
+     "h": "Key ideas"
+    },
+    {
+     "list": [
+      "**Queue using stacks.** Push onto an `in` stack. To pop or peek, take from an `out` stack; only when `out` is empty, pour everything from `in` into it, which reverses the order. Each element moves at most twice, so every operation is O(1) amortised.",
+      "**Design HashSet.** The same bucket idea as the HashMap, storing keys only. S30's version often uses double hashing: a primary array of secondary arrays, created lazily, so memory stays small until keys arrive."
+     ]
+    },
+    {
+     "code": "class MyQueue:\n    def __init__(self):\n        self.inn, self.out = [], []\n    def push(self, x):\n        self.inn.append(x)\n    def _shift(self):\n        if not self.out:                  # only refill when empty\n            while self.inn:\n                self.out.append(self.inn.pop())\n    def pop(self):\n        self._shift(); return self.out.pop()\n    def peek(self):\n        self._shift(); return self.out[-1]\n    def empty(self):\n        return not self.inn and not self.out"
+    }
+   ],
+   "practice": [
+    {
+     "title": "Implement Queue using Stacks",
+     "url": "https://leetcode.com/problems/implement-queue-using-stacks/description/",
+     "video": "https://www.thes30.com/problem/5c922c1be6d6fe0016ffea9b/solutions"
+    },
+    {
+     "title": "Design HashSet",
+     "url": "https://leetcode.com/problems/design-hashset/description/",
+     "video": "https://www.thes30.com/problem/5c91d568fdc132001682c131/solutions"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why only pour from the in-stack when the out-stack is empty?",
+     "options": [
+      "It's faster to code",
+      "Pouring earlier would put newer items in front of older ones and break FIFO order",
+      "Stacks can't be merged",
+      "To save memory"
+     ],
+     "answer": 1,
+     "why": "The out-stack's top must always be the oldest item. Adding to it while it still has items would bury the older ones."
+    },
+    {
+     "q": "What does 'O(1) amortised' mean for the two-stack queue?",
+     "options": [
+      "Every single call is O(1)",
+      "One call can be O(n), but averaged over many calls the cost per call is O(1)",
+      "It is O(log n)",
+      "It only applies to push"
+     ],
+     "answer": 1,
+     "why": "A pour can move n items, but each item is poured once in its life, so n operations cost O(n) in total."
+    },
+    {
+     "q": "In a lazily allocated two-level HashSet, when is a secondary array created?",
+     "options": [
+      "When the set is constructed",
+      "The first time a key maps to that primary slot",
+      "On every remove",
+      "Never; it's fixed size"
+     ],
+     "answer": 1,
+     "why": "Creating inner arrays only on demand keeps memory proportional to the keys you actually store."
+    },
+    {
+     "q": "Which operation does a HashSet not need that a HashMap does?",
+     "options": [
+      "Add",
+      "Contains",
+      "Storing a value with each key",
+      "Remove"
+     ],
+     "answer": 2,
+     "why": "A set only answers 'is this key here?'. A map also keeps a value per key."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-004-binary-search-1",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Binary Search 1",
+   "summary": "Binary Search: Search in Rotated Sorted Array, Search in a Sorted Array of Unknown Size, Search a 2D Matrix",
+   "minutes": 90,
+   "s30": "Binary Search - 1",
+   "body": [
+    {
+     "h": "Key ideas"
+    },
+    {
+     "p": "Binary search works whenever you can look at the middle and know which half can't hold the answer. The array doesn't need to be fully sorted, just structured enough to rule out a half each step."
+    },
+    {
+     "list": [
+      "**Rotated sorted array.** One half around `mid` is always sorted. Check whether the target lies inside that sorted half's range; if so go there, otherwise go to the other half.",
+      "**Unknown size.** First find a range by doubling `hi` (1, 2, 4, 8…) until the value there passes the target, then binary search inside it. Still O(log n).",
+      "**2D matrix.** If each row starts after the previous row ends, treat it as one sorted array of length m × n: index `i` is cell `(i // n, i % n)`."
+     ]
+    },
+    {
+     "code": "def search_rotated(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:               # left half is sorted\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:                                   # right half is sorted\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1"
+    }
+   ],
+   "practice": [
+    {
+     "title": "Search in Rotated Sorted Array",
+     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/description/",
+     "video": "https://www.thes30.com/problem/5c910dbe6b94da0016a57018/solutions"
+    },
+    {
+     "title": "Search in a Sorted Array of Unknown Size",
+     "url": "https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/description/",
+     "video": "https://www.thes30.com/problem/5c913a71ac28430016b3c189/solutions"
+    },
+    {
+     "title": "Search a 2D Matrix",
+     "url": "https://leetcode.com/problems/search-a-2d-matrix/description/",
+     "video": "https://www.thes30.com/problem/5fcb5fb74280b70004e545c0/solutions"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In a rotated sorted array, what is always true around mid?",
+     "options": [
+      "Both halves are sorted",
+      "At least one half is sorted",
+      "Neither half is sorted",
+      "The minimum is at mid"
+     ],
+     "answer": 1,
+     "why": "The rotation point falls in at most one half, so the other half is in order. That's the half you can reason about."
+    },
+    {
+     "q": "How do you search an array of unknown size?",
+     "options": [
+      "Scan until the end",
+      "Double the upper bound until it passes the target, then binary search",
+      "Guess the size",
+      "Start in the middle"
+     ],
+     "answer": 1,
+     "why": "Doubling takes O(log n) steps to bracket the target, and the binary search inside the bracket is another O(log n)."
+    },
+    {
+     "q": "In an m × n matrix treated as one sorted list, which cell is index i?",
+     "options": [
+      "(i % n, i // n)",
+      "(i // n, i % n)",
+      "(i // m, i % m)",
+      "(i, i)"
+     ],
+     "answer": 1,
+     "why": "Each row holds n cells, so i // n is the row and i % n the column."
+    },
+    {
+     "q": "What is wrong with `while lo < hi` combined with `hi = mid - 1` when searching for an exact value?",
+     "options": [
+      "Nothing",
+      "It can stop before checking the last remaining element",
+      "It runs forever",
+      "It's O(n)"
+     ],
+     "answer": 1,
+     "why": "When lo equals hi, one candidate is left unchecked. Pair `lo <= hi` with `mid ± 1` updates, or `lo < hi` with `hi = mid`."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-005-binary-search-2",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Binary Search 2",
+   "summary": "Binary Search: Find First and Last position of Element in Sorted Array, Find Minimum in Rotated Sorted Array, Find Peak Element",
+   "minutes": 90,
+   "s30": "Binary Search - 2",
+   "body": [
+    {
+     "h": "Key ideas"
+    },
+    {
+     "p": "These three problems search for a boundary rather than an exact value. The habit to build: decide what is true on each side of the boundary, and keep the answer inside `[lo, hi]` at every step."
+    },
+    {
+     "list": [
+      "**First and last position.** Run two searches. For the first, when you find the target, record it and keep going left (`hi = mid - 1`); for the last, keep going right.",
+      "**Minimum in a rotated array.** Compare `nums[mid]` with `nums[hi]`. If it's bigger, the minimum is to the right of mid; otherwise it's at mid or to its left (`hi = mid`).",
+      "**Peak element.** If `nums[mid] < nums[mid + 1]`, you're on an uphill slope, so a peak exists to the right. Otherwise one exists at mid or to its left."
+     ]
+    },
+    {
+     "code": "def first_position(nums, target):\n    lo, hi, ans = 0, len(nums) - 1, -1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] >= target:\n            if nums[mid] == target:\n                ans = mid          # remember it, keep looking left\n            hi = mid - 1\n        else:\n            lo = mid + 1\n    return ans"
+    }
+   ],
+   "practice": [
+    {
+     "title": "Find First and Last position of Element in Sorted Array",
+     "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/",
+     "video": "https://www.thes30.com/problem/5ca750e20352c00016ad6bec/solutions"
+    },
+    {
+     "title": "Find Minimum in Rotated Sorted Array",
+     "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/",
+     "video": "https://www.thes30.com/problem/5cade554508de5001608676e/solutions"
+    },
+    {
+     "title": "Find Peak Element",
+     "url": "https://leetcode.com/problems/find-peak-element/description/",
+     "video": "https://www.thes30.com/problem/5cbedee1b8b0fd0016849fa5/solutions"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "To find the first position of a target, what do you do after finding it at mid?",
+     "options": [
+      "Return mid",
+      "Record mid and continue searching left",
+      "Continue searching right",
+      "Scan left one by one"
+     ],
+     "answer": 1,
+     "why": "There may be equal values to the left. Recording and continuing keeps it O(log n); scanning would be O(n) on an all-equal array."
+    },
+    {
+     "q": "Finding the minimum of a rotated array: nums[mid] > nums[hi]. Where is the minimum?",
+     "options": [
+      "At mid",
+      "Left of mid",
+      "Strictly right of mid",
+      "At hi"
+     ],
+     "answer": 2,
+     "why": "A bigger value before a smaller one means the drop (the rotation point) is between mid and hi."
+    },
+    {
+     "q": "Why does binary search find a peak even though the array isn't sorted?",
+     "options": [
+      "It doesn't; it's O(n)",
+      "Walking uphill must eventually reach a peak, so you can always discard the downhill side",
+      "Peaks are always in the middle",
+      "Because the array is rotated"
+     ],
+     "answer": 1,
+     "why": "The ends count as minus infinity. If mid < mid+1, the right side rises from mid and must come down somewhere, so a peak is there."
+    },
+    {
+     "q": "Why `hi = mid` instead of `hi = mid - 1` in the rotated-minimum search?",
+     "options": [
+      "It's a style choice",
+      "mid itself might be the minimum, so it must stay in range",
+      "To avoid overflow",
+      "It makes the loop faster"
+     ],
+     "answer": 1,
+     "why": "When nums[mid] <= nums[hi], mid could be the answer. Dropping it could skip the minimum."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-006-mock-1",
+   "section": "Week 1",
+   "kind": "checkpoint",
+   "title": "Mock interview 1",
+   "summary": "Timed, no notes: Binary Search, Design",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Find Missing Number in a sorted array",
+     "video": "https://www.thes30.com/problem/5d36b597f8c7f50017f14135/solutions",
+     "note": "Binary Search. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Design Min Heap",
+     "video": "https://www.thes30.com/problem/5d36b787f8c7f50017f14137/solutions",
+     "note": "Design. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-007-hashing-1",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "Hashing 1",
+   "summary": "Hashing: Group Anagrams, Isomorphic Strings, Word Pattern",
+   "minutes": 90,
    "s30": "Hashing-1",
-   "summary": "Group Anagrams, Isomorphic Strings, Word Pattern",
    "body": [
     {
      "h": "Learn"
@@ -327,19 +552,18 @@
    "practice": [
     {
      "title": "Group Anagrams",
-     "url": "https://leetcode.com/problems/group-anagrams/",
-     "note": "Try both keys: the sorted word, and the 26-count tuple.",
-     "core": true
+     "url": "https://leetcode.com/problems/group-anagrams/description/",
+     "video": "https://www.thes30.com/problem/5c910f5a6b94da0016a5701c/solutions"
     },
     {
      "title": "Isomorphic Strings",
-     "url": "https://leetcode.com/problems/isomorphic-strings/",
-     "note": "Two maps, one each way. 'ab' → 'aa' must fail."
+     "url": "https://leetcode.com/problems/isomorphic-strings/description/",
+     "video": "https://www.thes30.com/problem/5d48176c9fdc4a0017f28b97/solutions"
     },
     {
      "title": "Word Pattern",
-     "url": "https://leetcode.com/problems/word-pattern/",
-     "note": "Isomorphic Strings again, with words instead of letters."
+     "url": "https://leetcode.com/problems/word-pattern/description/",
+     "video": "https://www.thes30.com/problem/5cacf37e82bb040016d0df08/solutions"
     }
    ],
    "quiz": [
@@ -388,16 +612,271 @@
      "why": "It's O(1) on average. If many keys land in one bucket, a lookup can scan them all. In interviews you state average O(1)."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "dsa-04-twoptr",
-   "section": "Arrays & strings",
-   "title": "Two pointers",
+   "id": "s30-dsa-008-hashing-2",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "Hashing 2",
+   "summary": "Hashing: Subarray Sum Equals K, Contiguous Array, Longest Palindrome",
+   "minutes": 90,
+   "s30": "Hashing-2",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "A **prefix sum** array stores running totals: `prefix[i]` is the sum of the first i numbers. Once you have it, the sum of any slice `nums[l..r]` is `prefix[r+1] - prefix[l]`, an O(1) answer after one O(n) pass."
+    },
+    {
+     "p": "The trick gets really useful with a hash map. A subarray ending at index j sums to k exactly when some earlier prefix equals `current - k`. So you walk once, keep a count of every prefix sum seen so far, and add up matches. This works even with negative numbers, where a sliding window fails."
+    },
+    {
+     "p": "The same idea works for products and other running values: build the answer from what is on the left and what is on the right of each index."
+    },
+    {
+     "h": "The template"
+    },
+    {
+     "p": "**Longest Palindrome** is a counting warm-down: every pair of a letter can go on both sides, and at most one odd letter sits in the middle."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Subarray Sum Equals K",
+     "url": "https://leetcode.com/problems/subarray-sum-equals-k/description/",
+     "video": "https://www.thes30.com/problem/5c9114b66b94da0016a57020/solutions"
+    },
+    {
+     "title": "Contiguous Array",
+     "url": "https://leetcode.com/problems/contiguous-array/description/",
+     "video": "https://www.thes30.com/problem/5cee595ede257300177ebef2/solutions"
+    },
+    {
+     "title": "Longest Palindrome",
+     "url": "https://leetcode.com/problems/longest-palindrome/description/",
+     "video": "https://www.thes30.com/problem/5cee58d1de257300177ebef1/solutions"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does the hash map start as {0: 1}?",
+     "options": [
+      "To avoid a KeyError",
+      "So a subarray that starts at index 0 is counted",
+      "Because k is never 0",
+      "It speeds up the lookups"
+     ],
+     "answer": 1,
+     "why": "If the running total itself equals k, the matching earlier prefix is the empty one, with sum 0."
+    },
+    {
+     "q": "Why does this beat a sliding window for Subarray Sum Equals K?",
+     "options": [
+      "It uses less memory",
+      "It still works with negative numbers",
+      "It runs in O(log n)",
+      "It doesn't need the array to be read"
+     ],
+     "answer": 1,
+     "why": "With negatives, growing a window can lower the sum, so you can't tell when to shrink. Prefix sums don't care about the sign."
+    },
+    {
+     "q": "In Contiguous Array, what does it mean when the same running total appears twice?",
+     "options": [
+      "The array is sorted",
+      "The slice between those two points has equal 0s and 1s",
+      "There is a duplicate value",
+      "The answer is 0"
+     ],
+     "answer": 1,
+     "why": "With 0 counted as −1, a slice that sums to zero has equal numbers of each, and a zero-sum slice is exactly where a prefix repeats."
+    },
+    {
+     "q": "Longest Palindrome: letter counts are a:3, b:2, c:1. How long is the longest palindrome you can build?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "answer": 1,
+     "why": "Use pairs: a gives 2, b gives 2, which is 4. One leftover odd letter goes in the middle, so 5."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-009-dp-1",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "DP 1",
+   "summary": "Dynamic Programming: Coin Change, House Robber",
+   "minutes": 60,
+   "s30": "DP-1",
+   "body": [
+    {
+     "note": "The sheet brings in dynamic programming early, before trees and recursion. If it feels hard, that's the order, not you: think of each DP as \"recursion plus a memo\", and it's fine to come back after the Trees stops."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Coin Change",
+     "url": "https://leetcode.com/problems/coin-change/description/",
+     "video": "https://www.thes30.com/problem/5c92298ce6d6fe0016ffea97/solutions"
+    },
+    {
+     "title": "House Robber",
+     "url": "https://leetcode.com/problems/house-robber/description/",
+     "video": "https://www.thes30.com/problem/5c9117186b94da0016a57024/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-010-dp-2",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "DP 2",
+   "summary": "Dynamic Programming: Paint House, Coin Change II",
+   "minutes": 60,
+   "s30": "DP-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Paint House",
+     "url": "https://leetcode.com/problems/paint-house/description/",
+     "video": "https://www.thes30.com/problem/5c9119fb6b94da0016a5702d/solutions"
+    },
+    {
+     "title": "Coin Change II",
+     "url": "https://leetcode.com/problems/coin-change-ii/description/",
+     "video": "https://www.thes30.com/problem/5c9229c5e6d6fe0016ffea98/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-011-dp-3",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "DP 3",
+   "summary": "Dynamic Programming: Minimum Falling Path Sum, Delete and Earn",
+   "minutes": 60,
+   "s30": "DP-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Minimum Falling Path Sum",
+     "url": "https://leetcode.com/problems/minimum-falling-path-sum/description/"
+    },
+    {
+     "title": "Delete and Earn",
+     "url": "https://leetcode.com/problems/delete-and-earn/description/",
+     "video": "https://www.thes30.com/problem/5c9119916b94da0016a5702c/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-012-mock-2",
+   "section": "Week 2",
+   "kind": "checkpoint",
+   "title": "Mock interview 2",
+   "summary": "Timed, no notes: Hashing,Two Pointers,Binary Search, DP",
    "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Two Sum",
+     "video": "https://www.thes30.com/problem/5ce1352194f1640017ba4401/solutions",
+     "note": "Hashing,Two Pointers,Binary Search. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "0-1 Knapsack Problem",
+     "video": "https://www.thes30.com/problem/5d36b98af8c7f50017f14138/solutions",
+     "note": "DP. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-013-arrays-1",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "Arrays 1",
+   "summary": "Arrays: Product of Array Except Itself, Diagonal Traverse, Spiral Matrix",
+   "minutes": 90,
+   "s30": "Arrays-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Product of Array Except Itself",
+     "url": "https://leetcode.com/problems/product-of-array-except-self/description/",
+     "video": "https://www.thes30.com/problem/5ece03ccccde920004d0038f/solutions"
+    },
+    {
+     "title": "Diagonal Traverse",
+     "url": "https://leetcode.com/problems/diagonal-traverse/description/",
+     "video": "https://www.thes30.com/problem/5c9117956b94da0016a57026/solutions"
+    },
+    {
+     "title": "Spiral Matrix",
+     "url": "https://leetcode.com/problems/spiral-matrix/description/",
+     "video": "https://www.thes30.com/problem/5c92268de6d6fe0016ffea90/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-014-arrays-2",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "Arrays 2",
+   "summary": "Arrays: Find All Numbers Disappeared in an Array, Max and min, Game of Life",
+   "minutes": 90,
+   "s30": "Arrays-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Find All Numbers Disappeared in an Array",
+     "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/description/",
+     "video": "https://www.thes30.com/problem/5c91764ae9fbe7001648a7a6/solutions"
+    },
+    {
+     "title": "Max and min",
+     "url": "https://www.geeksforgeeks.org/maximum-and-minimum-in-an-array/",
+     "video": "https://www.thes30.com/problem/5c91047b6b94da0016a57012/solutions"
+    },
+    {
+     "title": "Game of Life",
+     "url": "https://leetcode.com/problems/game-of-life/description/",
+     "video": "https://www.thes30.com/problem/5d3bf52cfeccf7001762a41c/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-015-two-pointers-1",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "Two Pointers 1",
+   "summary": "Two Pointers: Sort Colors, 3Sum, Container With Most Water",
+   "minutes": 90,
    "s30": "Two Pointers-1",
-   "summary": "Sort Colors, 3Sum, Container With Most Water",
    "body": [
     {
      "h": "Learn"
@@ -424,20 +903,17 @@
    ],
    "practice": [
     {
-     "title": "3Sum",
-     "url": "https://leetcode.com/problems/3sum/",
-     "note": "Sort, fix one number, two-pointer the rest. Skip duplicates in all three places.",
-     "core": true
+     "title": "Sort Colors",
+     "url": "https://leetcode.com/problems/sort-colors/description/"
     },
     {
-     "title": "Sort Colors",
-     "url": "https://leetcode.com/problems/sort-colors/",
-     "note": "Dutch flag: low, mid, high. Don't advance mid after a swap with high."
+     "title": "3Sum",
+     "url": "https://leetcode.com/problems/3sum/description/"
     },
     {
      "title": "Container With Most Water",
-     "url": "https://leetcode.com/problems/container-with-most-water/",
-     "note": "Always move the shorter wall, and be ready to say why."
+     "url": "https://leetcode.com/problems/container-with-most-water/description/",
+     "video": "https://www.thes30.com/problem/5cf79b72f3d5d900175c5af7/solutions"
     }
    ],
    "quiz": [
@@ -486,16 +962,687 @@
      "why": "The value that came from high is unknown: it could be a 0, a 1 or a 2. Look at it before moving on."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "dsa-05-window",
-   "section": "Arrays & strings",
-   "title": "Sliding window",
+   "id": "s30-dsa-016-two-pointers-2",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "Two Pointers 2",
+   "summary": "Two Pointers: Merge Sorted Array, Search a 2D Matrix II, Remove Duplicates from Sorted Array II",
+   "minutes": 90,
+   "s30": "Two Pointers-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Merge Sorted Array",
+     "url": "https://leetcode.com/problems/merge-sorted-array/description/",
+     "video": "https://www.thes30.com/problem/5cf79ccbf3d5d900175c5af8/solutions"
+    },
+    {
+     "title": "Search a 2D Matrix II",
+     "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/description/",
+     "video": "https://www.thes30.com/problem/5c91d3a5fdc132001682c12e/solutions"
+    },
+    {
+     "title": "Remove Duplicates from Sorted Array II",
+     "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/description/",
+     "video": "https://www.thes30.com/problem/5ce2c0b588254a0017b846bf/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-017-s30-contest-nutanix",
+   "section": "Week 3",
+   "kind": "contest",
+   "title": "S30 contest: Nutanix",
+   "summary": "Done on the S30 site",
+   "minutes": 90,
+   "body": [
+    {
+     "p": "This one happens on the S30 site, so there's nothing to solve here. Tick it off when you've done it there."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Took the contest on S30",
+     "note": "On the S30 site",
+     "video": "https://www.thes30.com/problem/5db27d9ba368590004f8f324/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-018-mock-3",
+   "section": "Week 3",
+   "kind": "checkpoint",
+   "title": "Mock interview 3",
+   "summary": "Timed, no notes: Arrays, Two Pointers, Hashing",
    "minutes": 45,
-   "s30": "Strings-1, Strings-2, Misc-5",
-   "summary": "Longest Substring Without Repeating Characters, Find All Anagrams, Max Consecutive Ones III",
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Pascal's Triangle",
+     "video": "https://www.thes30.com/problem/5ca62c9f621f200016b259d3/solutions",
+     "note": "Arrays. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "K-diff Pairs in an Array",
+     "video": "https://www.thes30.com/problem/5d3473198481bc00170f7161/solutions",
+     "note": "Two Pointers, Hashing. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-019-trees-1",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "Trees 1",
+   "summary": "Trees, DFS: Validate Binary Search Tree, Construct Binary Tree from Preorder and Inorder Traversal",
+   "minutes": 60,
+   "s30": "Trees-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Validate Binary Search Tree",
+     "url": "https://leetcode.com/problems/validate-binary-search-tree/description/",
+     "video": "https://www.thes30.com/problem/5cf8df424e72bd0017b7f8d2/solutions"
+    },
+    {
+     "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+     "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/",
+     "video": "https://www.thes30.com/problem/5cf8dd334e72bd0017b7f8cf/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-020-trees-2",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "Trees 2",
+   "summary": "Trees, DFS, Tree: Construct Binary Tree From Inorder and Postorder Traversal, Sum Root to Leaf Numbers",
+   "minutes": 60,
+   "s30": "Trees-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Construct Binary Tree From Inorder and Postorder Traversal",
+     "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/description/",
+     "video": "https://www.thes30.com/problem/5c9113666b94da0016a5701f/solutions"
+    },
+    {
+     "title": "Sum Root to Leaf Numbers",
+     "url": "https://leetcode.com/problems/sum-root-to-leaf-numbers/description/",
+     "video": "https://www.thes30.com/problem/5cf8dddf4e72bd0017b7f8d0/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-021-trees-3",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "Trees 3",
+   "summary": "Tree: Path Sum II, Symmetric Tree",
+   "minutes": 60,
+   "s30": "Trees-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Path Sum II",
+     "url": "https://leetcode.com/problems/path-sum-ii/description/",
+     "video": "https://www.thes30.com/problem/5cf8de314e72bd0017b7f8d1/solutions"
+    },
+    {
+     "title": "Symmetric Tree",
+     "url": "https://leetcode.com/problems/symmetric-tree/description/",
+     "video": "https://www.thes30.com/problem/5cf8dba34e72bd0017b7f8ce/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-022-linkedlist-1",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "LinkedList 1",
+   "summary": "Linked List: Reverse Linked List, Remove Nth Node From End of List, Linked List Cycle II",
+   "minutes": 90,
+   "s30": "LinkedList-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Reverse Linked List",
+     "url": "https://leetcode.com/problems/reverse-linked-list/description/",
+     "video": "https://www.thes30.com/problem/5dbbeca5f32a0a0004710033/solutions"
+    },
+    {
+     "title": "Remove Nth Node From End of List",
+     "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/description/",
+     "video": "https://www.thes30.com/problem/5cfe233d3a62bc0017e551e2/solutions"
+    },
+    {
+     "title": "Linked List Cycle II",
+     "url": "https://leetcode.com/problems/linked-list-cycle-ii/description/",
+     "video": "https://www.thes30.com/problem/5cfe24093a62bc0017e551e3/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-023-linkedlist-2",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "LinkedList 2",
+   "summary": "Tree, Linked List: Binary Search Tree Iterator, Reorder List, Deletion of Node Without Head Pointer, Intersection of Two Linked Lists",
+   "minutes": 120,
+   "s30": "LinkedList-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Binary Search Tree Iterator",
+     "url": "https://leetcode.com/problems/binary-search-tree-iterator/description/",
+     "video": "https://www.thes30.com/problem/5e59681cfca77400043c0bf2/solutions"
+    },
+    {
+     "title": "Reorder List",
+     "url": "https://leetcode.com/problems/reorder-list/description/",
+     "video": "https://www.thes30.com/problem/5cfe248a3a62bc0017e551e4/solutions"
+    },
+    {
+     "title": "Deletion of Node Without Head Pointer",
+     "url": "https://www.geeksforgeeks.org/problems/delete-without-head-pointer/1"
+    },
+    {
+     "title": "Intersection of Two Linked Lists",
+     "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/description/",
+     "video": "https://www.thes30.com/problem/5c922af5e6d6fe0016ffea99/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-024-mock-4",
+   "section": "Week 4",
+   "kind": "checkpoint",
+   "title": "Mock interview 4",
+   "summary": "Timed, no notes: LinkedList, Trees",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Palindrome Linked List",
+     "video": "https://www.thes30.com/problem/5d3e530940a5360017e17fb5/solutions",
+     "note": "LinkedList. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Balanced Binary Tree",
+     "video": "https://www.thes30.com/problem/5d3bf1e6feccf7001762a41a/solutions",
+     "note": "Trees. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-025-bfs-1",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "BFS 1",
+   "summary": "BFS, DFS: Binary Tree Level Order Traversal, Course Schedule, Binary Tree Right Side View",
+   "minutes": 90,
+   "s30": "BFS-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Binary Tree Level Order Traversal",
+     "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/description/",
+     "video": "https://www.thes30.com/problem/5c910e8f6b94da0016a5701a/solutions"
+    },
+    {
+     "title": "Course Schedule",
+     "url": "https://leetcode.com/problems/course-schedule/description/",
+     "video": "https://www.thes30.com/problem/5c91ce0ffdc132001682c124/solutions"
+    },
+    {
+     "title": "Binary Tree Right Side View",
+     "url": "https://leetcode.com/problems/binary-tree-right-side-view/description/",
+     "video": "https://www.thes30.com/problem/5d00c3e3b190ff0017faa597/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-026-bfs-2",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "BFS 2",
+   "summary": "BFS: Cousins in Binary Tree, Rotting Oranges, Employee Importance",
+   "minutes": 90,
+   "s30": "BFS-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Cousins in Binary Tree",
+     "url": "https://leetcode.com/problems/cousins-in-binary-tree/description/",
+     "video": "https://www.thes30.com/problem/5d00c43db190ff0017faa598/solutions"
+    },
+    {
+     "title": "Rotting Oranges",
+     "url": "https://leetcode.com/problems/rotting-oranges/description/",
+     "video": "https://www.thes30.com/problem/5d00c35fb190ff0017faa596/solutions"
+    },
+    {
+     "title": "Employee Importance",
+     "url": "https://leetcode.com/problems/employee-importance/description/",
+     "video": "https://www.thes30.com/problem/5d8307680a030a00049e6c38/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-027-dfs-1",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "DFS 1",
+   "summary": "DFS, BFS: Flood Fill, 01 Matrix",
+   "minutes": 60,
+   "s30": "DFS-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Flood Fill",
+     "url": "https://leetcode.com/problems/flood-fill/description/",
+     "video": "https://www.thes30.com/problem/5c922c68e6d6fe0016ffea9c/solutions"
+    },
+    {
+     "title": "01 Matrix",
+     "url": "https://leetcode.com/problems/01-matrix/description/",
+     "video": "https://www.thes30.com/problem/5c9117dc6b94da0016a57027/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-028-dfs-2",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "DFS 2",
+   "summary": "DFS: Number of Islands, Decode String",
+   "minutes": 60,
+   "s30": "DFS-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Number of Islands",
+     "url": "https://leetcode.com/problems/number-of-islands/",
+     "video": "https://www.thes30.com/problem/5dc6993f7d6137000499eb6d/solutions"
+    },
+    {
+     "title": "Decode String",
+     "url": "https://leetcode.com/problems/decode-string/description/",
+     "video": "https://www.thes30.com/problem/5d0322812b3c2b0017093b15/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-029-mock-5",
+   "section": "Week 5",
+   "kind": "checkpoint",
+   "title": "Mock interview 5",
+   "summary": "Timed, no notes: DFS, BFS",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Valid Sudoku",
+     "video": "https://www.thes30.com/problem/5c9118e56b94da0016a57029/solutions",
+     "note": "DFS. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Find Largest Value in Each Tree Row",
+     "video": "https://www.thes30.com/problem/5d00c668b190ff0017faa59a/solutions",
+     "note": "BFS. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-030-backtracking-1",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "Backtracking 1",
+   "summary": "Backtracking: Combination Sum, Expression Add Operators",
+   "minutes": 60,
+   "s30": "Backtracking-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Combination Sum",
+     "url": "https://leetcode.com/problems/combination-sum/description/",
+     "video": "https://www.thes30.com/problem/5c922960e6d6fe0016ffea96/solutions"
+    },
+    {
+     "title": "Expression Add Operators",
+     "url": "https://leetcode.com/problems/expression-add-operators/description/",
+     "video": "https://www.thes30.com/problem/5c917530e9fbe7001648a7a4/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-031-backtracking-2",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "Backtracking 2",
+   "summary": "Backtracking: Subsets, Palindrome Partitioning",
+   "minutes": 60,
+   "s30": "Backtracking-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Subsets",
+     "url": "https://leetcode.com/problems/subsets/description/",
+     "video": "https://www.thes30.com/problem/5d47f67758005300171e5aed/solutions"
+    },
+    {
+     "title": "Palindrome Partitioning",
+     "url": "https://leetcode.com/problems/palindrome-partitioning/description/",
+     "video": "https://www.thes30.com/problem/5d03252a2b3c2b0017093b17/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-032-backtracking-3",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "Backtracking 3",
+   "summary": "Backtracking: N-Queens, Word Search",
+   "minutes": 60,
+   "s30": "Backtracking-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "N-Queens",
+     "url": "https://leetcode.com/problems/n-queens/description/",
+     "video": "https://www.thes30.com/problem/5d47f83958005300171e5aee/solutions"
+    },
+    {
+     "title": "Word Search",
+     "url": "https://leetcode.com/problems/word-search/description/",
+     "video": "https://www.thes30.com/problem/5c910e196b94da0016a57019/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-033-tries-1",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "Tries 1",
+   "summary": "Tries: Implement Trie (Prefix Tree), Longest Word in Dictionary, Replace Words",
+   "minutes": 90,
+   "s30": "Tries-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Implement Trie (Prefix Tree)",
+     "url": "https://leetcode.com/problems/implement-trie-prefix-tree/description/",
+     "video": "https://www.thes30.com/problem/5d0b6895321d330017e91ac4/solutions"
+    },
+    {
+     "title": "Longest Word in Dictionary",
+     "url": "https://leetcode.com/problems/longest-word-in-dictionary/description/"
+    },
+    {
+     "title": "Replace Words",
+     "url": "https://leetcode.com/problems/replace-words/description/",
+     "video": "https://www.thes30.com/problem/5d0b691c321d330017e91ac6/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-034-design-3",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "Design 3",
+   "summary": "Design, Stack: Flatten Nested List Iterator, LRU Cache",
+   "minutes": 60,
+   "s30": "Design-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Flatten Nested List Iterator",
+     "url": "https://leetcode.com/problems/flatten-nested-list-iterator/description/",
+     "video": "https://www.thes30.com/problem/5d356e2501c44900175265f8/solutions"
+    },
+    {
+     "title": "LRU Cache",
+     "url": "https://leetcode.com/problems/lru-cache/description/",
+     "video": "https://www.thes30.com/problem/5d4e8df7af22160017737e92/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-035-mock-6",
+   "section": "Week 6",
+   "kind": "checkpoint",
+   "title": "Mock interview 6",
+   "summary": "Timed, no notes: Design, Backtracking",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Logger Rate Limiter",
+     "video": "https://www.thes30.com/problem/5d6cbfba18a8450017b7dcc7/solutions",
+     "note": "Design. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Beautiful Arrangement",
+     "video": "https://www.thes30.com/problem/5d0324832b3c2b0017093b16/solutions",
+     "note": "Backtracking. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-036-heaps-1",
+   "section": "Week 7",
+   "kind": "lesson",
+   "title": "Heaps 1",
+   "summary": "Heap: Kth Largest Element in an Array, Merge k Sorted Lists",
+   "minutes": 60,
+   "s30": "Heaps-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Kth Largest Element in an Array",
+     "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/description/",
+     "video": "https://www.thes30.com/problem/5c91d2ccfdc132001682c12c/solutions"
+    },
+    {
+     "title": "Merge k Sorted Lists",
+     "url": "https://leetcode.com/problems/merge-k-sorted-lists/description/",
+     "video": "https://www.thes30.com/problem/5c922d39e6d6fe0016ffea9f/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-037-design-4",
+   "section": "Week 7",
+   "kind": "lesson",
+   "title": "Design 4",
+   "summary": "Design, Heap, Hash Table: Design Twitter, Design Skip Iterator",
+   "minutes": 60,
+   "s30": "Design-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Design Twitter",
+     "url": "https://leetcode.com/problems/design-twitter/description/",
+     "video": "https://www.thes30.com/problem/5c91d732fdc132001682c133/solutions"
+    },
+    {
+     "title": "Design Skip Iterator",
+     "url": "https://leetcode.com/discuss/interview-question/341818/Google-or-Onsite-or-Skip-Iterator",
+     "video": "https://www.thes30.com/problem/5d9afc85979c950004c2b671/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-038-binary-search-3",
+   "section": "Week 7",
+   "kind": "lesson",
+   "title": "Binary Search 3",
+   "summary": "Binary Search, Two Pointers: Pow(x, n), Find K Closest Elements, Optimize Air Routes",
+   "minutes": 90,
+   "s30": "Binary-Search-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Pow(x, n)",
+     "url": "https://leetcode.com/problems/powx-n/description/",
+     "video": "https://www.thes30.com/problem/5d510c848e891a001754b23f/solutions"
+    },
+    {
+     "title": "Find K Closest Elements",
+     "url": "https://leetcode.com/problems/find-k-closest-elements/description/",
+     "video": "https://www.thes30.com/problem/5d1599026310c50017a76309/solutions"
+    },
+    {
+     "title": "Optimize Air Routes",
+     "url": "https://leetcode.com/discuss/interview-question/1025705/Amazon-or-OA-or-Prime-Air-time/824897",
+     "video": "https://www.thes30.com/problem/5d545f762ba95000171716b7/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-039-binary-search-4",
+   "section": "Week 7",
+   "kind": "lesson",
+   "title": "Binary Search 4",
+   "summary": "Binary Search: H-Index II, Intersection of Two Arrays II, Median of Two Sorted Arrays",
+   "minutes": 90,
+   "s30": "Binary-Search-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "H-Index II",
+     "url": "https://leetcode.com/problems/h-index-ii/description/",
+     "video": "https://www.thes30.com/problem/5d5111ca8e891a001754b241/solutions"
+    },
+    {
+     "title": "Intersection of Two Arrays II",
+     "url": "https://leetcode.com/problems/intersection-of-two-arrays-ii/description/",
+     "video": "https://www.thes30.com/problem/5d5112918e891a001754b242/solutions"
+    },
+    {
+     "title": "Median of Two Sorted Arrays",
+     "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/description/",
+     "video": "https://www.thes30.com/problem/5d5115a88e891a001754b244/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-040-mock-7",
+   "section": "Week 7",
+   "kind": "checkpoint",
+   "title": "Mock interview 7",
+   "summary": "Timed, no notes: Heap, Binary Search",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Meeting Rooms II",
+     "video": "https://www.thes30.com/problem/5d4e7490af22160017737e90/solutions",
+     "note": "Heap. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Kth Smallest Element in a Sorted Matrix",
+     "video": "https://www.thes30.com/problem/5d149a90df468c00175e9d94/solutions",
+     "note": "Binary Search. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-041-strings-1",
+   "section": "Week 8",
+   "kind": "lesson",
+   "title": "Strings 1",
+   "summary": "String, Sliding Window: Custom Sort String, Longest Substring Without Repeating Characters",
+   "minutes": 60,
+   "s30": "Strings-1",
    "body": [
     {
      "h": "Learn"
@@ -569,20 +1716,14 @@
    ],
    "practice": [
     {
+     "title": "Custom Sort String",
+     "url": "https://leetcode.com/problems/custom-sort-string/description/",
+     "video": "https://www.thes30.com/problem/5c91d913fdc132001682c137/solutions"
+    },
+    {
      "title": "Longest Substring Without Repeating Characters",
-     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
-     "note": "The template, almost word for word.",
-     "core": true
-    },
-    {
-     "title": "Find All Anagrams in a String",
-     "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
-     "note": "The window is always the pattern's length; slide it and compare counts."
-    },
-    {
-     "title": "Max Consecutive Ones III",
-     "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
-     "note": "The state is the number of zeros in the window."
+     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/description/",
+     "video": "https://www.thes30.com/problem/5d58f7c543a6700017fbd74e/solutions"
     }
    ],
    "quiz": [
@@ -631,32 +1772,132 @@
      "why": "With negatives the rule stops being monotonic, so you can't decide when to shrink. Prefix sums plus a hash map of counts solve it in O(n)."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "dsa-cp1",
-   "section": "Arrays & strings",
+   "id": "s30-dsa-042-strings-2",
+   "section": "Week 8",
+   "kind": "lesson",
+   "title": "Strings 2",
+   "summary": "Strings, Sliding Window: Find the Index of the First Occurrence in a String, Find All Anagrams in a String",
+   "minutes": 60,
+   "s30": "Strings-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Find the Index of the First Occurrence in a String",
+     "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/description/",
+     "video": "https://www.thes30.com/problem/5d590aa40083b30017c1f1cf/solutions"
+    },
+    {
+     "title": "Find All Anagrams in a String",
+     "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/description/",
+     "video": "https://www.thes30.com/problem/5d590be00083b30017c1f1d0/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-043-strings-3",
+   "section": "Week 8",
+   "kind": "lesson",
+   "title": "Strings 3",
+   "summary": "String, Math, Strings: Interger to English Words, Basic Calculator II",
+   "minutes": 60,
+   "s30": "Strings-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Interger to English Words",
+     "url": "https://leetcode.com/problems/integer-to-english-words/description/",
+     "video": "https://www.thes30.com/problem/5d5941ea50603b0017fe8b5c/solutions"
+    },
+    {
+     "title": "Basic Calculator II",
+     "url": "https://leetcode.com/problems/basic-calculator-ii/description/",
+     "video": "https://www.thes30.com/problem/5d59422a50603b0017fe8b5d/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-044-trees-4",
+   "section": "Week 8",
+   "kind": "lesson",
+   "title": "Trees 4",
+   "summary": "Trees: Kth Smallest Element in a BST, Lowest Common Ancestor of a Binary Search Tree, Lowest Common Ancestor of a Binary Tree",
+   "minutes": 90,
+   "s30": "Trees-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Kth Smallest Element in a BST",
+     "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/description/",
+     "video": "https://www.thes30.com/problem/5c91d1e3fdc132001682c12b/solutions"
+    },
+    {
+     "title": "Lowest Common Ancestor of a Binary Search Tree",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/",
+     "video": "https://www.thes30.com/problem/5c95b5217b811500163c26ad/solutions"
+    },
+    {
+     "title": "Lowest Common Ancestor of a Binary Tree",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/description/",
+     "video": "https://www.thes30.com/problem/5c95b5f37b811500163c26ae/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-045-trees-5",
+   "section": "Week 8",
+   "kind": "lesson",
+   "title": "Trees 5",
+   "summary": "Trees: Populating Next Right Pointers in Each Node, Recover Binary Search Tree, Morris Inorder Traversal",
+   "minutes": 90,
+   "s30": "Trees-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Populating Next Right Pointers in Each Node",
+     "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/description/",
+     "video": "https://www.thes30.com/problem/5ca88e7f93fbf30016e58a2f/solutions"
+    },
+    {
+     "title": "Recover Binary Search Tree",
+     "url": "https://leetcode.com/problems/recover-binary-search-tree/description/",
+     "video": "https://www.thes30.com/problem/5d723950affc120004254941/solutions"
+    },
+    {
+     "title": "Morris Inorder Traversal",
+     "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/description/",
+     "video": "https://www.thes30.com/problem/64e9ab3aae57e90002e3440a/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-046-mock-8",
+   "section": "Week 8",
    "kind": "checkpoint",
-   "title": "Checkpoint 1",
+   "title": "Mock interview 8",
+   "summary": "Timed, no notes: Strings, Trees",
    "minutes": 45,
-   "s30": "Mock 1-3",
-   "summary": "Two timed problems: arrays, hashing, pointers",
    "body": [
     {
-     "p": "Two problems, 45 minutes, no notes. Talk out loud as if someone is listening. Neither problem is one you practised, so you'll have to spot the pattern yourself."
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
     }
    ],
    "practice": [
     {
-     "title": "Remove Duplicates from Sorted Array II",
-     "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
-     "note": "Medium"
+     "title": "Minimum Window Substring",
+     "video": "https://www.thes30.com/problem/5c910d096b94da0016a57016/solutions",
+     "note": "Strings. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
-     "title": "Trapping Rain Water",
-     "url": "https://leetcode.com/problems/trapping-rain-water/",
-     "note": "Hard"
+     "title": "Flatten Binary Tree to Linked List",
+     "video": "https://www.thes30.com/problem/5d723a69affc120004254942/solutions",
+     "note": "Trees. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
    "rubric": [
@@ -670,211 +1911,1437 @@
    "ready": true
   },
   {
-   "id": "dsa-06-bsearch",
-   "section": "Search",
-   "title": "Binary search",
-   "summary": "Search in Rotated Sorted Array, First and Last Position, Find Peak Element",
-   "s30": "Binary Search-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-047-dp-4",
+   "section": "Week 9",
+   "kind": "lesson",
+   "title": "DP 4",
+   "summary": "Dynamic Programming: Maximal Square, Partition Array for Maximum Sum",
+   "minutes": 60,
+   "s30": "DP-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Maximal Square",
+     "url": "https://leetcode.com/problems/maximal-square/description/",
+     "video": "https://www.thes30.com/problem/5cabdcab26ffbd0016f26016/solutions"
+    },
+    {
+     "title": "Partition Array for Maximum Sum",
+     "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/description/",
+     "video": "https://www.thes30.com/problem/5d62a58d8810db0017c15fc8/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-07-bsanswer",
-   "section": "Search",
-   "title": "Binary search on the answer",
-   "summary": "Capacity To Ship Packages, Find K Closest Elements, Median of Two Sorted Arrays",
-   "s30": "Binary-Search-3/4, Misc-3",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-048-dp-5",
+   "section": "Week 9",
+   "kind": "lesson",
+   "title": "DP 5",
+   "summary": "Dynamic Programming, BFS: Word Break, Unique Paths",
+   "minutes": 60,
+   "s30": "DP-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Word Break",
+     "url": "https://leetcode.com/problems/word-break/description/",
+     "video": "https://www.thes30.com/problem/5ca8952c93fbf30016e58a30/solutions"
+    },
+    {
+     "title": "Unique Paths",
+     "url": "https://leetcode.com/problems/unique-paths/description/",
+     "video": "https://www.thes30.com/problem/5cee5589de257300177ebef0/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-08-stacks",
-   "section": "Search",
-   "title": "Stacks and monotonic stacks",
-   "summary": "Valid Parentheses, Daily Temperatures, Largest Rectangle in Histogram",
-   "s30": "Stack-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-049-design-5",
+   "section": "Week 9",
+   "kind": "lesson",
+   "title": "Design 5",
+   "summary": "Design, BFS, Linked List: Design Parking Lot, Copy List with Random Pointer",
+   "minutes": 60,
+   "s30": "Design-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Design Parking Lot",
+     "video": "https://www.thes30.com/problem/5c91d4f4fdc132001682c130/solutions"
+    },
+    {
+     "title": "Copy List with Random Pointer",
+     "url": "https://leetcode.com/problems/copy-list-with-random-pointer/description/",
+     "video": "https://www.thes30.com/problem/5e57c02110a94a00042305d2/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-09-design",
-   "section": "Search",
-   "title": "Design basics",
-   "summary": "Design HashMap, Min Stack, Implement Queue using Stacks",
-   "s30": "Design-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-050-graph-1",
+   "section": "Week 9",
+   "kind": "lesson",
+   "title": "Graph 1",
+   "summary": "Graph: Find the Town Judge, The Maze",
+   "minutes": 60,
+   "s30": "Graph-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Find the Town Judge",
+     "url": "https://leetcode.com/problems/find-the-town-judge/description/",
+     "video": "https://www.thes30.com/problem/5c91cbc3fdc132001682c11e/solutions"
+    },
+    {
+     "title": "The Maze",
+     "url": "https://leetcode.com/problems/the-maze/description/",
+     "video": "https://www.thes30.com/problem/5d688ae079fd880017e4af5d/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-10-lists",
-   "section": "Search",
-   "title": "Linked lists",
-   "summary": "Reverse Linked List, Linked List Cycle II, Reorder List",
-   "s30": "LinkedList-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-051-s30-contest-amazon",
+   "section": "Week 9",
+   "kind": "contest",
+   "title": "S30 contest: Amazon",
+   "summary": "Done on the S30 site",
+   "minutes": 90,
+   "body": [
+    {
+     "p": "This one happens on the S30 site, so there's nothing to solve here. Tick it off when you've done it there."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Took the contest on S30",
+     "note": "On the S30 site"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-cp2",
-   "section": "Search",
-   "title": "Checkpoint 2",
-   "summary": "Two timed problems: search, stacks, lists",
-   "s30": "Mock 4-5",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-dsa-052-mock-9",
+   "section": "Week 9",
+   "kind": "checkpoint",
+   "title": "Mock interview 9",
+   "summary": "Timed, no notes: BFS, Graph, Dp",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Word Ladder",
+     "video": "https://www.thes30.com/problem/5d6a32744649d800177102ca/solutions",
+     "note": "BFS, Graph. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Minimum Cost For Tickets",
+     "video": "https://www.thes30.com/problem/5d6a37c64649d800177102cb/solutions",
+     "note": "Dp. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-11-trees",
-   "section": "Trees",
-   "title": "Trees and recursion",
-   "summary": "Symmetric Tree, Path Sum II, Construct Tree from Preorder and Inorder",
-   "s30": "Trees-1/2/3",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-053-array-3",
+   "section": "Week 10",
+   "kind": "lesson",
+   "title": "Array 3",
+   "summary": "Arrays: H-Index, Trapping Rain Water, Rotate Array",
+   "minutes": 90,
+   "s30": "Array-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "H-Index",
+     "url": "https://leetcode.com/problems/h-index/description/",
+     "video": "https://www.thes30.com/problem/5c9112ae6b94da0016a5701d/solutions"
+    },
+    {
+     "title": "Trapping Rain Water",
+     "url": "https://leetcode.com/problems/trapping-rain-water/description/",
+     "video": "https://www.thes30.com/problem/5d6b8568e2953600174abdec/solutions"
+    },
+    {
+     "title": "Rotate Array",
+     "url": "https://leetcode.com/problems/rotate-array/description/",
+     "video": "https://www.thes30.com/problem/5c9103586b94da0016a57010/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-12-bst",
-   "section": "Trees",
-   "title": "Binary search trees",
-   "summary": "Validate BST, Kth Smallest in a BST, Lowest Common Ancestor",
-   "s30": "Trees-1/4",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-054-array-4",
+   "section": "Week 10",
+   "kind": "lesson",
+   "title": "Array 4",
+   "summary": "Arrays: Array Partition, Maximim Subarray, Next Permutation",
+   "minutes": 90,
+   "s30": "Array-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Array Partition",
+     "url": "https://leetcode.com/problems/array-partition/description/",
+     "video": "https://www.thes30.com/problem/5d6b87cfe2953600174abded/solutions"
+    },
+    {
+     "title": "Maximim Subarray",
+     "url": "https://leetcode.com/problems/maximum-subarray/description/",
+     "video": "https://www.thes30.com/problem/5c9115066b94da0016a57021/solutions"
+    },
+    {
+     "title": "Next Permutation",
+     "url": "https://leetcode.com/problems/next-permutation/description/",
+     "video": "https://www.thes30.com/problem/5d6b84f6e2953600174abdeb/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-13-bfs",
-   "section": "Trees",
-   "title": "BFS",
-   "summary": "Level Order Traversal, Right Side View, Rotting Oranges",
-   "s30": "BFS-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-055-design-6",
+   "section": "Week 10",
+   "kind": "lesson",
+   "title": "Design 6",
+   "summary": "Design, linked list, Trie: Design Phone Directory, Design Search Autocomplete System",
+   "minutes": 60,
+   "s30": "Design-6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Design Phone Directory",
+     "url": "https://leetcode.com/problems/design-phone-directory/description/",
+     "video": "https://www.thes30.com/problem/5d709bc5fd81f40017fbe072/solutions"
+    },
+    {
+     "title": "Design Search Autocomplete System",
+     "url": "https://leetcode.com/problems/design-search-autocomplete-system/description/",
+     "video": "https://www.thes30.com/problem/5d6cbf1a18a8450017b7dcc6/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-14-dfs",
-   "section": "Trees",
-   "title": "DFS and grids",
-   "summary": "Flood Fill, Number of Islands, 01 Matrix",
-   "s30": "DFS-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-056-design-7",
+   "section": "Week 10",
+   "kind": "lesson",
+   "title": "Design 7",
+   "summary": "Design: LFU Cache, Design Snake Game",
+   "minutes": 60,
+   "s30": "Design-7",
+   "body": [],
+   "practice": [
+    {
+     "title": "LFU Cache",
+     "url": "https://leetcode.com/problems/lfu-cache/description/",
+     "video": "https://www.thes30.com/problem/5c922df9e6d6fe0016ffeaa2/solutions"
+    },
+    {
+     "title": "Design Snake Game",
+     "url": "https://leetcode.com/problems/design-snake-game/description/",
+     "video": "https://www.thes30.com/problem/5d0872b95256f80017234c7f/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-15-topo",
-   "section": "Trees",
-   "title": "Topological sort",
-   "summary": "Course Schedule, Alien Dictionary",
-   "s30": "BFS-1, Graph-3",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-057-s30-contest-facebook",
+   "section": "Week 10",
+   "kind": "contest",
+   "title": "S30 contest: Facebook",
+   "summary": "Done on the S30 site",
+   "minutes": 90,
+   "body": [
+    {
+     "p": "This one happens on the S30 site, so there's nothing to solve here. Tick it off when you've done it there."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Took the contest on S30",
+     "note": "On the S30 site"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-cp3",
-   "section": "Trees",
-   "title": "Checkpoint 3",
-   "summary": "Two timed problems: trees and graphs",
-   "s30": "Mock 6",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-dsa-058-mock-10",
+   "section": "Week 10",
+   "kind": "checkpoint",
+   "title": "Mock interview 10",
+   "summary": "Timed, no notes: Arrays, Design",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Best Time to Buy and Sell Stock II",
+     "video": "https://www.thes30.com/problem/5d788cf0f358510004d7d8aa/solutions",
+     "note": "Arrays. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Peeking Iterator",
+     "video": "https://www.thes30.com/problem/5e6f0045bc6e0e0004905dd0/solutions",
+     "note": "Design. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-16-heaps",
-   "section": "Heaps & design",
-   "title": "Heaps and top-K",
-   "summary": "Kth Largest Element, Merge k Sorted Lists, Top K Frequent Elements",
-   "s30": "Heaps-1/2",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-059-stack-1",
+   "section": "Week 11",
+   "kind": "lesson",
+   "title": "Stack 1",
+   "summary": "Stack: Daily Temperatures, Next Greater Element II",
+   "minutes": 60,
+   "s30": "Stack-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Daily Temperatures",
+     "url": "https://leetcode.com/problems/daily-temperatures/description/",
+     "video": "https://www.thes30.com/problem/5d7888e0f358510004d7d8a6/solutions"
+    },
+    {
+     "title": "Next Greater Element II",
+     "url": "https://leetcode.com/problems/next-greater-element-ii/description/",
+     "video": "https://www.thes30.com/problem/5d78892bf358510004d7d8a7/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-17-backtrack",
-   "section": "Heaps & design",
-   "title": "Backtracking",
-   "summary": "Subsets, Combination Sum, Word Search, N-Queens",
-   "s30": "Backtracking-1/2/3",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-060-stack-2",
+   "section": "Week 11",
+   "kind": "lesson",
+   "title": "Stack 2",
+   "summary": "Stack: Exclusive Time of Functions, Valid Parenthesis",
+   "minutes": 60,
+   "s30": "Stack-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Exclusive Time of Functions",
+     "url": "https://leetcode.com/problems/exclusive-time-of-functions/description/",
+     "video": "https://www.thes30.com/problem/5d788ab7f358510004d7d8a8/solutions"
+    },
+    {
+     "title": "Valid Parenthesis",
+     "url": "https://leetcode.com/problems/valid-parentheses/description/",
+     "video": "https://www.thes30.com/problem/5d788b22f358510004d7d8a9/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-18-tries",
-   "section": "Heaps & design",
-   "title": "Tries",
-   "summary": "Implement Trie, Replace Words, Search Autocomplete System",
-   "s30": "Tries-1, Design-6",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-061-greedy-2",
+   "section": "Week 11",
+   "kind": "lesson",
+   "title": "Greedy 2",
+   "summary": "Greedy: Candy, Task Scheduler",
+   "minutes": 60,
+   "s30": "Greedy-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Candy",
+     "url": "https://leetcode.com/problems/candy/description/",
+     "video": "https://www.thes30.com/problem/5d79d549292b0f0004aa9d77/solutions"
+    },
+    {
+     "title": "Task Scheduler",
+     "url": "https://leetcode.com/problems/task-scheduler/description/",
+     "video": "https://www.thes30.com/problem/5d79d5a2292b0f0004aa9d78/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-19-classics",
-   "section": "Heaps & design",
-   "title": "Design classics",
-   "summary": "LRU Cache, LFU Cache, Design Twitter",
-   "s30": "Design-3/4/7",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-062-greedy-1",
+   "section": "Week 11",
+   "kind": "lesson",
+   "title": "Greedy 1",
+   "summary": "Greedy: Jump Game, Jump Game II",
+   "minutes": 60,
+   "s30": "Greedy-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Jump Game",
+     "url": "https://leetcode.com/problems/jump-game/description/",
+     "video": "https://www.thes30.com/problem/5d79d49b292b0f0004aa9d75/solutions"
+    },
+    {
+     "title": "Jump Game II",
+     "url": "https://leetcode.com/problems/jump-game-ii/description/",
+     "video": "https://www.thes30.com/problem/5d79d507292b0f0004aa9d76/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-cp4",
-   "section": "Heaps & design",
-   "title": "Checkpoint 4",
-   "summary": "Two timed problems: heaps, backtracking, design",
-   "s30": "Mock 7",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-dsa-063-greedy-3",
+   "section": "Week 11",
+   "kind": "lesson",
+   "title": "Greedy 3",
+   "summary": "Greedy: Queue Reconstruction by Height, Partition Labels",
+   "minutes": 60,
+   "s30": "Greedy-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Queue Reconstruction by Height",
+     "url": "https://leetcode.com/problems/queue-reconstruction-by-height/description/",
+     "video": "https://www.thes30.com/problem/5d79d5fe292b0f0004aa9d79/solutions"
+    },
+    {
+     "title": "Partition Labels",
+     "url": "https://leetcode.com/problems/partition-labels/description/",
+     "video": "https://www.thes30.com/problem/5d79d642292b0f0004aa9d7a/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-20-dp1",
-   "section": "DP & graphs",
-   "title": "DP 1: one dimension",
-   "summary": "House Robber, Coin Change, Word Break",
-   "s30": "DP-1/5",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-064-s30-contest-google",
+   "section": "Week 11",
+   "kind": "contest",
+   "title": "S30 contest: Google",
+   "summary": "Done on the S30 site",
+   "minutes": 90,
+   "body": [
+    {
+     "p": "This one happens on the S30 site, so there's nothing to solve here. Tick it off when you've done it there."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Took the contest on S30",
+     "note": "On the S30 site"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-21-dp2",
-   "section": "DP & graphs",
-   "title": "DP 2: grids and knapsack",
-   "summary": "Unique Paths, Coin Change II, Maximal Square",
-   "s30": "DP-2/4/5",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-065-mock-11",
+   "section": "Week 11",
+   "kind": "checkpoint",
+   "title": "Mock interview 11",
+   "summary": "Timed, no notes: Stack, Greedy",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Evaluate Reverse Polish Notation",
+     "video": "https://www.thes30.com/problem/5d79d6b1292b0f0004aa9d7b/solutions",
+     "note": "Stack. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    },
+    {
+     "title": "Remove K Digits",
+     "video": "https://www.thes30.com/problem/5e6a7bb4726539000453feae/solutions",
+     "note": "Greedy. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-22-dp3",
-   "section": "DP & graphs",
-   "title": "DP 3: strings and subsequences",
-   "summary": "Longest Increasing Subsequence, Edit Distance, Longest Palindromic Substring",
-   "s30": "DP-6/7/9",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-066-bfs-3",
+   "section": "Week 12",
+   "kind": "lesson",
+   "title": "BFS 3",
+   "summary": "BFS: Remove Invalid Parenthesis, Clone Graph",
+   "minutes": 60,
+   "s30": "BFS-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Remove Invalid Parenthesis",
+     "url": "https://leetcode.com/problems/remove-invalid-parentheses/description/",
+     "video": "https://www.thes30.com/problem/5d82290b7056c70004a6e447/solutions"
+    },
+    {
+     "title": "Clone Graph",
+     "url": "https://leetcode.com/problems/clone-graph/description/",
+     "video": "https://www.thes30.com/problem/5d82295d7056c70004a6e448/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-23-greedy",
-   "section": "DP & graphs",
-   "title": "Greedy and intervals",
-   "summary": "Jump Game, Partition Labels, Task Scheduler, Merge Intervals",
-   "s30": "Greedy-1/2/3",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-067-bfs-4",
+   "section": "Week 12",
+   "kind": "lesson",
+   "title": "BFS 4",
+   "summary": "BFS: Minesweeper, Snakes and Ladders",
+   "minutes": 60,
+   "s30": "BFS-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Minesweeper",
+     "url": "https://leetcode.com/problems/minesweeper/description/",
+     "video": "https://www.thes30.com/problem/5d8306290a030a00049e6c37/solutions"
+    },
+    {
+     "title": "Snakes and Ladders",
+     "url": "https://leetcode.com/problems/snakes-and-ladders/description/",
+     "video": "https://www.thes30.com/problem/5d8ae38cdc6201000406a250/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-24-graphs",
-   "section": "DP & graphs",
-   "title": "Advanced graphs",
-   "summary": "Union-find and Dijkstra: Optimize Water Distribution, Network Delay Time, Critical Connections",
-   "s30": "Graph-2/3",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-dsa-068-dp-7",
+   "section": "Week 12",
+   "kind": "lesson",
+   "title": "DP 7",
+   "summary": "Dynamic Programming: Edit Distance, Regular Expression Matching",
+   "minutes": 60,
+   "s30": "DP-7",
+   "body": [],
+   "practice": [
+    {
+     "title": "Edit Distance",
+     "url": "https://leetcode.com/problems/edit-distance/description/",
+     "video": "https://www.thes30.com/problem/5d1adf3ac51fff00179f5f89/solutions"
+    },
+    {
+     "title": "Regular Expression Matching",
+     "url": "https://leetcode.com/problems/regular-expression-matching/description/",
+     "video": "https://www.thes30.com/problem/5d89b9b1901e430004c744c6/solutions"
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "dsa-cp5",
-   "section": "DP & graphs",
-   "title": "Final checkpoint",
-   "summary": "A full 60-minute mock, two mixed problems",
-   "s30": "Company kits",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-dsa-069-dp-8",
+   "section": "Week 12",
+   "kind": "lesson",
+   "title": "DP 8",
+   "summary": "Dynamic Programming: Arithmetic Slices, Triangle",
+   "minutes": 60,
+   "s30": "DP-8",
+   "body": [],
+   "practice": [
+    {
+     "title": "Arithmetic Slices",
+     "url": "https://leetcode.com/problems/arithmetic-slices/description/",
+     "video": "https://www.thes30.com/problem/5d8a3e4ab9b5220004ea706a/solutions"
+    },
+    {
+     "title": "Triangle",
+     "url": "https://leetcode.com/problems/triangle/description/",
+     "video": "https://www.thes30.com/problem/5d8a3e97b9b5220004ea706b/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-070-dp-9",
+   "section": "Week 12",
+   "kind": "lesson",
+   "title": "DP 9",
+   "summary": "Dynamic Programming: Longest Increasing Subsequence, Russian Doll Envelopes",
+   "minutes": 60,
+   "s30": "DP-9",
+   "body": [],
+   "practice": [
+    {
+     "title": "Longest Increasing Subsequence",
+     "url": "https://leetcode.com/problems/longest-increasing-subsequence/description/",
+     "video": "https://www.thes30.com/problem/5d8f084565d07400049429c3/solutions"
+    },
+    {
+     "title": "Russian Doll Envelopes",
+     "url": "https://leetcode.com/problems/russian-doll-envelopes/description/",
+     "video": "https://www.thes30.com/problem/5d8e4bb21731460004ea5103/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-071-mock-12",
+   "section": "Week 12",
+   "kind": "checkpoint",
+   "title": "Mock interview 12",
+   "summary": "Timed, no notes: mixed topics",
+   "minutes": 30,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Shortest Path in a Grid with Obstacles Elimination",
+     "video": "https://www.thes30.com/problem/625d1112df8f1c0004a4d5ca/solutions",
+     "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-072-dp-10",
+   "section": "Week 13",
+   "kind": "lesson",
+   "title": "DP 10",
+   "summary": "Dynamic Programming: Burst Balloons, Super Egg Drop",
+   "minutes": 60,
+   "s30": "DP-10",
+   "body": [],
+   "practice": [
+    {
+     "title": "Burst Balloons",
+     "url": "https://leetcode.com/problems/burst-balloons/description/",
+     "video": "https://www.thes30.com/problem/5d92d73740f7e00004f60157/solutions"
+    },
+    {
+     "title": "Super Egg Drop",
+     "url": "https://leetcode.com/problems/super-egg-drop/description/",
+     "video": "https://www.thes30.com/problem/5d16dfdff44383001751b769/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-073-graph-2",
+   "section": "Week 13",
+   "kind": "lesson",
+   "title": "Graph 2",
+   "summary": "Graph: Critical Connections in a Network, Minimize Malware Spread",
+   "minutes": 60,
+   "s30": "Graph-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Critical Connections in a Network",
+     "url": "https://leetcode.com/problems/critical-connections-in-a-network/description/",
+     "video": "https://www.thes30.com/problem/5d92dba640f7e00004f60158/solutions"
+    },
+    {
+     "title": "Minimize Malware Spread",
+     "url": "https://leetcode.com/problems/minimize-malware-spread/description/",
+     "video": "https://www.thes30.com/problem/5d92dcd540f7e00004f60159/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-074-backtracking-4",
+   "section": "Week 13",
+   "kind": "lesson",
+   "title": "Backtracking 4",
+   "summary": "Backtracking: Optimal Placement of Buiildings in a grid, Brace Expansion",
+   "minutes": 60,
+   "s30": "Backtracking-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Optimal Placement of Buiildings in a grid",
+     "video": "https://www.thes30.com/problem/5d9a08eb9414b20004c44d9e/solutions"
+    },
+    {
+     "title": "Brace Expansion",
+     "url": "https://leetcode.com/problems/brace-expansion/description/",
+     "video": "https://www.thes30.com/problem/5d9b270aedf41f0004e0c3e8/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-075-greedy-4",
+   "section": "Week 13",
+   "kind": "lesson",
+   "title": "Greedy 4",
+   "summary": "Greedy, Binary Search: Shortest Way to Form String, Minimum Domino Rotations For Equal Row",
+   "minutes": 60,
+   "s30": "Greedy-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Shortest Way to Form String",
+     "url": "https://leetcode.com/problems/shortest-way-to-form-string/description/",
+     "video": "https://www.thes30.com/problem/5d9c180c0e397a0004a2c251/solutions"
+    },
+    {
+     "title": "Minimum Domino Rotations For Equal Row",
+     "url": "https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/description/",
+     "video": "https://www.thes30.com/problem/5d9c18e80e397a0004a2c252/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-076-mock-13",
+   "section": "Week 13",
+   "kind": "checkpoint",
+   "title": "Mock interview 13",
+   "summary": "Timed, no notes: mixed topics",
+   "minutes": 30,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Find Leaves of Binary Tree",
+     "video": "https://www.thes30.com/problem/625d1294df8f1c0004a4d5cb/solutions",
+     "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-077-greedy-5",
+   "section": "Week 14",
+   "kind": "lesson",
+   "title": "Greedy 5",
+   "summary": "Greedy: Wildcard Matching, Campus Bikes",
+   "minutes": 60,
+   "s30": "Greedy-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Wildcard Matching",
+     "url": "https://leetcode.com/problems/wildcard-matching/description/",
+     "video": "https://www.thes30.com/problem/5d1adf84c51fff00179f5f8a/solutions"
+    },
+    {
+     "title": "Campus Bikes",
+     "url": "https://leetcode.com/problems/campus-bikes/description/",
+     "video": "https://www.thes30.com/problem/5d9c1a1cbc84d30004dc67d4/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-078-hashing-3",
+   "section": "Week 14",
+   "kind": "lesson",
+   "title": "Hashing 3",
+   "summary": "Hashing: Repeated DNA Sequences, Favourite Genres",
+   "minutes": 60,
+   "s30": "Hashing-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Repeated DNA Sequences",
+     "url": "https://leetcode.com/problems/repeated-dna-sequences/description/",
+     "video": "https://www.thes30.com/problem/5d1d744f8f983700178357d8/solutions"
+    },
+    {
+     "title": "Favourite Genres",
+     "url": "https://leetcode.com/discuss/interview-question/373006",
+     "video": "https://www.thes30.com/problem/5d9ec5f99db2f900049a246b/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-079-array-5",
+   "section": "Week 14",
+   "kind": "lesson",
+   "title": "Array 5",
+   "summary": "Arrays: Robot Bounded In Circle, Calculate Amount Paid in Taxes",
+   "minutes": 60,
+   "s30": "Array-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Robot Bounded In Circle",
+     "url": "https://leetcode.com/problems/robot-bounded-in-circle/description/",
+     "video": "https://www.thes30.com/problem/5da02742ed0d080004580307/solutions"
+    },
+    {
+     "title": "Calculate Amount Paid in Taxes",
+     "url": "https://leetcode.com/problems/calculate-amount-paid-in-taxes/description/",
+     "video": "https://www.thes30.com/problem/5da56e2f2c030700044593f0/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-080-dp-6",
+   "section": "Week 14",
+   "kind": "lesson",
+   "title": "DP 6",
+   "summary": "Dynamic Programming: Longest Palindromic Substring, Ugly Number II",
+   "minutes": 60,
+   "s30": "DP-6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Longest Palindromic Substring",
+     "url": "https://leetcode.com/problems/longest-palindromic-substring/description/",
+     "video": "https://www.thes30.com/problem/5da29c0a676cee0004a6a53e/solutions"
+    },
+    {
+     "title": "Ugly Number II",
+     "url": "https://leetcode.com/problems/ugly-number-ii/",
+     "video": "https://www.thes30.com/problem/5c92290fe6d6fe0016ffea95/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-081-bitmanipulation-1",
+   "section": "Week 14",
+   "kind": "lesson",
+   "title": "BitManipulation 1",
+   "summary": "Bit Manipulation: Divide Two Integers, Single Number, Single Number III",
+   "minutes": 90,
+   "s30": "BitManipulation-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Divide Two Integers",
+     "url": "https://leetcode.com/problems/divide-two-integers/description/",
+     "video": "https://www.thes30.com/problem/5d51140f8e891a001754b243/solutions"
+    },
+    {
+     "title": "Single Number",
+     "url": "https://leetcode.com/problems/single-number/description/",
+     "video": "https://www.thes30.com/problem/5d6cc63c18a8450017b7dccc/solutions"
+    },
+    {
+     "title": "Single Number III",
+     "url": "https://leetcode.com/problems/single-number-iii/description/",
+     "video": "https://www.thes30.com/problem/5d788d48f358510004d7d8ab/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-082-mock-14",
+   "section": "Week 14",
+   "kind": "checkpoint",
+   "title": "Mock interview 14",
+   "summary": "Timed, no notes: mixed topics",
+   "minutes": 30,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Longest String Chain",
+     "video": "https://www.thes30.com/problem/625d13f1df8f1c0004a4d5cc/solutions",
+     "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-083-binary-search-5",
+   "section": "Week 15",
+   "kind": "lesson",
+   "title": "Binary Search 5",
+   "summary": "Binary Search: Find Object in a Grid",
+   "minutes": 30,
+   "s30": "Binary-Search-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Find Object in a Grid",
+     "url": "https://leetcode.com/discuss/interview-question/390551/google-onsite-find-object-in-a-grid",
+     "video": "https://www.thes30.com/problem/5da56e332c030700044593f1/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-084-trees-6",
+   "section": "Week 15",
+   "kind": "lesson",
+   "title": "Trees 6",
+   "summary": "Trees: Range Sum of BST, Serialize and Deserialize Binary Tree, Binary Tree Vertical Order Traversal",
+   "minutes": 90,
+   "s30": "Trees-6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Range Sum of BST",
+     "url": "https://leetcode.com/problems/range-sum-of-bst/description/"
+    },
+    {
+     "title": "Serialize and Deserialize Binary Tree",
+     "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/description/",
+     "video": "https://www.thes30.com/problem/5da579102c030700044593f5/solutions"
+    },
+    {
+     "title": "Binary Tree Vertical Order Traversal",
+     "url": "https://leetcode.com/problems/binary-tree-vertical-order-traversal/description/",
+     "video": "https://www.thes30.com/problem/5ef6d36467e8950004027288/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-085-dfs-3",
+   "section": "Week 15",
+   "kind": "lesson",
+   "title": "DFS 3",
+   "summary": "DFS: Confusing Number II, Matchsticks to Square",
+   "minutes": 60,
+   "s30": "DFS-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Confusing Number II",
+     "url": "https://leetcode.com/problems/confusing-number-ii/",
+     "video": "https://www.thes30.com/problem/5da56d562c030700044593ed/solutions"
+    },
+    {
+     "title": "Matchsticks to Square",
+     "url": "https://leetcode.com/problems/matchsticks-to-square/description/",
+     "video": "https://www.thes30.com/problem/5d0cc3e4b4b8bc0017fc8dd5/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-086-strings-4",
+   "section": "Week 15",
+   "kind": "lesson",
+   "title": "Strings 4",
+   "summary": "String: String to Integer (atoi), Reorder Data in Log Files",
+   "minutes": 60,
+   "s30": "Strings-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "String to Integer (atoi)",
+     "url": "https://leetcode.com/problems/string-to-integer-atoi/description/",
+     "video": "https://www.thes30.com/problem/5da577fe2c030700044593f4/solutions"
+    },
+    {
+     "title": "Reorder Data in Log Files",
+     "url": "https://leetcode.com/problems/reorder-data-in-log-files/description/",
+     "video": "https://www.thes30.com/problem/5dca64cba7ae4400043cf501/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-087-tries-2",
+   "section": "Week 15",
+   "kind": "lesson",
+   "title": "Tries 2",
+   "summary": "Tries: Word Squares, Camelcase Matching",
+   "minutes": 60,
+   "s30": "Tries-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Word Squares",
+     "url": "https://leetcode.com/problems/word-squares/description/",
+     "video": "https://www.thes30.com/problem/5db28109a368590004f8f325/solutions"
+    },
+    {
+     "title": "Camelcase Matching",
+     "url": "https://leetcode.com/problems/camelcase-matching/description/",
+     "video": "https://www.thes30.com/problem/5db2917a8160e90004703992/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-088-heaps-2",
+   "section": "Week 15",
+   "kind": "lesson",
+   "title": "Heaps 2",
+   "summary": "Heap: Top k Frequent Elements",
+   "minutes": 30,
+   "s30": "Heaps-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Top k Frequent Elements",
+     "url": "https://leetcode.com/problems/top-k-frequent-elements/description/"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-089-mock-15",
+   "section": "Week 15",
+   "kind": "checkpoint",
+   "title": "Mock interview 15",
+   "summary": "Timed, no notes: mixed topics",
+   "minutes": 30,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Find And Replace in String",
+     "video": "https://www.thes30.com/problem/625d16cadf8f1c0004a4d5cd/solutions",
+     "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-090-array-6",
+   "section": "Week 16",
+   "kind": "lesson",
+   "title": "Array 6",
+   "summary": "Arrays, DP: Best Time to Buy and Sell Stock, Best Time to Buy and Sell Stock III, Best Time to Buy and Sell Stock IV, Best Time to Buy and Sell Stock with Cooldown",
+   "minutes": 120,
+   "s30": "Array-6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Best Time to Buy and Sell Stock",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/",
+     "video": "https://www.thes30.com/problem/5c911a456b94da0016a5702e/solutions"
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock III",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/description/",
+     "video": "https://www.thes30.com/problem/5db2a0518160e90004703993/solutions"
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock IV",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/description/",
+     "video": "https://www.thes30.com/problem/5db2a19a8160e90004703995/solutions"
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock with Cooldown",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/description/",
+     "video": "https://www.thes30.com/problem/5f5b7516e32d990004ba3349/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-091-graph-3",
+   "section": "Week 16",
+   "kind": "lesson",
+   "title": "Graph 3",
+   "summary": "Graph: Find the Celebrity, Verifying an Alien Dictionary, Alien Dictionary",
+   "minutes": 90,
+   "s30": "Graph-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Find the Celebrity",
+     "url": "https://leetcode.com/problems/find-the-celebrity/description/",
+     "video": "https://www.thes30.com/problem/5c91cd55fdc132001682c122/solutions"
+    },
+    {
+     "title": "Verifying an Alien Dictionary",
+     "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/description/",
+     "video": "https://www.thes30.com/problem/5ef47db68636580004a6101d/solutions"
+    },
+    {
+     "title": "Alien Dictionary",
+     "url": "https://leetcode.com/problems/alien-dictionary/description/",
+     "video": "https://www.thes30.com/problem/5ef6cd1a67e8950004027284/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-092-dfs-4",
+   "section": "Week 16",
+   "kind": "lesson",
+   "title": "DFS 4",
+   "summary": "Trees: Nested List Weight Sum",
+   "minutes": 30,
+   "s30": "DFS-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Nested List Weight Sum",
+     "url": "https://leetcode.com/problems/nested-list-weight-sum/description/",
+     "video": "https://www.thes30.com/problem/5dd914355845c40004095e90/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-093-misc-1",
+   "section": "Week 16",
+   "kind": "lesson",
+   "title": "Misc 1",
+   "summary": "Trees, Math, Greedy: Distribute Coins in Binary Tree, Broken Calculator",
+   "minutes": 60,
+   "s30": "Misc-1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Distribute Coins in Binary Tree",
+     "url": "https://leetcode.com/problems/distribute-coins-in-binary-tree/description/",
+     "video": "https://www.thes30.com/problem/5dca53b4a7ae4400043cf4fe/solutions"
+    },
+    {
+     "title": "Broken Calculator",
+     "url": "https://leetcode.com/problems/broken-calculator/description/",
+     "video": "https://www.thes30.com/problem/5dbfe4086b925b00044a3145/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-094-misc-2",
+   "section": "Week 16",
+   "kind": "lesson",
+   "title": "Misc 2",
+   "summary": "Tries, Arrays, Binary Search: Stream of Characters, Sum of the products of all possible Subsets, Sparse search",
+   "minutes": 90,
+   "s30": "Misc-2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Stream of Characters",
+     "url": "https://leetcode.com/problems/stream-of-characters/description/",
+     "video": "https://www.thes30.com/problem/5dca6983a7ae4400043cf502/solutions"
+    },
+    {
+     "title": "Sum of the products of all possible Subsets",
+     "url": "https://www.geeksforgeeks.org/sum-products-possible-subsets/",
+     "video": "https://www.thes30.com/problem/5dce5dd8eaf5b2000493e41e/solutions"
+    },
+    {
+     "title": "Sparse search",
+     "url": "https://leetcode.com/discuss/general-discussion/468170/sparse-search-in-a-sorted-array"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-095-mock-16",
+   "section": "Week 16",
+   "kind": "checkpoint",
+   "title": "Mock interview 16",
+   "summary": "Timed, no notes: mixed topics",
+   "minutes": 30,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Step-By-Step Directions From a Binary Tree Node to Another",
+     "video": "https://www.thes30.com/problem/625d1925df8f1c0004a4d5ce/solutions",
+     "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-096-array-7",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Array 7",
+   "summary": "Arrays: Shortest Word Distance",
+   "minutes": 30,
+   "s30": "Array-7",
+   "body": [],
+   "practice": [
+    {
+     "title": "Shortest Word Distance",
+     "url": "https://leetcode.com/problems/shortest-word-distance/description/",
+     "video": "https://www.thes30.com/problem/5dd91e5b5845c40004095e91/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-097-array-8",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Array 8",
+   "summary": "Arrays: Shortest Word Distance II, Shortest Word Distance III",
+   "minutes": 60,
+   "s30": "Array-8",
+   "body": [],
+   "practice": [
+    {
+     "title": "Shortest Word Distance II",
+     "url": "https://leetcode.com/problems/shortest-word-distance-ii/description/",
+     "video": "https://www.thes30.com/problem/5dd91f735845c40004095e92/solutions"
+    },
+    {
+     "title": "Shortest Word Distance III",
+     "url": "https://leetcode.com/problems/shortest-word-distance-iii/description/",
+     "video": "https://www.thes30.com/problem/5dd920b35845c40004095e93/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-098-misc-3",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Misc 3",
+   "summary": "Binary Search, Linked List: Capacity To Ship Packages Within D Days, Reverse Nodes in k-Group",
+   "minutes": 60,
+   "s30": "Misc-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Capacity To Ship Packages Within D Days",
+     "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/description/",
+     "video": "https://www.thes30.com/problem/5edcce2632fed40004e5f141/solutions"
+    },
+    {
+     "title": "Reverse Nodes in k-Group",
+     "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/description/",
+     "video": "https://www.thes30.com/problem/5edccfb432fed40004e5f142/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-099-misc-4",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Misc 4",
+   "summary": "Design, Stack: Online Election, Largest Rectangle in Histogram",
+   "minutes": 60,
+   "s30": "Miscallaneous-4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Online Election",
+     "url": "https://leetcode.com/problems/online-election/description/",
+     "video": "https://www.thes30.com/problem/5edcd1db32fed40004e5f144/solutions"
+    },
+    {
+     "title": "Largest Rectangle in Histogram",
+     "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/description/",
+     "video": "https://www.thes30.com/problem/5edcd08d32fed40004e5f143/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-100-misc-5",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Misc 5",
+   "summary": "Sliding Window, Stack: Max Consecutive Ones III, Remove All Adjacent Duplicates In String",
+   "minutes": 60,
+   "s30": "Misc-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Max Consecutive Ones III",
+     "url": "https://leetcode.com/problems/max-consecutive-ones-iii/description/",
+     "video": "https://www.thes30.com/problem/5dd90f2a5845c40004095e8f/solutions"
+    },
+    {
+     "title": "Remove All Adjacent Duplicates In String",
+     "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/description/",
+     "video": "https://www.thes30.com/problem/5edceebc32fed40004e5f148/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-101-misc-6",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Misc 6",
+   "summary": "Graph, Arrays, Matrix: Array Threshhold, Sparse Matrix Multiplication",
+   "minutes": 60,
+   "s30": "Miscallaneous-6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Array Threshhold",
+     "video": "https://www.thes30.com/problem/5f19be837d19e700048d79da/solutions"
+    },
+    {
+     "title": "Sparse Matrix Multiplication",
+     "url": "https://leetcode.com/problems/sparse-matrix-multiplication/description/",
+     "video": "https://www.thes30.com/problem/5dd921995845c40004095e94/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-102-strings-5",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Strings 5",
+   "summary": "Strings: Read N Characters Given read4 II - Call Multiple Times",
+   "minutes": 30,
+   "s30": "Strings-5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Read N Characters Given read4 II - Call Multiple Times",
+     "url": "https://leetcode.com/problems/read-n-characters-given-read4-ii-call-multiple-times/description/",
+     "video": "https://www.thes30.com/problem/5dd923075845c40004095e95/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-103-graph-3",
+   "section": "Week 17",
+   "kind": "lesson",
+   "title": "Graph 3",
+   "summary": "Graph: Optimize Water Distribution in a Village",
+   "minutes": 30,
+   "s30": "Graph-3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Optimize Water Distribution in a Village",
+     "url": "https://leetcode.com/problems/optimize-water-distribution-in-a-village/description/",
+     "video": "https://www.thes30.com/problem/5da56dd62c030700044593ee/solutions"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-104-s30-interview-kits",
+   "section": "Week 17",
+   "kind": "contest",
+   "title": "S30 interview kits",
+   "summary": "Amazon, Google, Facebook and Nutanix kits, on the S30 site",
+   "minutes": 90,
+   "body": [
+    {
+     "p": "Four company kits of three problems each, on the S30 site. Tick each kit off as you finish it."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Amazon Interview Kit (3 problems)",
+     "note": "On the S30 site"
+    },
+    {
+     "title": "Google Interview Kit (3 problems)",
+     "note": "On the S30 site"
+    },
+    {
+     "title": "Facebook Interview Kit (3 problems)",
+     "note": "On the S30 site"
+    },
+    {
+     "title": "Nutanix Interview Kit (3 problems)",
+     "note": "On the S30 site"
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-dsa-105-mock-17",
+   "section": "Week 17",
+   "kind": "checkpoint",
+   "title": "Mock interview 17",
+   "summary": "Timed, no notes: mixed topics",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Timed and closed-book, like the S30 mocks. Talk out loud as if someone is listening."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Problem 1: an unseen problem, any topic so far",
+     "note": "Use S30's mock if you have it, or pick a medium you haven't solved on LeetCode."
+    },
+    {
+     "title": "Problem 2: an unseen problem, any topic so far",
+     "note": "Use S30's mock if you have it, or pick a medium you haven't solved on LeetCode."
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
   }
  ]
 }
