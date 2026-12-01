@@ -20,14 +20,14 @@ Live at **https://ankitakulkarnigit.github.io/morning-digest/**
 - **Two small daily puzzles.** A mini crossword and a word shuffle. On days with an API key, Claude picks
   the words and writes the clues from that day's stories, and a small Python layout engine fits them into
   a grid. Solve both for a streak.
-- **A study trail for DSA and system design.** The Study tab follows the S30 curriculum sheet in order:
-  each DSA stop is one S30 repo group (Design-1, Binary Search-1, …) with its LeetCode links and a link
-  to the problem's S30 page (members only). S30's videos are never published here: an S30 member can load a
-  private links file from the Study or You tab, which stays in their browser and adds Video buttons, and each mock or
-  contest is a checkpoint. System design follows the sheet's 36-day plan. The next stop opens only
-  after you solve every problem in the current one, plus pass its quiz where it has one; mocks also need
-  a self-scored rubric. Lessons live in [`data/study/`](data/study). Progress is kept in your browser
-  (the lock is honour-system); the You tab has a code to copy it to another device.
+- **A study trail for DSA and system design.** The Study tab follows my curriculum sheet in order.
+  Each DSA stop is one problem set (Design-1, Binary Search-1, …), with its LeetCode links and a
+  Solution link to the course page (members only). Each mock or contest is a checkpoint. System design
+  follows the sheet's 36-day plan. The course videos are never published here. A member can load a
+  private links file from the Study or You tab; it stays in their browser and adds Video buttons. The
+  next stop opens only after you solve every problem in the current one and pass its quiz where it has
+  one. Mocks also need a self-scored rubric. Lessons live in [`data/study/`](data/study). Progress is
+  kept in your browser (the lock is honour-system); the You tab has a code to copy it to another device.
 
 ## How it fits together
 

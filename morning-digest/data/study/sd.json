@@ -1,7 +1,7 @@
 {
  "track": "sd",
  "title": "System design",
- "source": "S30 curriculum sheet",
+ "source": "Curriculum sheet",
  "stops": [
   {
    "id": "s30-sd-001-intro-1-how-a-design-interview-runs",
@@ -10,7 +10,7 @@
    "title": "Intro 1: how a design interview runs",
    "summary": "Day 1: Intro to System Design 1",
    "minutes": 40,
-   "s30": "Day 1",
+   "set": "Day 1",
    "body": [
     {
      "h": "Learn"
@@ -71,7 +71,7 @@
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -133,7 +133,7 @@
    "title": "Intro 2: estimates and building blocks",
    "summary": "Day 2: Intro to System Design 2",
    "minutes": 50,
-   "s30": "Day 2",
+   "set": "Day 2",
    "body": [
     {
      "h": "Learn"
@@ -239,7 +239,7 @@
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -301,7 +301,7 @@
    "title": "SD1: URL shortener",
    "summary": "Day 3: URL Shortening service like TinyURL",
    "minutes": 60,
-   "s30": "Day 3 · SD1",
+   "set": "Day 3 · SD1",
    "body": [
     {
      "h": "Key ideas"
@@ -321,7 +321,7 @@
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -383,7 +383,7 @@
    "title": "SD2: Instagram",
    "summary": "Day 4: Instagram",
    "minutes": 60,
-   "s30": "Day 4 · SD2",
+   "set": "Day 4 · SD2",
    "body": [
     {
      "h": "Key ideas"
@@ -400,7 +400,7 @@
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -462,7 +462,7 @@
    "title": "SD3: Dropbox",
    "summary": "Day 5: Designing Dropbox",
    "minutes": 60,
-   "s30": "Day 5 · SD3",
+   "set": "Day 5 · SD3",
    "body": [
     {
      "h": "Key ideas"
@@ -479,7 +479,7 @@
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -541,7 +541,7 @@
    "title": "SD4: Messenger",
    "summary": "Day 6: Facebook Messenger",
    "minutes": 60,
-   "s30": "Day 6 · SD4",
+   "set": "Day 6 · SD4",
    "body": [
     {
      "h": "Key ideas"
@@ -558,7 +558,7 @@
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -620,12 +620,12 @@
    "title": "SD5: Twitter",
    "summary": "Day 7",
    "minutes": 60,
-   "s30": "Day 7 · SD5",
+   "set": "Day 7 · SD5",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -643,7 +643,7 @@
    "minutes": 45,
    "body": [
     {
-     "p": "Design **Doordash** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+     "p": "Design **Doordash** in 45 minutes without notes, talking out loud. Use your course's mock if you have one booked."
     }
    ],
    "practice": [
@@ -669,12 +669,12 @@
    "title": "SD6: Youtube or Netflix",
    "summary": "Day 9",
    "minutes": 60,
-   "s30": "Day 9 · SD6",
+   "set": "Day 9 · SD6",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -690,12 +690,12 @@
    "title": "SD7: Typeahead Suggestion",
    "summary": "Day 10",
    "minutes": 60,
-   "s30": "Day 10 · SD7",
+   "set": "Day 10 · SD7",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -711,12 +711,12 @@
    "title": "SD8: API Rate Limiter",
    "summary": "Day 11",
    "minutes": 60,
-   "s30": "Day 11 · SD8",
+   "set": "Day 11 · SD8",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -732,12 +732,12 @@
    "title": "SD9: Twitter Search",
    "summary": "Day 12",
    "minutes": 60,
-   "s30": "Day 12 · SD9",
+   "set": "Day 12 · SD9",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -753,12 +753,12 @@
    "title": "SD10: Web Crawler",
    "summary": "Day 13",
    "minutes": 60,
-   "s30": "Day 13 · SD10",
+   "set": "Day 13 · SD10",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -776,7 +776,7 @@
    "minutes": 45,
    "body": [
     {
-     "p": "Design **Tinder** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+     "p": "Design **Tinder** in 45 minutes without notes, talking out loud. Use your course's mock if you have one booked."
     }
    ],
    "practice": [
@@ -802,12 +802,12 @@
    "title": "SD11: Facebook’s Newsfeed",
    "summary": "Day 15",
    "minutes": 60,
-   "s30": "Day 15 · SD11",
+   "set": "Day 15 · SD11",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -823,12 +823,12 @@
    "title": "SD12: Yelp or Nearby Friends",
    "summary": "Day 16",
    "minutes": 60,
-   "s30": "Day 16 · SD12",
+   "set": "Day 16 · SD12",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -844,12 +844,12 @@
    "title": "SD13: Uber backend",
    "summary": "Day 17",
    "minutes": 60,
-   "s30": "Day 17 · SD13",
+   "set": "Day 17 · SD13",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -865,12 +865,12 @@
    "title": "Introduction to Design Patterns: Singleton, Observer and Decorator Patterns",
    "summary": "Day 18",
    "minutes": 60,
-   "s30": "Day 18",
+   "set": "Day 18",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -886,12 +886,12 @@
    "title": "Choose other patterns that are important",
    "summary": "Day 19",
    "minutes": 60,
-   "s30": "Day 19",
+   "set": "Day 19",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -909,7 +909,7 @@
    "minutes": 45,
    "body": [
     {
-     "p": "Design **Design Reddit** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+     "p": "Design **Design Reddit** in 45 minutes without notes, talking out loud. Use your course's mock if you have one booked."
     }
    ],
    "practice": [
@@ -935,12 +935,12 @@
    "title": "OOD1: SOLID principles and intro to OOD",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 21 · OOD1",
+   "set": "Day 21 · OOD1",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -956,12 +956,12 @@
    "title": "OOD2: Design Ticketmaster",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 22 · OOD2",
+   "set": "Day 22 · OOD2",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -977,12 +977,12 @@
    "title": "OOD3: Design a Movie Ticket Booking System",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 23 · OOD3",
+   "set": "Day 23 · OOD3",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -998,12 +998,12 @@
    "title": "OOD4: Design an ATM",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 24 · OOD4",
+   "set": "Day 24 · OOD4",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1019,12 +1019,12 @@
    "title": "OOD5: Design an Airline Management System",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 25 · OOD5",
+   "set": "Day 25 · OOD5",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1042,7 +1042,7 @@
    "minutes": 45,
    "body": [
     {
-     "p": "Design **Parking lot** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+     "p": "Design **Parking lot** in 45 minutes without notes, talking out loud. Use your course's mock if you have one booked."
     }
    ],
    "practice": [
@@ -1068,12 +1068,12 @@
    "title": "OOD6: Design Blackjack and a Deck of Cards",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 27 · OOD6",
+   "set": "Day 27 · OOD6",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1089,12 +1089,12 @@
    "title": "OOD7: Design a Hotel Management System",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 28 · OOD7",
+   "set": "Day 28 · OOD7",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1110,12 +1110,12 @@
    "title": "OOD8: Design a Restaurant Management system",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 29 · OOD8",
+   "set": "Day 29 · OOD8",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1131,12 +1131,12 @@
    "title": "OOD9: Design Chess",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 30 · OOD9",
+   "set": "Day 30 · OOD9",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1152,12 +1152,12 @@
    "title": "OOD10: Design an Online Stock Brokerage System",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 31 · OOD10",
+   "set": "Day 31 · OOD10",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1175,7 +1175,7 @@
    "minutes": 45,
    "body": [
     {
-     "p": "Design **Amazon Logistics** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+     "p": "Design **Amazon Logistics** in 45 minutes without notes, talking out loud. Use your course's mock if you have one booked."
     }
    ],
    "practice": [
@@ -1201,12 +1201,12 @@
    "title": "OOD11: Design a Car Rental System",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 33 · OOD11",
+   "set": "Day 33 · OOD11",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1222,12 +1222,12 @@
    "title": "OOD12: Design LinkedIn",
    "summary": "Object-oriented design",
    "minutes": 60,
-   "s30": "Day 34 · OOD12",
+   "set": "Day 34 · OOD12",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Write the classes and their relationships yourself",
@@ -1243,12 +1243,12 @@
    "title": "Design Facebook - a social network",
    "summary": "Day 35",
    "minutes": 60,
-   "s30": "Day 35",
+   "set": "Day 35",
    "body": [],
    "practice": [
     {
      "title": "Studied today's session",
-     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+     "note": "Your course session or notes for this day, or any good write-up."
     },
     {
      "title": "Sketch the design yourself before checking any notes",
@@ -1266,7 +1266,7 @@
    "minutes": 45,
    "body": [
     {
-     "p": "Design **Logger system** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+     "p": "Design **Logger system** in 45 minutes without notes, talking out loud. Use your course's mock if you have one booked."
     }
    ],
    "practice": [
