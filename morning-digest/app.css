@@ -249,6 +249,8 @@ pre.snippet { background: var(--card); border: 2px dashed var(--ink); border-rad
 .trail-sec:first-child { padding-top: 0; }
 .pill.video { background: var(--sky); color: var(--ink); text-decoration: none; }
 .pill.video:hover { background: var(--marker); }
+.video-card summary { cursor: pointer; font-weight: 600; }
+.video-card[open] summary { margin-bottom: .4rem; }
 .heads-up::before { background: var(--peach); }
 .study-teaser::before { background: var(--sky); }
 .next-list { list-style: none; margin: .2rem 0 .2rem; padding: 0; font-size: .95rem; }

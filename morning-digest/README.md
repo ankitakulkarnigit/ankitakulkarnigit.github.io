@@ -22,7 +22,8 @@ Live at **https://ankitakulkarnigit.github.io/morning-digest/**
   a grid. Solve both for a streak.
 - **A study trail for DSA and system design.** The Study tab follows the S30 curriculum sheet in order:
   each DSA stop is one S30 repo group (Design-1, Binary Search-1, …) with its LeetCode links and a link
-  to the problem's S30 video page (members only; no S30 content is copied here), and each mock or
+  to the problem's S30 page (members only). S30's videos are never published here: an S30 member can load a
+  private links file from the Study or You tab, which stays in their browser and adds Video buttons, and each mock or
   contest is a checkpoint. System design follows the sheet's 36-day plan. The next stop opens only
   after you solve every problem in the current one, plus pass its quiz where it has one; mocks also need
   a self-scored rubric. Lessons live in [`data/study/`](data/study). Progress is kept in your browser
