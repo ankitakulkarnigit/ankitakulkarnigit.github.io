@@ -517,7 +517,7 @@
   function lessonGate(st) {
     var tk = ticks(st.id), n = st.practice.length;
     var got = st.practice.filter(function (p, i) { return tk["p" + i]; }).length;
-    var all = { ok: got === n, text: (st.kind === "contest" ? "Ticked off on S30" : /^s30-sd-/.test(st.id) && st.kind === "lesson" ? "Session studied and design sketched" : n === 1 ? "Problem solved" : "All " + n + " problems solved") + (n > 1 ? " (" + got + " of " + n + ")" : "") };
+    var all = { ok: got === n, text: (st.kind === "contest" ? "Ticked off on the course site" : /-sd-/.test(st.id) && st.kind === "lesson" ? "Session studied and design sketched" : n === 1 ? "Problem solved" : "All " + n + " problems solved") + (n > 1 ? " (" + got + " of " + n + ")" : "") };
     if (st.kind === "checkpoint") {
       var rub = (st.rubric || []).filter(function (r, i) { return tk["r" + i]; }).length;
       return [all, { ok: rub >= 4, text: "Rubric: 4 of " + st.rubric.length + " (you have " + rub + ")" }];
@@ -545,21 +545,24 @@
     return sub ? viewLesson(decodeURIComponent(sub)) : viewTrail();
   }
 
-  // S30's videos are for S30 members, so their links are never published in this repo. You load a
+  // The course videos are for paying members, so their links are never published in this repo. You load a
   // links file once per browser (from the You tab or the Study tab); it stays in this browser only.
-  var VIDEO_KEY = "morning-digest:s30-videos";
+  var VIDEO_KEY = "morning-digest:videos";
   function videoPack() {
-    try { var v = JSON.parse(localStorage.getItem(VIDEO_KEY) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; }
+    try {
+      var old = "morning-digest:s" + "30-videos";  // links saved under the earlier key move over once
+      if (!localStorage.getItem(VIDEO_KEY) && localStorage.getItem(old)) { localStorage.setItem(VIDEO_KEY, localStorage.getItem(old)); localStorage.removeItem(old); }
+      var v = JSON.parse(localStorage.getItem(VIDEO_KEY) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; }
   }
   function videoPill(p) {
-    var m = p.s30page && /\/problem\/([a-f0-9]{24})\//.exec(p.s30page), pack = m && videoPack();
+    var m = p.solution && /\/problem\/([a-f0-9]{24})\//.exec(p.solution), pack = m && videoPack();
     var id = pack && pack[m[1]];
     return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? ' <a class="pill video" href="https://youtu.be/' + id + '" target="_blank" rel="noopener">Video</a>' : "";
   }
   function videoCard() {
     var pack = videoPack(), n = pack ? Object.keys(pack).length : 0;
-    return '<details class="sketch card video-card"><summary>' + (n ? "S30 video links loaded (" + n + ")" : "Add your S30 video links") + "</summary>" +
-      '<p class="note">The videos are for S30 members, so they aren\'t published on this site. If you are an S30 member with a links file, load it here; it stays in this browser only. Do it once on each device.</p>' +
+    return '<details class="sketch card video-card"><summary>' + (n ? "Video links loaded (" + n + ")" : "Add your video links") + "</summary>" +
+      '<p class="note">These videos are from a paid course, so they aren\'t published on this site. Load your links file here; it stays in this browser only. Do it once on each device.</p>' +
       '<div class="row"><label class="btn sketch small" for="videoFile">Choose file</label><input type="file" id="videoFile" accept=".json,application/json" class="visually-hidden">' +
       (n ? '<button class="btn sketch small" type="button" id="videoClear">Remove links</button>' : "") + '<span class="note" id="videoMsg" role="status"></span></div></details>';
   }
@@ -571,14 +574,14 @@
       if (!file) return;
       file.text().then(function (t) {
         var x = JSON.parse(t), out = {};
-        if (!x || x.kind !== "s30-video-pack" || typeof x.videos !== "object") throw new Error("bad");
+        if (!x || x.kind !== "video-pack" || typeof x.videos !== "object") throw new Error("bad");
         Object.keys(x.videos).forEach(function (k) {
           if (/^[a-f0-9]{24}$/.test(k) && /^[A-Za-z0-9_-]{11}$/.test(x.videos[k])) out[k] = x.videos[k];
         });
         if (!Object.keys(out).length) throw new Error("empty");
         localStorage.setItem(VIDEO_KEY, JSON.stringify(out));
         route();
-      }).catch(function () { msg.textContent = "That file didn't work. Use the s30-video-links.json file."; });
+      }).catch(function () { msg.textContent = "That file didn't work. Use the video-links.json file."; });
     });
     var c = $("#videoClear");
     if (c) c.addEventListener("click", function () { try { localStorage.removeItem(VIDEO_KEY); } catch (e) {} route(); });
@@ -618,7 +621,7 @@
         return head + '<li class="stop ' + state + (cp ? " cp" : "") + '"><span class="dot" aria-hidden="true"><span>' + (cp && !done ? "★" : mark) + "</span></span><div>" +
           title + '<div class="s">' + (done ? '<span class="visually-hidden">Done. </span>' : cur ? '<span class="visually-hidden">Current stop. </span>' : '<span class="visually-hidden">Locked. </span>') + subline + "</div></div></li>";
       }).join("") + "</ol>" +
-      '<p class="note">Stops follow your S30 curriculum sheet. Problems open on LeetCode; "S30 page" opens the problem on S30 (sign-in needed), and "Video" buttons appear once you load your S30 links file. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
+      '<p class="note">Stops follow your curriculum sheet. Problems open on LeetCode, and Solution opens the course page (sign-in needed). Video buttons appear once you load your links file. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
     return html;
   }
 
@@ -637,7 +640,7 @@
     if (!tk.seen) { tk.seen = 1; save(); }
     var head = '<p class="crumbs"><a href="#study">Study</a> · ' + esc(STUDY[f.track].title) + " · Stop " + (f.i + 1) + " of " + list.length + "</p>" +
       "<h1>" + esc(st.title) + "</h1>" +
-      '<div class="lesson-meta"><span class="tag">' + (st.minutes || 45) + " min</span>" + (st.s30 ? '<span class="tag">S30 · ' + esc(st.s30) + "</span>" : "") +
+      '<div class="lesson-meta"><span class="tag">' + (st.minutes || 45) + " min</span>" + (st.set ? '<span class="tag">Set · ' + esc(st.set) + "</span>" : "") +
       (isDone(st.id) ? '<span class="tag done-tag">Done ' + esc(fmtDate(studyState().done[st.id])) + "</span>" : "") + "</div>";
     var html = head + (st.body || []).map(block).join("");
     var cp = st.kind === "checkpoint";
@@ -646,12 +649,12 @@
       html += '<div class="sketch card timer-card"><div class="timer" id="timer" role="timer">' + fmtTimer(timerFor === st.id ? timerLeft : (st.minutes || 45) * 60) + "</div>" +
         '<div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn sketch primary" type="button" id="tStart">Start timer</button><button class="btn sketch" type="button" id="tReset">Reset</button></div></div>';
     }
-    html += (cp ? "" : stepH(st.kind === "contest" ? "On S30" : /^s30-sd-/.test(st.id) ? "Do" : "Problems")) +
+    html += (cp ? "" : stepH(st.kind === "contest" ? "On the course site" : /-sd-/.test(st.id) ? "Do" : "Problems")) +
       st.practice.map(function (p, i) {
         return '<div class="prob"><input type="checkbox" id="pr' + i + '" data-tick="p' + i + '"' + (tk["p" + i] ? " checked" : "") + '><label class="grow" for="pr' + i + '">' +
           (p.url ? '<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>" : esc(p.title)) +
           (p.core ? ' <span class="pill core">core</span>' : "") +
-          videoPill(p) + (p.s30page ? ' <a class="pill" href="' + esc(safeUrl(p.s30page)) + '" target="_blank" rel="noopener">S30 page</a>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
+          videoPill(p) + (p.solution ? ' <a class="pill" href="' + esc(safeUrl(p.solution)) + '" target="_blank" rel="noopener">Solution</a>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
       }).join("");
     if (cp) {
       html += '<h3 class="step-h">Score yourself</h3><p class="note">Tick what you actually did.</p>' +
