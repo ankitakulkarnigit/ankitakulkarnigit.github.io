@@ -1,14 +1,16 @@
 {
  "track": "sd",
  "title": "System design",
+ "source": "S30 curriculum sheet",
  "stops": [
   {
-   "id": "sd-01-framework",
-   "section": "Foundations",
-   "title": "How a design interview runs",
-   "minutes": 30,
-   "s30": "Intro 1",
-   "summary": "Requirements, estimates, API, data model, high-level design, deep dives",
+   "id": "s30-sd-001-intro-1-how-a-design-interview-runs",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Intro 1: how a design interview runs",
+   "summary": "Day 1: Intro to System Design 1",
+   "minutes": 40,
+   "s30": "Day 1",
    "body": [
     {
      "h": "Learn"
@@ -68,13 +70,12 @@
    ],
    "practice": [
     {
-     "title": "Run steps 1 to 5 for a Pastebin-style service in 15 minutes, on paper",
-     "note": "Paste text, get a link, links expire. Time yourself.",
-     "core": true
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
     },
     {
-     "title": "Write down three non-functional requirements for a chat app and one design choice each forces",
-     "note": "For example, low latency forces long-lived connections."
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
     }
    ],
    "quiz": [
@@ -123,16 +124,16 @@
      "why": "Around 25 of the 45 minutes. Requirements and estimates set it up, but the deep dives are where seniority shows."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "sd-02-estimates",
-   "section": "Foundations",
-   "title": "Back-of-envelope maths",
-   "minutes": 35,
-   "s30": "Intro 2",
-   "summary": "QPS, storage, bandwidth, the numbers worth remembering",
+   "id": "s30-sd-002-intro-2-estimates-and-building-blocks",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "Intro 2: estimates and building blocks",
+   "summary": "Day 2: Intro to System Design 2",
+   "minutes": 50,
+   "s30": "Day 2",
    "body": [
     {
      "h": "Learn"
@@ -192,17 +193,57 @@
       "Each user reads 100 posts a day: 20 billion reads, about **200,000 reads a second**. Reads outnumber writes 50 to 1, so caching matters.",
       "A post with its metadata is about 1 KB, so 400 GB a day, roughly **150 TB a year** before media and replicas."
      ]
+    },
+    {
+     "h": "The building blocks"
+    },
+    {
+     "table": {
+      "head": [
+       "Block",
+       "What it's for"
+      ],
+      "rows": [
+       [
+        "Load balancer",
+        "Spread requests over stateless app servers; drop unhealthy ones"
+       ],
+       [
+        "Cache (Redis, Memcached)",
+        "Serve hot reads from memory; cache-aside is the default pattern"
+       ],
+       [
+        "CDN",
+        "Serve images, video and static files close to users"
+       ],
+       [
+        "Relational database",
+        "Transactions and flexible queries; the default store"
+       ],
+       [
+        "NoSQL (key-value, wide-column)",
+        "Huge volumes with simple, known access patterns"
+       ],
+       [
+        "Message queue (Kafka, SQS)",
+        "Decouple slow work and absorb bursts"
+       ],
+       [
+        "Blob storage (S3)",
+        "Large files; keep only their URLs in the database"
+       ]
+      ]
+     }
     }
    ],
    "practice": [
     {
-     "title": "Estimate photo storage per year for Instagram",
-     "note": "Pick daily users, uploads per user, average photo size. Then add 3 replicas.",
-     "core": true
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
     },
     {
-     "title": "Estimate the bandwidth for 1 million people watching a 5 Mbps video at once",
-     "note": "Then explain why you'd use a CDN."
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
     }
    ],
    "quiz": [
@@ -251,643 +292,998 @@
      "why": "Capacity must cover the busiest hour, not a quiet one."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "sd-03-network",
-   "section": "Foundations",
-   "title": "Networking basics",
-   "minutes": 40,
-   "s30": "SystemDesign2.0: TCP, UDP",
-   "summary": "DNS, HTTP, TCP vs UDP, load balancers, proxies",
-   "body": [
-    {
-     "h": "Learn"
-    },
-    {
-     "p": "A request's path: **DNS** turns a name into an IP address, the client opens a **TCP** connection (plus TLS for HTTPS), sends an **HTTP** request, and usually reaches a **load balancer** that forwards it to one of many app servers."
-    },
-    {
-     "table": {
-      "head": [
-       "",
-       "TCP",
-       "UDP"
-      ],
-      "rows": [
-       [
-        "Delivery",
-        "Reliable, in order, retransmits lost packets",
-        "Best effort; packets can be lost or reordered"
-       ],
-       [
-        "Setup",
-        "Handshake before data",
-        "None"
-       ],
-       [
-        "Use it for",
-        "Web pages, APIs, databases",
-        "Live video, voice, games, DNS lookups"
-       ]
-      ]
-     }
-    },
-    {
-     "p": "**Load balancers** spread traffic and drop unhealthy servers via health checks. A layer 4 balancer routes on IP and port and is very fast. A layer 7 balancer reads the HTTP request, so it can route by path or header (send `/api` here, `/images` there). Common strategies: round robin, least connections, and hashing on a key when the same user should keep hitting the same server."
-    },
-    {
-     "p": "A **reverse proxy** (nginx, Envoy) sits in front of servers to terminate TLS, compress, cache and rate-limit. Keep app servers **stateless** (sessions in a shared store), so any server can take any request and you can add more freely."
-    }
-   ],
-   "practice": [
-    {
-     "title": "Draw the full path of opening a web page, from typing the URL to the first byte back",
-     "note": "Include DNS, TCP, TLS, load balancer, app server, database.",
-     "core": true
-    },
-    {
-     "title": "List two features you'd build on UDP and two on TCP, with one reason each"
-    }
-   ],
-   "quiz": [
-    {
-     "q": "Which protocol suits a live video call?",
-     "options": [
-      "TCP, because it is reliable",
-      "UDP, because a late packet is worse than a lost one",
-      "HTTP/1.1",
-      "SMTP"
-     ],
-     "answer": 1,
-     "why": "Retransmitting a lost frame arrives too late to show. Video codecs cope better with a gap."
-    },
-    {
-     "q": "You want /api and /images to go to different server pools. Which balancer can do that?",
-     "options": [
-      "Layer 4",
-      "Layer 7",
-      "DNS round robin",
-      "Neither"
-     ],
-     "answer": 1,
-     "why": "Only a layer 7 balancer reads the HTTP path."
-    },
-    {
-     "q": "Why keep app servers stateless?",
-     "options": [
-      "It uses less memory",
-      "Any server can handle any request, so you can add or remove servers freely",
-      "It makes TLS faster",
-      "Stateless servers don't need a database"
-     ],
-     "answer": 1,
-     "why": "With sessions in a shared store, servers are interchangeable, which makes scaling and failover simple."
-    },
-    {
-     "q": "What does a load balancer's health check do?",
-     "options": [
-      "Encrypts the traffic",
-      "Stops sending traffic to servers that aren't responding",
-      "Caches the responses",
-      "Resolves DNS names"
-     ],
-     "answer": 1,
-     "why": "It probes each server regularly and takes failed ones out of rotation until they recover."
-    }
-   ],
+   "id": "s30-sd-003-sd1-url-shortener",
+   "section": "Week 1",
    "kind": "lesson",
-   "ready": true
-  },
-  {
-   "id": "sd-04-caching",
-   "section": "Foundations",
-   "title": "Caching",
-   "minutes": 40,
-   "s30": "SystemDesign2.0: Redis, Memcache, CDN",
-   "summary": "Cache-aside, write-through, eviction, CDNs, stampedes",
+   "title": "SD1: URL shortener",
+   "summary": "Day 3: URL Shortening service like TinyURL",
+   "minutes": 60,
+   "s30": "Day 3 · SD1",
    "body": [
     {
-     "h": "Learn"
-    },
-    {
-     "svg": "<svg viewBox=\"0 0 640 230\" role=\"img\" aria-label=\"The client gets static files from a CDN. Other requests go to the app server, which checks the Redis cache first and reads the database on a miss.\">\n <defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs>\n <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" filter=\"url(#wobble)\">\n  <rect x=\"14\" y=\"88\" width=\"110\" height=\"56\" rx=\"12\" style=\"fill:var(--card)\"/><rect x=\"200\" y=\"12\" width=\"120\" height=\"50\" rx=\"12\" style=\"fill:var(--sky)\"/>\n  <rect x=\"200\" y=\"140\" width=\"130\" height=\"56\" rx=\"12\" style=\"fill:var(--peach)\"/><rect x=\"420\" y=\"88\" width=\"130\" height=\"50\" rx=\"12\" style=\"fill:var(--marker)\"/>\n  <rect x=\"420\" y=\"168\" width=\"130\" height=\"50\" rx=\"12\" style=\"fill:var(--mint)\"/>\n </g>\n <g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#ah)\">\n  <path d=\"M124 104 L196 46\"/><path d=\"M124 128 L196 162\"/><path d=\"M330 158 L416 120\"/><path d=\"M330 182 L416 192\" stroke-dasharray=\"6 6\"/>\n </g>\n <g font-family=\"Outfit, sans-serif\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" fill=\"currentColor\">\n  <text x=\"69\" y=\"121\">Client</text><text x=\"260\" y=\"42\">CDN</text><text x=\"265\" y=\"173\">App server</text><text x=\"485\" y=\"118\">Redis cache</text><text x=\"485\" y=\"198\">Database</text>\n </g>\n <g font-family=\"Outfit, sans-serif\" font-size=\"12.5\" style=\"fill:var(--muted)\">\n  <text x=\"336\" y=\"42\">images, video, JS</text><text x=\"318\" y=\"128\">1. check</text><text x=\"352\" y=\"214\">2. on a miss</text>\n </g>\n</svg>"
-    },
-    {
-     "p": "Most systems read far more than they write, and a small share of keys gets most of the traffic. A cache in memory (Redis, Memcached) answers in well under a millisecond, where a database query might take several. A CDN does the same for big static files, close to the user."
-    },
-    {
-     "p": "The hard part isn't speed but **staleness**: when to fill the cache, when to throw entries away, and what happens when the cache itself fails."
-    },
-    {
-     "h": "The patterns"
-    },
-    {
-     "table": {
-      "head": [
-       "Pattern",
-       "How it works",
-       "Pick it when"
-      ],
-      "rows": [
-       [
-        "Cache-aside",
-        "App checks cache, reads DB on a miss, fills the cache",
-        "The default. Read-heavy, fine with brief staleness"
-       ],
-       [
-        "Write-through",
-        "Every write goes to cache and DB together",
-        "Reads right after writes must be fresh"
-       ],
-       [
-        "Write-back",
-        "Write to cache now, flush to DB later",
-        "Write-heavy counters; you can tolerate some loss"
-       ],
-       [
-        "Eviction",
-        "LRU, LFU, or TTL expiry",
-        "LRU plus a TTL covers most interview answers"
-       ]
-      ]
-     }
-    },
-    {
-     "p": "In an interview, say what you cache, the key, the TTL, how you invalidate on writes, and what happens in a stampede."
-    }
-   ],
-   "practice": [
-    {
-     "title": "Sketch caching for a URL shortener",
-     "note": "Which reads you cache, the key and TTL, and how a deleted link stops resolving.",
-     "core": true
-    },
-    {
-     "title": "LRU Cache",
-     "url": "https://leetcode.com/problems/lru-cache/",
-     "note": "The eviction policy you'll name most often, built from a hash map and a linked list."
-    }
-   ],
-   "quiz": [
-    {
-     "q": "In cache-aside, what happens on a read miss?",
-     "options": [
-      "The cache fetches from the database by itself",
-      "The app reads the database, then writes the result into the cache",
-      "The request fails and the client retries",
-      "The CDN answers instead"
-     ],
-     "answer": 1,
-     "why": "Cache-aside (lazy loading) keeps the cache simple: the app checks it, falls back to the database, and fills the cache on the way out."
-    },
-    {
-     "q": "What is the main risk of write-back (write-behind) caching?",
-     "options": [
-      "Slow writes",
-      "Stale reads from the CDN",
-      "Losing writes if the cache node dies before it flushes to the database",
-      "It can't use TTLs"
-     ],
-     "answer": 2,
-     "why": "Write-back confirms the write once it's in the cache. That's fast, but the database lags behind, so a crash can lose data unless the cache is replicated or persisted."
-    },
-    {
-     "q": "A popular key expires and thousands of requests hit the database at once. What helps?",
-     "options": [
-      "Shorter TTLs",
-      "Request coalescing or a short lock so one request refills it, plus jittered TTLs",
-      "Turning off the cache",
-      "A bigger database"
-     ],
-     "answer": 1,
-     "why": "That's a cache stampede. Let one request rebuild the value while others wait or get the stale copy, and add random jitter so keys don't all expire together."
-    },
-    {
-     "q": "Which of these belongs on a CDN?",
-     "options": [
-      "A user's account balance",
-      "Video segments and images",
-      "A shopping cart",
-      "Session tokens"
-     ],
-     "answer": 1,
-     "why": "CDNs are best for large, shared, rarely changing content. Per-user or fast-changing data stays behind your own servers."
-    }
-   ],
-   "kind": "lesson",
-   "ready": true
-  },
-  {
-   "id": "sd-05-databases",
-   "section": "Foundations",
-   "title": "Databases and indexes",
-   "minutes": 45,
-   "s30": "SystemDesign2.0: DB indexes, MongoDB, Cassandra",
-   "summary": "SQL vs NoSQL, B-trees vs LSM trees, picking a store",
-   "body": [
-    {
-     "h": "Learn"
-    },
-    {
-     "table": {
-      "head": [
-       "Kind",
-       "Examples",
-       "Good at"
-      ],
-      "rows": [
-       [
-        "Relational",
-        "Postgres, MySQL",
-        "Joins, transactions, flexible queries. The safe default"
-       ],
-       [
-        "Key-value",
-        "Redis, DynamoDB",
-        "Very fast lookups by one key"
-       ],
-       [
-        "Document",
-        "MongoDB",
-        "Nested records read and written as a whole"
-       ],
-       [
-        "Wide-column",
-        "Cassandra, HBase",
-        "Huge write volumes, queries known in advance"
-       ],
-       [
-        "Search",
-        "Elasticsearch",
-        "Full-text and fuzzy search"
-       ]
-      ]
-     }
-    },
-    {
-     "p": "An **index** is an extra sorted structure that lets the database find rows without scanning the whole table. It speeds up reads but slows down every write, since the index must be updated too. Index the columns you filter or sort by, not everything."
-    },
-    {
-     "p": "**B-trees** (most relational databases) update pages in place and are great for reads and range queries. **LSM trees** (Cassandra, RocksDB) append writes to memory, flush sorted files to disk, and merge them in the background. Writes are very fast; reads may have to check several files, which bloom filters help with."
-    },
-    {
-     "p": "In interviews, start with a relational database unless a requirement pushes you elsewhere: write throughput beyond one machine, a schema that changes constantly, or access only by key."
-    }
-   ],
-   "practice": [
-    {
-     "title": "Pick a store for each: user profiles, a chat message log, product search, session data",
-     "note": "One sentence of reasoning each.",
-     "core": true
-    },
-    {
-     "title": "For a posts table queried by user_id and newest first, write the index you'd add",
-     "note": "Hint: a composite index on (user_id, created_at)."
-    }
-   ],
-   "quiz": [
-    {
-     "q": "What does adding an index cost?",
-     "options": [
-      "Nothing",
-      "Slower writes and extra storage",
-      "Slower reads",
-      "It drops transactions"
-     ],
-     "answer": 1,
-     "why": "Every insert or update must also update each index on the table."
-    },
-    {
-     "q": "Why do LSM-tree stores handle heavy writes well?",
-     "options": [
-      "They skip the disk",
-      "Writes are appended in memory and flushed sequentially, not updated in place",
-      "They don't keep indexes",
-      "They use more RAM for reads"
-     ],
-     "answer": 1,
-     "why": "Sequential writes are much cheaper than random in-place updates. Background compaction tidies up later."
-    },
-    {
-     "q": "Which is the sensible default for a new product's main data?",
-     "options": [
-      "A relational database",
-      "A graph database",
-      "A time-series database",
-      "Plain files"
-     ],
-     "answer": 0,
-     "why": "Relational databases give you transactions and flexible queries, and scale further than most products need."
-    },
-    {
-     "q": "A chat app writes billions of messages a day and always reads by conversation. What fits?",
-     "options": [
-      "A single MySQL server",
-      "A wide-column store like Cassandra, partitioned by conversation id",
-      "Elasticsearch",
-      "Redis only"
-     ],
-     "answer": 1,
-     "why": "High write volume plus one known access pattern is exactly what wide-column stores are built for."
-    }
-   ],
-   "kind": "lesson",
-   "ready": true
-  },
-  {
-   "id": "sd-06-transactions",
-   "section": "Foundations",
-   "title": "Transactions and race conditions",
-   "minutes": 45,
-   "s30": "SystemDesign2.0: ACID",
-   "summary": "ACID, isolation levels, race conditions, locking",
-   "body": [
-    {
-     "h": "Learn"
-    },
-    {
-     "p": "**ACID**: Atomic (all or nothing), Consistent (rules like \"balance ≥ 0\" hold), Isolated (concurrent transactions don't see each other's half-done work), Durable (once committed, it survives a crash)."
-    },
-    {
-     "p": "Full isolation is expensive, so databases offer levels. Each weaker level allows some anomalies:"
-    },
-    {
-     "table": {
-      "head": [
-       "Level",
-       "Stops",
-       "Still allows"
-      ],
-      "rows": [
-       [
-        "Read committed",
-        "Dirty reads",
-        "Lost updates, write skew"
-       ],
-       [
-        "Snapshot / repeatable read",
-        "Non-repeatable reads",
-        "Write skew (and lost updates on some databases)"
-       ],
-       [
-        "Serializable",
-        "Everything",
-        "Nothing, but slower and may abort transactions"
-       ]
-      ]
-     }
-    },
-    {
-     "p": "The classic bug is the **lost update**: two requests read a seat count of 1, both decide it's free, and both write. Fixes, from simplest:"
+     "h": "Key ideas"
     },
     {
      "list": [
-      "**An atomic statement**: `UPDATE seats SET held_by = ? WHERE id = ? AND held_by IS NULL`, then check one row changed.",
-      "**A pessimistic lock**: `SELECT ... FOR UPDATE` inside a transaction, so the second request waits.",
-      "**Optimistic concurrency**: a version column; write only if the version is still the one you read, else retry."
+      "**Requirements.** Make a short link, redirect it fast, optional expiry and custom aliases. Reads outnumber writes about 100 to 1.",
+      "**Key generation.** 7 characters of base62 gives 62⁷, about 3.5 trillion keys. Either encode a unique counter (hand out counter ranges to each server so they never clash), or pre-generate random keys in a key service. Hashing the long URL works too, but you must handle collisions.",
+      "**Redirect.** `GET /abc1234` looks up the long URL and returns a 301 (cached by browsers, fewer hits) or 302 (every click reaches you, so you can count clicks).",
+      "**Storage and cache.** A simple key-value lookup: short key → long URL. Put a cache in front with LRU eviction; a small share of links gets most clicks."
+     ]
+    },
+    {
+     "svg": "<svg viewBox=\"0 0 640 230\" role=\"img\" aria-label=\"The client gets static files from a CDN. Other requests go to the app server, which checks the Redis cache first and reads the database on a miss.\">\n <defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs>\n <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" filter=\"url(#wobble)\">\n  <rect x=\"14\" y=\"88\" width=\"110\" height=\"56\" rx=\"12\" style=\"fill:var(--card)\"/><rect x=\"200\" y=\"12\" width=\"120\" height=\"50\" rx=\"12\" style=\"fill:var(--sky)\"/>\n  <rect x=\"200\" y=\"140\" width=\"130\" height=\"56\" rx=\"12\" style=\"fill:var(--peach)\"/><rect x=\"420\" y=\"88\" width=\"130\" height=\"50\" rx=\"12\" style=\"fill:var(--marker)\"/>\n  <rect x=\"420\" y=\"168\" width=\"130\" height=\"50\" rx=\"12\" style=\"fill:var(--mint)\"/>\n </g>\n <g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#ah)\">\n  <path d=\"M124 104 L196 46\"/><path d=\"M124 128 L196 162\"/><path d=\"M330 158 L416 120\"/><path d=\"M330 182 L416 192\" stroke-dasharray=\"6 6\"/>\n </g>\n <g font-family=\"Outfit, sans-serif\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" fill=\"currentColor\">\n  <text x=\"69\" y=\"121\">Client</text><text x=\"260\" y=\"42\">CDN</text><text x=\"265\" y=\"173\">App server</text><text x=\"485\" y=\"118\">Redis cache</text><text x=\"485\" y=\"198\">Database</text>\n </g>\n <g font-family=\"Outfit, sans-serif\" font-size=\"12.5\" style=\"fill:var(--muted)\">\n  <text x=\"336\" y=\"42\">images, video, JS</text><text x=\"318\" y=\"128\">1. check</text><text x=\"352\" y=\"214\">2. on a miss</text>\n </g>\n</svg>"
+    }
+   ],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How many keys does a 7-character base62 code give?",
+     "options": [
+      "About 78 thousand",
+      "About 3.5 trillion",
+      "About 1 million",
+      "About 62 billion"
+     ],
+     "answer": 1,
+     "why": "62⁷ ≈ 3.5 × 10¹², plenty for years of links."
+    },
+    {
+     "q": "Why would you return 302 instead of 301?",
+     "options": [
+      "302 is faster",
+      "Browsers cache 301s, so a 302 lets every click reach you for analytics",
+      "301 is deprecated",
+      "302 uses less bandwidth"
+     ],
+     "answer": 1,
+     "why": "A 301 is cached permanently by the browser; later clicks never hit your servers, so you can't count them."
+    },
+    {
+     "q": "Several app servers generate keys from a counter. How do you avoid clashes?",
+     "options": [
+      "Lock the database on every request",
+      "Give each server its own range of counter values, for example from ZooKeeper",
+      "Use the current time",
+      "Let them clash and retry forever"
+     ],
+     "answer": 1,
+     "why": "Handing out ranges (server A gets 1 to 1M, server B the next million) means no coordination per request."
+    },
+    {
+     "q": "Which store fits the short-key to long-URL mapping best?",
+     "options": [
+      "A graph database",
+      "A key-value or simple relational table with the key as primary key",
+      "A full-text search engine",
+      "A message queue"
+     ],
+     "answer": 1,
+     "why": "Every read is one lookup by key; there are no joins. Any store that does fast primary-key reads works."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-004-sd2-instagram",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "SD2: Instagram",
+   "summary": "Day 4: Instagram",
+   "minutes": 60,
+   "s30": "Day 4 · SD2",
+   "body": [
+    {
+     "h": "Key ideas"
+    },
+    {
+     "list": [
+      "**Split the paths.** Photo upload and photo viewing have very different loads. Uploads go to blob storage (S3) and are served through a CDN; the database stores only metadata and the photo's URL.",
+      "**Data model.** Users, Photos (id, owner, url, created_at), Follows (follower, followee). Index photos by owner and time.",
+      "**News feed.** Pre-compute each user's feed when someone they follow posts (fan-out on write) for normal accounts. For celebrities with millions of followers, merge their posts in at read time instead (fan-out on read). Most real systems use this hybrid.",
+      "**Scale.** Shard photo metadata by user id or photo id, replicate for reads, and cache the feeds."
      ]
     }
    ],
    "practice": [
     {
-     "title": "Design seat booking so two people can never buy the same seat",
-     "note": "Include holding a seat for 10 minutes during payment.",
-     "core": true
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
     },
     {
-     "title": "Explain write skew with the doctors-on-call example, in your own words"
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
     }
    ],
    "quiz": [
     {
-     "q": "What does atomicity guarantee?",
+     "q": "Where should the image files themselves live?",
      "options": [
-      "Transactions run one at a time",
-      "Either all of a transaction's changes happen or none do",
-      "Data survives power loss",
-      "Reads are always fresh"
+      "In the relational database as blobs",
+      "In blob storage such as S3, served through a CDN",
+      "On each app server's disk",
+      "In Redis"
      ],
      "answer": 1,
-     "why": "That's the A. Durability is about surviving crashes; isolation is about concurrency."
+     "why": "Large files belong in object storage; the database keeps only the URL and metadata."
     },
     {
-     "q": "Two users read a counter of 5 and both write 6. What is this called?",
+     "q": "What is fan-out on write?",
      "options": [
-      "Dirty read",
-      "Lost update",
-      "Phantom read",
-      "Deadlock"
+      "Building each follower's feed at read time",
+      "Pushing a new post into every follower's pre-computed feed when it's created",
+      "Writing to every shard",
+      "Replicating the database"
      ],
      "answer": 1,
-     "why": "One increment is lost because each overwrote the other's result."
+     "why": "Reads become cheap, which suits read-heavy feeds, but writes cost one insert per follower."
     },
     {
-     "q": "When is optimistic concurrency a good fit?",
+     "q": "Why not fan out on write for a celebrity with 50 million followers?",
      "options": [
-      "When conflicts are rare",
-      "When every request conflicts",
-      "When the database has no transactions",
-      "Never in practice"
-     ],
-     "answer": 0,
-     "why": "It avoids locking, so it is cheap when conflicts are rare. Under heavy contention, retries pile up."
-    },
-    {
-     "q": "What does UPDATE ... WHERE id = ? AND held_by IS NULL achieve?",
-     "options": [
-      "It locks the whole table",
-      "It makes the check and the write one atomic step, so only one request can win",
-      "It speeds up the query",
-      "Nothing; it's the same as two statements"
+      "It's illegal",
+      "One post would trigger 50 million writes, so merge their posts in at read time instead",
+      "Celebrities don't post",
+      "CDNs can't handle it"
      ],
      "answer": 1,
-     "why": "The database applies the condition and the write together, so a second request finds the seat already taken and changes zero rows."
+     "why": "The hybrid approach handles the few huge accounts at read time and everyone else at write time."
+    },
+    {
+     "q": "Which index helps 'show this user's photos, newest first'?",
+     "options": [
+      "An index on photo URL",
+      "A composite index on (user_id, created_at)",
+      "An index on caption",
+      "No index needed"
+     ],
+     "answer": 1,
+     "why": "It lets the database jump to one user's photos already sorted by time."
     }
    ],
-   "kind": "lesson",
    "ready": true
   },
   {
-   "id": "sd-07-replication",
-   "section": "Foundations",
-   "title": "Replication",
-   "summary": "Single-leader, multi-leader, leaderless, replication lag",
-   "s30": "SystemDesign2.0: Replication",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-005-sd3-dropbox",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "SD3: Dropbox",
+   "summary": "Day 5: Designing Dropbox",
+   "minutes": 60,
+   "s30": "Day 5 · SD3",
+   "body": [
+    {
+     "h": "Key ideas"
+    },
+    {
+     "list": [
+      "**Chunks.** Split files into chunks of a few MB, each identified by its hash. Uploading or syncing only sends the chunks that changed, and identical chunks are stored once (deduplication).",
+      "**Metadata service.** Tracks files, versions and which chunks make up each version. This needs strong consistency, so a relational database is a good fit.",
+      "**Sync.** Clients keep a local index of what they have. A notification channel (long polling or WebSockets) tells them when something changed; they then fetch the new metadata and missing chunks.",
+      "**Conflicts.** If two devices edit offline, keep both: save the second as a conflicted copy rather than silently overwriting."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why split files into chunks?",
+     "options": [
+      "To encrypt them",
+      "So a small edit only re-uploads the changed chunks, and identical chunks are stored once",
+      "Because S3 can't store big files",
+      "To make downloads slower"
+     ],
+     "answer": 1,
+     "why": "Chunking turns a 1 GB re-upload into a few MB, and hashing chunks enables deduplication."
+    },
+    {
+     "q": "Which part of Dropbox needs strong consistency most?",
+     "options": [
+      "The CDN",
+      "The metadata: which versions exist and which chunks they use",
+      "Thumbnail generation",
+      "Analytics"
+     ],
+     "answer": 1,
+     "why": "If metadata is wrong, users see the wrong file. Chunks are immutable, so they're easy to cache and replicate."
+    },
+    {
+     "q": "How does a client learn that a file changed on another device?",
+     "options": [
+      "It re-downloads everything hourly",
+      "A notification channel such as long polling or WebSockets tells it to fetch changes",
+      "Email",
+      "It never does"
+     ],
+     "answer": 1,
+     "why": "Push notifications keep sync fast without constant polling."
+    },
+    {
+     "q": "Two devices edited the same file offline. A safe approach?",
+     "options": [
+      "Keep whichever arrived last",
+      "Keep both and save one as a conflicted copy",
+      "Delete both",
+      "Merge bytes automatically"
+     ],
+     "answer": 1,
+     "why": "Silently dropping someone's work is the worst outcome; a conflicted copy lets the user decide."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-08-sharding",
-   "section": "Foundations",
-   "title": "Sharding",
-   "summary": "Partition keys, consistent hashing, hot spots",
-   "s30": "System Design theory",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-006-sd4-messenger",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "SD4: Messenger",
+   "summary": "Day 6: Facebook Messenger",
+   "minutes": 60,
+   "s30": "Day 6 · SD4",
+   "body": [
+    {
+     "h": "Key ideas"
+    },
+    {
+     "list": [
+      "**Connections.** Each online user keeps a WebSocket open to a chat server. A session service records which server each user is connected to, so messages can be routed to the right one.",
+      "**Delivery.** Store the message first, then push it. Acknowledgements give sent, delivered and read ticks. Offline users get it from storage when they reconnect, plus a push notification.",
+      "**Ordering.** Order messages per conversation with a sequence number from the conversation's server or a time-sortable id, not by device clocks.",
+      "**Storage.** Huge write volume, read by conversation and time: a wide-column store (HBase, Cassandra) partitioned by conversation id fits well."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why WebSockets for chat?",
+     "options": [
+      "They're cached by CDNs",
+      "They keep a two-way connection open, so the server can push messages instantly",
+      "They use UDP",
+      "They're simpler than HTTP"
+     ],
+     "answer": 1,
+     "why": "Polling adds delay and wasted requests; a persistent connection lets the server push the moment a message arrives."
+    },
+    {
+     "q": "How does a message reach a user connected to a different chat server?",
+     "options": [
+      "Broadcast to every server",
+      "Look up the user's server in a session or presence service and forward it there",
+      "Store it and wait for the user to poll",
+      "Send it by email"
+     ],
+     "answer": 1,
+     "why": "A small lookup service maps user → server so routing is direct."
+    },
+    {
+     "q": "Why not order messages by each phone's clock?",
+     "options": [
+      "Clocks drift and can be wrong, so order could jump around",
+      "Phones have no clocks",
+      "It's too slow",
+      "It's fine to do"
+     ],
+     "answer": 0,
+     "why": "Use a server-assigned sequence per conversation for a consistent order everyone sees."
+    },
+    {
+     "q": "Which store suits billions of messages read by conversation?",
+     "options": [
+      "One relational server",
+      "A wide-column store partitioned by conversation id",
+      "A search engine",
+      "A CDN"
+     ],
+     "answer": 1,
+     "why": "It handles very high write rates and keeps a conversation's messages together, sorted by time."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-09-queues",
-   "section": "Foundations",
-   "title": "Queues and streams",
-   "summary": "Kafka, RabbitMQ, delivery guarantees, back-pressure",
-   "s30": "SystemDesign2.0: Kafka, RabbitMQ",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-007-sd5-twitter",
+   "section": "Week 1",
+   "kind": "lesson",
+   "title": "SD5: Twitter",
+   "summary": "Day 7",
+   "minutes": 60,
+   "s30": "Day 7 · SD5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-10-realtime",
-   "section": "Foundations",
-   "title": "Realtime delivery",
-   "summary": "Polling, long polling, WebSockets, SSE",
-   "s30": "SystemDesign2.0: WebSockets, SSE",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-008-mock-1",
+   "section": "Week 1",
+   "kind": "checkpoint",
+   "title": "Mock week 1: Doordash",
+   "summary": "45 minutes, design Doordash on your own",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Design **Doordash** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Designed Doordash end to end",
+     "note": "Requirements through deep dive"
+    }
+   ],
+   "rubric": [
+    "Agreed on 3 to 5 core features and the scale before designing",
+    "Did a quick estimate of traffic and storage",
+    "Wrote the main API calls",
+    "Chose a data model and said why",
+    "Drew a high-level design that covers every feature",
+    "Went deep on at least one bottleneck or failure"
+   ],
+   "ready": true
   },
   {
-   "id": "sd-11-search",
-   "section": "Foundations",
-   "title": "Search, geo and time series",
-   "summary": "Inverted indexes, geohash and quadtrees, time-series stores",
-   "s30": "SystemDesign2.0: ElasticSearch, GeoSpatial",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-009-sd6-youtube-or-netflix",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "SD6: Youtube or Netflix",
+   "summary": "Day 9",
+   "minutes": 60,
+   "s30": "Day 9 · SD6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-12-bigdata",
-   "section": "Foundations",
-   "title": "Big data plumbing",
-   "summary": "Blob storage, batch vs stream, MapReduce, Spark, Flink",
-   "s30": "SystemDesign2.0: S3, HDFS, Spark",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-010-sd7-typeahead-suggestion",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "SD7: Typeahead Suggestion",
+   "summary": "Day 10",
+   "minutes": 60,
+   "s30": "Day 10 · SD7",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-cp1",
-   "section": "Foundations",
-   "title": "Theory checkpoint",
-   "summary": "Rapid questions across the foundation lessons",
-   "s30": "SystemDesign2.0: Question Sheet",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-sd-011-sd8-api-rate-limiter",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "SD8: API Rate Limiter",
+   "summary": "Day 11",
+   "minutes": 60,
+   "s30": "Day 11 · SD8",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-13-shortener",
-   "section": "Case studies",
-   "title": "URL shortener",
-   "summary": "Key generation, redirects, caching hot links",
-   "s30": "SD1",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-012-sd9-twitter-search",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "SD9: Twitter Search",
+   "summary": "Day 12",
+   "minutes": 60,
+   "s30": "Day 12 · SD9",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-14-ratelimit",
-   "section": "Case studies",
-   "title": "Rate limiter",
-   "summary": "Token bucket, sliding window, distributed counters",
-   "s30": "SD8",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-013-sd10-web-crawler",
+   "section": "Week 2",
+   "kind": "lesson",
+   "title": "SD10: Web Crawler",
+   "summary": "Day 13",
+   "minutes": 60,
+   "s30": "Day 13 · SD10",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-15-feed",
-   "section": "Case studies",
-   "title": "News feed",
-   "summary": "Fan-out on write vs read, ranking, the celebrity problem",
-   "s30": "SD5, SD11",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-014-mock-2",
+   "section": "Week 2",
+   "kind": "checkpoint",
+   "title": "Mock week 2: Tinder",
+   "summary": "45 minutes, design Tinder on your own",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Design **Tinder** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Designed Tinder end to end",
+     "note": "Requirements through deep dive"
+    }
+   ],
+   "rubric": [
+    "Agreed on 3 to 5 core features and the scale before designing",
+    "Did a quick estimate of traffic and storage",
+    "Wrote the main API calls",
+    "Chose a data model and said why",
+    "Drew a high-level design that covers every feature",
+    "Went deep on at least one bottleneck or failure"
+   ],
+   "ready": true
   },
   {
-   "id": "sd-16-chat",
-   "section": "Case studies",
-   "title": "Chat app",
-   "summary": "Connections, delivery receipts, ordering, presence",
-   "s30": "SD4",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-015-sd11-facebook-s-newsfeed",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "SD11: Facebook’s Newsfeed",
+   "summary": "Day 15",
+   "minutes": 60,
+   "s30": "Day 15 · SD11",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-17-video",
-   "section": "Case studies",
-   "title": "Video streaming",
-   "summary": "Upload pipeline, transcoding, adaptive bitrate, CDN",
-   "s30": "SD6",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-016-sd12-yelp-or-nearby-friends",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "SD12: Yelp or Nearby Friends",
+   "summary": "Day 16",
+   "minutes": 60,
+   "s30": "Day 16 · SD12",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-18-typeahead",
-   "section": "Case studies",
-   "title": "Typeahead",
-   "summary": "Tries at scale, top suggestions, freshness",
-   "s30": "SD7",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-017-sd13-uber-backend",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "SD13: Uber backend",
+   "summary": "Day 17",
+   "minutes": 60,
+   "s30": "Day 17 · SD13",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-19-crawler",
-   "section": "Case studies",
-   "title": "Web crawler",
-   "summary": "Frontier, politeness, dedup, recrawl",
-   "s30": "SD10",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-018-introduction-to-design-patterns-singleton-observer-and-decorator-patterns",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "Introduction to Design Patterns: Singleton, Observer and Decorator Patterns",
+   "summary": "Day 18",
+   "minutes": 60,
+   "s30": "Day 18",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-cp2",
-   "section": "Case studies",
-   "title": "Design mock 1",
-   "summary": "45 minutes, your own design, scored with a rubric",
-   "s30": "Mock Week-1/2",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-sd-019-choose-other-patterns-that-are-important",
+   "section": "Week 3",
+   "kind": "lesson",
+   "title": "Choose other patterns that are important",
+   "summary": "Day 19",
+   "minutes": 60,
+   "s30": "Day 19",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-20-nearby",
-   "section": "Case studies",
-   "title": "Nearby places",
-   "summary": "Geo indexes, read-heavy search, Yelp and Uber variants",
-   "s30": "SD12, SD13",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-020-mock-3",
+   "section": "Week 3",
+   "kind": "checkpoint",
+   "title": "Mock week 3: Design Reddit",
+   "summary": "45 minutes, design Design Reddit on your own",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Design **Design Reddit** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Designed Design Reddit end to end",
+     "note": "Requirements through deep dive"
+    }
+   ],
+   "rubric": [
+    "Agreed on 3 to 5 core features and the scale before designing",
+    "Did a quick estimate of traffic and storage",
+    "Wrote the main API calls",
+    "Chose a data model and said why",
+    "Drew a high-level design that covers every feature",
+    "Went deep on at least one bottleneck or failure"
+   ],
+   "ready": true
   },
   {
-   "id": "sd-21-tickets",
-   "section": "Case studies",
-   "title": "Ticket booking",
-   "summary": "Seat holds, contention, idempotent payments",
-   "s30": "SystemDesign2.0: TicketMaster",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-021-ood1-solid-principles-and-intro-to-ood",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "OOD1: SOLID principles and intro to OOD",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 21 · OOD1",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-22-topk",
-   "section": "Case studies",
-   "title": "Top-K leaderboard",
-   "summary": "Counting at scale, heaps, approximate counts",
-   "s30": "SystemDesign2.0: Top K",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-022-ood2-design-ticketmaster",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "OOD2: Design Ticketmaster",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 22 · OOD2",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-23-docs",
-   "section": "Case studies",
-   "title": "Collaborative docs",
-   "summary": "Operational transforms vs CRDTs, presence",
-   "s30": "SystemDesign2.0: Google Docs",
-   "ready": false,
-   "kind": "lesson"
+   "id": "s30-sd-023-ood3-design-a-movie-ticket-booking-system",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "OOD3: Design a Movie Ticket Booking System",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 23 · OOD3",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
   },
   {
-   "id": "sd-cp3",
-   "section": "Case studies",
-   "title": "Design mock 2",
-   "summary": "Final 60-minute mock",
-   "s30": "Mock Week-3/4",
-   "ready": false,
-   "kind": "checkpoint"
+   "id": "s30-sd-024-ood4-design-an-atm",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "OOD4: Design an ATM",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 24 · OOD4",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-025-ood5-design-an-airline-management-system",
+   "section": "Week 4",
+   "kind": "lesson",
+   "title": "OOD5: Design an Airline Management System",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 25 · OOD5",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-026-mock-4",
+   "section": "Week 4",
+   "kind": "checkpoint",
+   "title": "Mock week 4: Parking lot",
+   "summary": "45 minutes, design Parking lot on your own",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Design **Parking lot** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Designed Parking lot end to end",
+     "note": "Requirements through deep dive"
+    }
+   ],
+   "rubric": [
+    "Agreed on 3 to 5 core features and the scale before designing",
+    "Did a quick estimate of traffic and storage",
+    "Wrote the main API calls",
+    "Chose a data model and said why",
+    "Drew a high-level design that covers every feature",
+    "Went deep on at least one bottleneck or failure"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-027-ood6-design-blackjack-and-a-deck-of-cards",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "OOD6: Design Blackjack and a Deck of Cards",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 27 · OOD6",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-028-ood7-design-a-hotel-management-system",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "OOD7: Design a Hotel Management System",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 28 · OOD7",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-029-ood8-design-a-restaurant-management-system",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "OOD8: Design a Restaurant Management system",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 29 · OOD8",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-030-ood9-design-chess",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "OOD9: Design Chess",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 30 · OOD9",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-031-ood10-design-an-online-stock-brokerage-system",
+   "section": "Week 5",
+   "kind": "lesson",
+   "title": "OOD10: Design an Online Stock Brokerage System",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 31 · OOD10",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-032-mock-5",
+   "section": "Week 5",
+   "kind": "checkpoint",
+   "title": "Mock week 5: Amazon Logistics",
+   "summary": "45 minutes, design Amazon Logistics on your own",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Design **Amazon Logistics** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Designed Amazon Logistics end to end",
+     "note": "Requirements through deep dive"
+    }
+   ],
+   "rubric": [
+    "Agreed on 3 to 5 core features and the scale before designing",
+    "Did a quick estimate of traffic and storage",
+    "Wrote the main API calls",
+    "Chose a data model and said why",
+    "Drew a high-level design that covers every feature",
+    "Went deep on at least one bottleneck or failure"
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-033-ood11-design-a-car-rental-system",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "OOD11: Design a Car Rental System",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 33 · OOD11",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-034-ood12-design-linkedin",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "OOD12: Design LinkedIn",
+   "summary": "Object-oriented design",
+   "minutes": 60,
+   "s30": "Day 34 · OOD12",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Write the classes and their relationships yourself",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-035-design-facebook-a-social-network",
+   "section": "Week 6",
+   "kind": "lesson",
+   "title": "Design Facebook - a social network",
+   "summary": "Day 35",
+   "minutes": 60,
+   "s30": "Day 35",
+   "body": [],
+   "practice": [
+    {
+     "title": "Studied today's session",
+     "note": "The S30 system design session or notes for this day, if your cohort has access, or any good write-up."
+    },
+    {
+     "title": "Sketch the design yourself before checking any notes",
+     "note": "Paper or Excalidraw is fine."
+    }
+   ],
+   "ready": true
+  },
+  {
+   "id": "s30-sd-036-mock-6",
+   "section": "Week 6",
+   "kind": "checkpoint",
+   "title": "Mock week 6: Logger system",
+   "summary": "45 minutes, design Logger system on your own",
+   "minutes": 45,
+   "body": [
+    {
+     "p": "Design **Logger system** in 45 minutes without notes, talking out loud. Use the S30 mock if you have one booked."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Designed Logger system end to end",
+     "note": "Requirements through deep dive"
+    }
+   ],
+   "rubric": [
+    "Agreed on 3 to 5 core features and the scale before designing",
+    "Did a quick estimate of traffic and storage",
+    "Wrote the main API calls",
+    "Chose a data model and said why",
+    "Drew a high-level design that covers every feature",
+    "Went deep on at least one bottleneck or failure"
+   ],
+   "ready": true
   }
  ]
 }
