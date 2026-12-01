@@ -1,0 +1,893 @@
+{
+ "track": "sd",
+ "title": "System design",
+ "stops": [
+  {
+   "id": "sd-01-framework",
+   "section": "Foundations",
+   "title": "How a design interview runs",
+   "minutes": 30,
+   "s30": "Intro 1",
+   "summary": "Requirements, estimates, API, data model, high-level design, deep dives",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "A system design interview is a conversation with no single right answer. What gets judged is how you narrow a vague prompt, make reasonable choices, and explain the tradeoffs. A fixed structure keeps you from rambling or skipping something important."
+    },
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Minutes (of 45)",
+       "What you produce"
+      ],
+      "rows": [
+       [
+        "1. Requirements",
+        "5",
+        "3 to 5 core features, and non-functional goals: scale, latency, consistency, availability"
+       ],
+       [
+        "2. Estimates",
+        "3",
+        "Rough reads and writes per second, storage per year. Only what changes the design"
+       ],
+       [
+        "3. API",
+        "5",
+        "The main endpoints with their inputs and outputs"
+       ],
+       [
+        "4. Data model",
+        "5",
+        "Main entities, their keys, and which store holds them"
+       ],
+       [
+        "5. High-level design",
+        "10",
+        "Boxes and arrows covering every feature end to end"
+       ],
+       [
+        "6. Deep dives",
+        "15",
+        "Two or three hard parts: scaling a hot path, a bottleneck, a failure"
+       ],
+       [
+        "7. Wrap-up",
+        "2",
+        "Tradeoffs you made and what you'd do with more time"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Two habits matter more than any technology. First, **say your assumptions out loud** (\"I'll assume 100 million daily users, mostly reading\"). Second, **tie every choice to a requirement**: \"Reads outnumber writes 100 to 1, so I'll add a cache here.\""
+    }
+   ],
+   "practice": [
+    {
+     "title": "Run steps 1 to 5 for a Pastebin-style service in 15 minutes, on paper",
+     "note": "Paste text, get a link, links expire. Time yourself.",
+     "core": true
+    },
+    {
+     "title": "Write down three non-functional requirements for a chat app and one design choice each forces",
+     "note": "For example, low latency forces long-lived connections."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What should you do first when given \"Design Instagram\"?",
+     "options": [
+      "Draw the load balancers",
+      "Pick a database",
+      "Agree on the core features and the scale with the interviewer",
+      "Start the deep dive on feeds"
+     ],
+     "answer": 2,
+     "why": "The prompt is deliberately vague. Narrowing it to a few features and a target scale decides everything after."
+    },
+    {
+     "q": "Which of these is a non-functional requirement?",
+     "options": [
+      "Users can upload photos",
+      "Users can follow each other",
+      "Feeds load in under 200 ms for 99% of requests",
+      "Users can like posts"
+     ],
+     "answer": 2,
+     "why": "Non-functional requirements describe how well the system works (latency, availability, consistency), not what it does."
+    },
+    {
+     "q": "How should you justify adding a cache?",
+     "options": [
+      "Caches are always good",
+      "Tie it to a requirement, such as a high read-to-write ratio or a latency target",
+      "Interviewers expect Redis",
+      "It replaces the database"
+     ],
+     "answer": 1,
+     "why": "Every box should trace back to a requirement or a number. That's what separates a design from a list of buzzwords."
+    },
+    {
+     "q": "Where should most of a 45-minute interview go?",
+     "options": [
+      "Requirements",
+      "Estimates",
+      "The high-level design and deep dives",
+      "Drawing the API"
+     ],
+     "answer": 2,
+     "why": "Around 25 of the 45 minutes. Requirements and estimates set it up, but the deep dives are where seniority shows."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "sd-02-estimates",
+   "section": "Foundations",
+   "title": "Back-of-envelope maths",
+   "minutes": 35,
+   "s30": "Intro 2",
+   "summary": "QPS, storage, bandwidth, the numbers worth remembering",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "Estimates exist to answer one question: does this need one machine or a thousand? Round hard, use powers of ten, and say each step out loud. Being within 10× is good enough."
+    },
+    {
+     "table": {
+      "head": [
+       "Handy number",
+       "Value"
+      ],
+      "rows": [
+       [
+        "Seconds in a day",
+        "86,400, call it 10⁵"
+       ],
+       [
+        "1 million requests a day",
+        "about 12 per second"
+       ],
+       [
+        "Peak traffic",
+        "2 to 3 × the average"
+       ],
+       [
+        "Read from memory",
+        "about 100 ns"
+       ],
+       [
+        "Random read from an SSD",
+        "about 100 µs"
+       ],
+       [
+        "Round trip inside a data centre",
+        "about 0.5 ms"
+       ],
+       [
+        "Round trip across a continent",
+        "about 50 to 150 ms"
+       ],
+       [
+        "One server handles",
+        "thousands of simple requests a second"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Worked example: a Twitter-like service"
+    },
+    {
+     "list": [
+      "200 million daily users, each posting 2 times a day, gives 400 million posts a day.",
+      "400 million ÷ 10⁵ seconds is about **4,000 writes a second**, perhaps 10,000 at peak.",
+      "Each user reads 100 posts a day: 20 billion reads, about **200,000 reads a second**. Reads outnumber writes 50 to 1, so caching matters.",
+      "A post with its metadata is about 1 KB, so 400 GB a day, roughly **150 TB a year** before media and replicas."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "title": "Estimate photo storage per year for Instagram",
+     "note": "Pick daily users, uploads per user, average photo size. Then add 3 replicas.",
+     "core": true
+    },
+    {
+     "title": "Estimate the bandwidth for 1 million people watching a 5 Mbps video at once",
+     "note": "Then explain why you'd use a CDN."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "About how many requests per second is 1 million a day?",
+     "options": [
+      "1",
+      "12",
+      "1,000",
+      "100,000"
+     ],
+     "answer": 1,
+     "why": "1,000,000 ÷ 86,400 is about 11.6."
+    },
+    {
+     "q": "Which is fastest?",
+     "options": [
+      "A random SSD read",
+      "A round trip inside a data centre",
+      "A read from memory",
+      "A round trip across a continent"
+     ],
+     "answer": 2,
+     "why": "Memory is about 100 ns, roughly a thousand times faster than an SSD read and far faster than any network hop."
+    },
+    {
+     "q": "Reads are 50 times writes. What does that suggest?",
+     "options": [
+      "Shard the writes first",
+      "Caching and read replicas will pay off",
+      "Use a message queue for reads",
+      "Nothing; ratios don't matter"
+     ],
+     "answer": 1,
+     "why": "A read-heavy load is exactly where caches and replicas help most."
+    },
+    {
+     "q": "Why plan for peak traffic, not the average?",
+     "options": [
+      "Peaks are when the system falls over, and they are often 2 to 3 × the average",
+      "Averages are hard to compute",
+      "Interviewers only ask about peaks",
+      "Peaks are lower than averages"
+     ],
+     "answer": 0,
+     "why": "Capacity must cover the busiest hour, not a quiet one."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "sd-03-network",
+   "section": "Foundations",
+   "title": "Networking basics",
+   "minutes": 40,
+   "s30": "SystemDesign2.0: TCP, UDP",
+   "summary": "DNS, HTTP, TCP vs UDP, load balancers, proxies",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "A request's path: **DNS** turns a name into an IP address, the client opens a **TCP** connection (plus TLS for HTTPS), sends an **HTTP** request, and usually reaches a **load balancer** that forwards it to one of many app servers."
+    },
+    {
+     "table": {
+      "head": [
+       "",
+       "TCP",
+       "UDP"
+      ],
+      "rows": [
+       [
+        "Delivery",
+        "Reliable, in order, retransmits lost packets",
+        "Best effort; packets can be lost or reordered"
+       ],
+       [
+        "Setup",
+        "Handshake before data",
+        "None"
+       ],
+       [
+        "Use it for",
+        "Web pages, APIs, databases",
+        "Live video, voice, games, DNS lookups"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "**Load balancers** spread traffic and drop unhealthy servers via health checks. A layer 4 balancer routes on IP and port and is very fast. A layer 7 balancer reads the HTTP request, so it can route by path or header (send `/api` here, `/images` there). Common strategies: round robin, least connections, and hashing on a key when the same user should keep hitting the same server."
+    },
+    {
+     "p": "A **reverse proxy** (nginx, Envoy) sits in front of servers to terminate TLS, compress, cache and rate-limit. Keep app servers **stateless** (sessions in a shared store), so any server can take any request and you can add more freely."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Draw the full path of opening a web page, from typing the URL to the first byte back",
+     "note": "Include DNS, TCP, TLS, load balancer, app server, database.",
+     "core": true
+    },
+    {
+     "title": "List two features you'd build on UDP and two on TCP, with one reason each"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which protocol suits a live video call?",
+     "options": [
+      "TCP, because it is reliable",
+      "UDP, because a late packet is worse than a lost one",
+      "HTTP/1.1",
+      "SMTP"
+     ],
+     "answer": 1,
+     "why": "Retransmitting a lost frame arrives too late to show. Video codecs cope better with a gap."
+    },
+    {
+     "q": "You want /api and /images to go to different server pools. Which balancer can do that?",
+     "options": [
+      "Layer 4",
+      "Layer 7",
+      "DNS round robin",
+      "Neither"
+     ],
+     "answer": 1,
+     "why": "Only a layer 7 balancer reads the HTTP path."
+    },
+    {
+     "q": "Why keep app servers stateless?",
+     "options": [
+      "It uses less memory",
+      "Any server can handle any request, so you can add or remove servers freely",
+      "It makes TLS faster",
+      "Stateless servers don't need a database"
+     ],
+     "answer": 1,
+     "why": "With sessions in a shared store, servers are interchangeable, which makes scaling and failover simple."
+    },
+    {
+     "q": "What does a load balancer's health check do?",
+     "options": [
+      "Encrypts the traffic",
+      "Stops sending traffic to servers that aren't responding",
+      "Caches the responses",
+      "Resolves DNS names"
+     ],
+     "answer": 1,
+     "why": "It probes each server regularly and takes failed ones out of rotation until they recover."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "sd-04-caching",
+   "section": "Foundations",
+   "title": "Caching",
+   "minutes": 40,
+   "s30": "SystemDesign2.0: Redis, Memcache, CDN",
+   "summary": "Cache-aside, write-through, eviction, CDNs, stampedes",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "svg": "<svg viewBox=\"0 0 640 230\" role=\"img\" aria-label=\"The client gets static files from a CDN. Other requests go to the app server, which checks the Redis cache first and reads the database on a miss.\">\n <defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs>\n <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" filter=\"url(#wobble)\">\n  <rect x=\"14\" y=\"88\" width=\"110\" height=\"56\" rx=\"12\" style=\"fill:var(--card)\"/><rect x=\"200\" y=\"12\" width=\"120\" height=\"50\" rx=\"12\" style=\"fill:var(--sky)\"/>\n  <rect x=\"200\" y=\"140\" width=\"130\" height=\"56\" rx=\"12\" style=\"fill:var(--peach)\"/><rect x=\"420\" y=\"88\" width=\"130\" height=\"50\" rx=\"12\" style=\"fill:var(--marker)\"/>\n  <rect x=\"420\" y=\"168\" width=\"130\" height=\"50\" rx=\"12\" style=\"fill:var(--mint)\"/>\n </g>\n <g stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#ah)\">\n  <path d=\"M124 104 L196 46\"/><path d=\"M124 128 L196 162\"/><path d=\"M330 158 L416 120\"/><path d=\"M330 182 L416 192\" stroke-dasharray=\"6 6\"/>\n </g>\n <g font-family=\"Outfit, sans-serif\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" fill=\"currentColor\">\n  <text x=\"69\" y=\"121\">Client</text><text x=\"260\" y=\"42\">CDN</text><text x=\"265\" y=\"173\">App server</text><text x=\"485\" y=\"118\">Redis cache</text><text x=\"485\" y=\"198\">Database</text>\n </g>\n <g font-family=\"Outfit, sans-serif\" font-size=\"12.5\" style=\"fill:var(--muted)\">\n  <text x=\"336\" y=\"42\">images, video, JS</text><text x=\"318\" y=\"128\">1. check</text><text x=\"352\" y=\"214\">2. on a miss</text>\n </g>\n</svg>"
+    },
+    {
+     "p": "Most systems read far more than they write, and a small share of keys gets most of the traffic. A cache in memory (Redis, Memcached) answers in well under a millisecond, where a database query might take several. A CDN does the same for big static files, close to the user."
+    },
+    {
+     "p": "The hard part isn't speed but **staleness**: when to fill the cache, when to throw entries away, and what happens when the cache itself fails."
+    },
+    {
+     "h": "The patterns"
+    },
+    {
+     "table": {
+      "head": [
+       "Pattern",
+       "How it works",
+       "Pick it when"
+      ],
+      "rows": [
+       [
+        "Cache-aside",
+        "App checks cache, reads DB on a miss, fills the cache",
+        "The default. Read-heavy, fine with brief staleness"
+       ],
+       [
+        "Write-through",
+        "Every write goes to cache and DB together",
+        "Reads right after writes must be fresh"
+       ],
+       [
+        "Write-back",
+        "Write to cache now, flush to DB later",
+        "Write-heavy counters; you can tolerate some loss"
+       ],
+       [
+        "Eviction",
+        "LRU, LFU, or TTL expiry",
+        "LRU plus a TTL covers most interview answers"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "In an interview, say what you cache, the key, the TTL, how you invalidate on writes, and what happens in a stampede."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Sketch caching for a URL shortener",
+     "note": "Which reads you cache, the key and TTL, and how a deleted link stops resolving.",
+     "core": true
+    },
+    {
+     "title": "LRU Cache",
+     "url": "https://leetcode.com/problems/lru-cache/",
+     "note": "The eviction policy you'll name most often, built from a hash map and a linked list."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In cache-aside, what happens on a read miss?",
+     "options": [
+      "The cache fetches from the database by itself",
+      "The app reads the database, then writes the result into the cache",
+      "The request fails and the client retries",
+      "The CDN answers instead"
+     ],
+     "answer": 1,
+     "why": "Cache-aside (lazy loading) keeps the cache simple: the app checks it, falls back to the database, and fills the cache on the way out."
+    },
+    {
+     "q": "What is the main risk of write-back (write-behind) caching?",
+     "options": [
+      "Slow writes",
+      "Stale reads from the CDN",
+      "Losing writes if the cache node dies before it flushes to the database",
+      "It can't use TTLs"
+     ],
+     "answer": 2,
+     "why": "Write-back confirms the write once it's in the cache. That's fast, but the database lags behind, so a crash can lose data unless the cache is replicated or persisted."
+    },
+    {
+     "q": "A popular key expires and thousands of requests hit the database at once. What helps?",
+     "options": [
+      "Shorter TTLs",
+      "Request coalescing or a short lock so one request refills it, plus jittered TTLs",
+      "Turning off the cache",
+      "A bigger database"
+     ],
+     "answer": 1,
+     "why": "That's a cache stampede. Let one request rebuild the value while others wait or get the stale copy, and add random jitter so keys don't all expire together."
+    },
+    {
+     "q": "Which of these belongs on a CDN?",
+     "options": [
+      "A user's account balance",
+      "Video segments and images",
+      "A shopping cart",
+      "Session tokens"
+     ],
+     "answer": 1,
+     "why": "CDNs are best for large, shared, rarely changing content. Per-user or fast-changing data stays behind your own servers."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "sd-05-databases",
+   "section": "Foundations",
+   "title": "Databases and indexes",
+   "minutes": 45,
+   "s30": "SystemDesign2.0: DB indexes, MongoDB, Cassandra",
+   "summary": "SQL vs NoSQL, B-trees vs LSM trees, picking a store",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "table": {
+      "head": [
+       "Kind",
+       "Examples",
+       "Good at"
+      ],
+      "rows": [
+       [
+        "Relational",
+        "Postgres, MySQL",
+        "Joins, transactions, flexible queries. The safe default"
+       ],
+       [
+        "Key-value",
+        "Redis, DynamoDB",
+        "Very fast lookups by one key"
+       ],
+       [
+        "Document",
+        "MongoDB",
+        "Nested records read and written as a whole"
+       ],
+       [
+        "Wide-column",
+        "Cassandra, HBase",
+        "Huge write volumes, queries known in advance"
+       ],
+       [
+        "Search",
+        "Elasticsearch",
+        "Full-text and fuzzy search"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "An **index** is an extra sorted structure that lets the database find rows without scanning the whole table. It speeds up reads but slows down every write, since the index must be updated too. Index the columns you filter or sort by, not everything."
+    },
+    {
+     "p": "**B-trees** (most relational databases) update pages in place and are great for reads and range queries. **LSM trees** (Cassandra, RocksDB) append writes to memory, flush sorted files to disk, and merge them in the background. Writes are very fast; reads may have to check several files, which bloom filters help with."
+    },
+    {
+     "p": "In interviews, start with a relational database unless a requirement pushes you elsewhere: write throughput beyond one machine, a schema that changes constantly, or access only by key."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Pick a store for each: user profiles, a chat message log, product search, session data",
+     "note": "One sentence of reasoning each.",
+     "core": true
+    },
+    {
+     "title": "For a posts table queried by user_id and newest first, write the index you'd add",
+     "note": "Hint: a composite index on (user_id, created_at)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does adding an index cost?",
+     "options": [
+      "Nothing",
+      "Slower writes and extra storage",
+      "Slower reads",
+      "It drops transactions"
+     ],
+     "answer": 1,
+     "why": "Every insert or update must also update each index on the table."
+    },
+    {
+     "q": "Why do LSM-tree stores handle heavy writes well?",
+     "options": [
+      "They skip the disk",
+      "Writes are appended in memory and flushed sequentially, not updated in place",
+      "They don't keep indexes",
+      "They use more RAM for reads"
+     ],
+     "answer": 1,
+     "why": "Sequential writes are much cheaper than random in-place updates. Background compaction tidies up later."
+    },
+    {
+     "q": "Which is the sensible default for a new product's main data?",
+     "options": [
+      "A relational database",
+      "A graph database",
+      "A time-series database",
+      "Plain files"
+     ],
+     "answer": 0,
+     "why": "Relational databases give you transactions and flexible queries, and scale further than most products need."
+    },
+    {
+     "q": "A chat app writes billions of messages a day and always reads by conversation. What fits?",
+     "options": [
+      "A single MySQL server",
+      "A wide-column store like Cassandra, partitioned by conversation id",
+      "Elasticsearch",
+      "Redis only"
+     ],
+     "answer": 1,
+     "why": "High write volume plus one known access pattern is exactly what wide-column stores are built for."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "sd-06-transactions",
+   "section": "Foundations",
+   "title": "Transactions and race conditions",
+   "minutes": 45,
+   "s30": "SystemDesign2.0: ACID",
+   "summary": "ACID, isolation levels, race conditions, locking",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "**ACID**: Atomic (all or nothing), Consistent (rules like \"balance ≥ 0\" hold), Isolated (concurrent transactions don't see each other's half-done work), Durable (once committed, it survives a crash)."
+    },
+    {
+     "p": "Full isolation is expensive, so databases offer levels. Each weaker level allows some anomalies:"
+    },
+    {
+     "table": {
+      "head": [
+       "Level",
+       "Stops",
+       "Still allows"
+      ],
+      "rows": [
+       [
+        "Read committed",
+        "Dirty reads",
+        "Lost updates, write skew"
+       ],
+       [
+        "Snapshot / repeatable read",
+        "Non-repeatable reads",
+        "Write skew (and lost updates on some databases)"
+       ],
+       [
+        "Serializable",
+        "Everything",
+        "Nothing, but slower and may abort transactions"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The classic bug is the **lost update**: two requests read a seat count of 1, both decide it's free, and both write. Fixes, from simplest:"
+    },
+    {
+     "list": [
+      "**An atomic statement**: `UPDATE seats SET held_by = ? WHERE id = ? AND held_by IS NULL`, then check one row changed.",
+      "**A pessimistic lock**: `SELECT ... FOR UPDATE` inside a transaction, so the second request waits.",
+      "**Optimistic concurrency**: a version column; write only if the version is still the one you read, else retry."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "title": "Design seat booking so two people can never buy the same seat",
+     "note": "Include holding a seat for 10 minutes during payment.",
+     "core": true
+    },
+    {
+     "title": "Explain write skew with the doctors-on-call example, in your own words"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does atomicity guarantee?",
+     "options": [
+      "Transactions run one at a time",
+      "Either all of a transaction's changes happen or none do",
+      "Data survives power loss",
+      "Reads are always fresh"
+     ],
+     "answer": 1,
+     "why": "That's the A. Durability is about surviving crashes; isolation is about concurrency."
+    },
+    {
+     "q": "Two users read a counter of 5 and both write 6. What is this called?",
+     "options": [
+      "Dirty read",
+      "Lost update",
+      "Phantom read",
+      "Deadlock"
+     ],
+     "answer": 1,
+     "why": "One increment is lost because each overwrote the other's result."
+    },
+    {
+     "q": "When is optimistic concurrency a good fit?",
+     "options": [
+      "When conflicts are rare",
+      "When every request conflicts",
+      "When the database has no transactions",
+      "Never in practice"
+     ],
+     "answer": 0,
+     "why": "It avoids locking, so it is cheap when conflicts are rare. Under heavy contention, retries pile up."
+    },
+    {
+     "q": "What does UPDATE ... WHERE id = ? AND held_by IS NULL achieve?",
+     "options": [
+      "It locks the whole table",
+      "It makes the check and the write one atomic step, so only one request can win",
+      "It speeds up the query",
+      "Nothing; it's the same as two statements"
+     ],
+     "answer": 1,
+     "why": "The database applies the condition and the write together, so a second request finds the seat already taken and changes zero rows."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "sd-07-replication",
+   "section": "Foundations",
+   "title": "Replication",
+   "summary": "Single-leader, multi-leader, leaderless, replication lag",
+   "s30": "SystemDesign2.0: Replication",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-08-sharding",
+   "section": "Foundations",
+   "title": "Sharding",
+   "summary": "Partition keys, consistent hashing, hot spots",
+   "s30": "System Design theory",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-09-queues",
+   "section": "Foundations",
+   "title": "Queues and streams",
+   "summary": "Kafka, RabbitMQ, delivery guarantees, back-pressure",
+   "s30": "SystemDesign2.0: Kafka, RabbitMQ",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-10-realtime",
+   "section": "Foundations",
+   "title": "Realtime delivery",
+   "summary": "Polling, long polling, WebSockets, SSE",
+   "s30": "SystemDesign2.0: WebSockets, SSE",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-11-search",
+   "section": "Foundations",
+   "title": "Search, geo and time series",
+   "summary": "Inverted indexes, geohash and quadtrees, time-series stores",
+   "s30": "SystemDesign2.0: ElasticSearch, GeoSpatial",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-12-bigdata",
+   "section": "Foundations",
+   "title": "Big data plumbing",
+   "summary": "Blob storage, batch vs stream, MapReduce, Spark, Flink",
+   "s30": "SystemDesign2.0: S3, HDFS, Spark",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-cp1",
+   "section": "Foundations",
+   "title": "Theory checkpoint",
+   "summary": "Rapid questions across the foundation lessons",
+   "s30": "SystemDesign2.0: Question Sheet",
+   "ready": false,
+   "kind": "checkpoint"
+  },
+  {
+   "id": "sd-13-shortener",
+   "section": "Case studies",
+   "title": "URL shortener",
+   "summary": "Key generation, redirects, caching hot links",
+   "s30": "SD1",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-14-ratelimit",
+   "section": "Case studies",
+   "title": "Rate limiter",
+   "summary": "Token bucket, sliding window, distributed counters",
+   "s30": "SD8",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-15-feed",
+   "section": "Case studies",
+   "title": "News feed",
+   "summary": "Fan-out on write vs read, ranking, the celebrity problem",
+   "s30": "SD5, SD11",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-16-chat",
+   "section": "Case studies",
+   "title": "Chat app",
+   "summary": "Connections, delivery receipts, ordering, presence",
+   "s30": "SD4",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-17-video",
+   "section": "Case studies",
+   "title": "Video streaming",
+   "summary": "Upload pipeline, transcoding, adaptive bitrate, CDN",
+   "s30": "SD6",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-18-typeahead",
+   "section": "Case studies",
+   "title": "Typeahead",
+   "summary": "Tries at scale, top suggestions, freshness",
+   "s30": "SD7",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-19-crawler",
+   "section": "Case studies",
+   "title": "Web crawler",
+   "summary": "Frontier, politeness, dedup, recrawl",
+   "s30": "SD10",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-cp2",
+   "section": "Case studies",
+   "title": "Design mock 1",
+   "summary": "45 minutes, your own design, scored with a rubric",
+   "s30": "Mock Week-1/2",
+   "ready": false,
+   "kind": "checkpoint"
+  },
+  {
+   "id": "sd-20-nearby",
+   "section": "Case studies",
+   "title": "Nearby places",
+   "summary": "Geo indexes, read-heavy search, Yelp and Uber variants",
+   "s30": "SD12, SD13",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-21-tickets",
+   "section": "Case studies",
+   "title": "Ticket booking",
+   "summary": "Seat holds, contention, idempotent payments",
+   "s30": "SystemDesign2.0: TicketMaster",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-22-topk",
+   "section": "Case studies",
+   "title": "Top-K leaderboard",
+   "summary": "Counting at scale, heaps, approximate counts",
+   "s30": "SystemDesign2.0: Top K",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-23-docs",
+   "section": "Case studies",
+   "title": "Collaborative docs",
+   "summary": "Operational transforms vs CRDTs, presence",
+   "s30": "SystemDesign2.0: Google Docs",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "sd-cp3",
+   "section": "Case studies",
+   "title": "Design mock 2",
+   "summary": "Final 60-minute mock",
+   "s30": "Mock Week-3/4",
+   "ready": false,
+   "kind": "checkpoint"
+  }
+ ]
+}
