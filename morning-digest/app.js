@@ -446,7 +446,7 @@
       '<div class="sketch card alt"><label style="display:flex;gap:.7rem;align-items:center;cursor:pointer;font-weight:600">' +
       '<input class="switch" type="checkbox" id="ownerMode"' + (S.owner ? " checked" : "") + "> I run this digest</label>" +
       '<p class="note" style="margin:.4rem 0 0">Shows a refresh button on days the morning build hasn\'t run yet. It opens the build on GitHub, which only the repo owner can start.</p></div>' +
-      studyProgressCard() +
+      studyProgressCard() + videoCard() +
       '<div class="sketch card"><p style="margin:0 0 .6rem;font-weight:600">Start fresh</p>' +
       '<div class="row"><button class="btn sketch small" type="button" data-clear="read">Clear reading history</button>' +
       '<button class="btn sketch small" type="button" data-clear="all">Reset everything</button></div></div>';
@@ -455,6 +455,7 @@
   afterRender.you = function () {
     var f = $("#you");
     bindStudyProgress();
+    bindVideoCard();
     $("#ownerMode").addEventListener("change", function (e) { S.owner = e.target.checked; save(); });
     $$("[data-pick]", f).forEach(function (b) {
       b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
@@ -544,6 +545,45 @@
     return sub ? viewLesson(decodeURIComponent(sub)) : viewTrail();
   }
 
+  // S30's videos are for S30 members, so their links are never published in this repo. You load a
+  // links file once per browser (from the You tab or the Study tab); it stays in this browser only.
+  var VIDEO_KEY = "morning-digest:s30-videos";
+  function videoPack() {
+    try { var v = JSON.parse(localStorage.getItem(VIDEO_KEY) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; }
+  }
+  function videoPill(p) {
+    var m = p.s30page && /\/problem\/([a-f0-9]{24})\//.exec(p.s30page), pack = m && videoPack();
+    var id = pack && pack[m[1]];
+    return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? ' <a class="pill video" href="https://youtu.be/' + id + '" target="_blank" rel="noopener">Video</a>' : "";
+  }
+  function videoCard() {
+    var pack = videoPack(), n = pack ? Object.keys(pack).length : 0;
+    return '<details class="sketch card video-card"><summary>' + (n ? "S30 video links loaded (" + n + ")" : "Add your S30 video links") + "</summary>" +
+      '<p class="note">The videos are for S30 members, so they aren\'t published on this site. If you are an S30 member with a links file, load it here; it stays in this browser only. Do it once on each device.</p>' +
+      '<div class="row"><label class="btn sketch small" for="videoFile">Choose file</label><input type="file" id="videoFile" accept=".json,application/json" class="visually-hidden">' +
+      (n ? '<button class="btn sketch small" type="button" id="videoClear">Remove links</button>' : "") + '<span class="note" id="videoMsg" role="status"></span></div></details>';
+  }
+  function bindVideoCard() {
+    var f = $("#videoFile");
+    if (!f) return;
+    f.addEventListener("change", function () {
+      var file = f.files && f.files[0], msg = $("#videoMsg");
+      if (!file) return;
+      file.text().then(function (t) {
+        var x = JSON.parse(t), out = {};
+        if (!x || x.kind !== "s30-video-pack" || typeof x.videos !== "object") throw new Error("bad");
+        Object.keys(x.videos).forEach(function (k) {
+          if (/^[a-f0-9]{24}$/.test(k) && /^[A-Za-z0-9_-]{11}$/.test(x.videos[k])) out[k] = x.videos[k];
+        });
+        if (!Object.keys(out).length) throw new Error("empty");
+        localStorage.setItem(VIDEO_KEY, JSON.stringify(out));
+        route();
+      }).catch(function () { msg.textContent = "That file didn't work. Use the s30-video-links.json file."; });
+    });
+    var c = $("#videoClear");
+    if (c) c.addEventListener("click", function () { try { localStorage.removeItem(VIDEO_KEY); } catch (e) {} route(); });
+  }
+
   function viewTrail() {
     var ss = studyState(), t = ss.track, list = stopsOf(t), n = doneCount(t), nx = nextStop(t);
     var pct = list.length ? Math.round(n / list.length * 100) : 0;
@@ -564,6 +604,7 @@
     } else {
       html += '<div class="sketch card teaser"><p class="k" style="margin:0">Trail complete. Brilliant work!</p></div>';
     }
+    html += videoCard();
     html += '<div class="meter" role="img" aria-label="' + pct + '% complete"><i style="width:' + pct + '%"></i></div>' + stickers(t) +
       '<div class="section-head"><span class="num">~</span><h2>The trail</h2></div><ol class="trail">' +
       list.map(function (s, i) {
@@ -577,7 +618,7 @@
         return head + '<li class="stop ' + state + (cp ? " cp" : "") + '"><span class="dot" aria-hidden="true"><span>' + (cp && !done ? "★" : mark) + "</span></span><div>" +
           title + '<div class="s">' + (done ? '<span class="visually-hidden">Done. </span>' : cur ? '<span class="visually-hidden">Current stop. </span>' : '<span class="visually-hidden">Locked. </span>') + subline + "</div></div></li>";
       }).join("") + "</ol>" +
-      '<p class="note">Stops follow your S30 curriculum sheet. Problems open on LeetCode; video links open on the S30 site and need your S30 sign-in. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
+      '<p class="note">Stops follow your S30 curriculum sheet. Problems open on LeetCode; "S30 page" opens the problem on S30 (sign-in needed), and "Video" buttons appear once you load your S30 links file. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
     return html;
   }
 
@@ -610,7 +651,7 @@
         return '<div class="prob"><input type="checkbox" id="pr' + i + '" data-tick="p' + i + '"' + (tk["p" + i] ? " checked" : "") + '><label class="grow" for="pr' + i + '">' +
           (p.url ? '<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>" : esc(p.title)) +
           (p.core ? ' <span class="pill core">core</span>' : "") +
-          (p.video ? ' <a class="pill video" href="' + esc(safeUrl(p.video)) + '" target="_blank" rel="noopener">S30 video</a>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
+          videoPill(p) + (p.s30page ? ' <a class="pill" href="' + esc(safeUrl(p.s30page)) + '" target="_blank" rel="noopener">S30 page</a>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
       }).join("");
     if (cp) {
       html += '<h3 class="step-h">Score yourself</h3><p class="note">Tick what you actually did.</p>' +
@@ -650,6 +691,7 @@
   function fmtTimer(s) { return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
 
   afterRender.study = function () {
+    bindVideoCard();
     $$("[data-track]").forEach(function (b) {
       b.addEventListener("click", function () { studyState().track = b.dataset.track; save(); route(); });
     });

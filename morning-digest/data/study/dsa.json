@@ -83,7 +83,7 @@
    "practice": [
     {
      "title": "Watch the S30 warm-up session on data structures",
-     "video": "https://www.thes30.com/problem/62f0b25c076e970004445d2c/solutions"
+     "s30page": "https://www.thes30.com/problem/62f0b25c076e970004445d2c/solutions"
     }
    ],
    "quiz": [
@@ -163,12 +163,12 @@
     {
      "title": "Design HashMap",
      "url": "https://leetcode.com/problems/design-hashmap/",
-     "video": "https://www.thes30.com/problem/5c91d611fdc132001682c132/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d611fdc132001682c132/solutions"
     },
     {
      "title": "Min Stack",
      "url": "https://leetcode.com/problems/min-stack/description/",
-     "video": "https://www.thes30.com/problem/5c91d827fdc132001682c134/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d827fdc132001682c134/solutions"
     }
    ],
    "quiz": [
@@ -245,12 +245,12 @@
     {
      "title": "Implement Queue using Stacks",
      "url": "https://leetcode.com/problems/implement-queue-using-stacks/description/",
-     "video": "https://www.thes30.com/problem/5c922c1be6d6fe0016ffea9b/solutions"
+     "s30page": "https://www.thes30.com/problem/5c922c1be6d6fe0016ffea9b/solutions"
     },
     {
      "title": "Design HashSet",
      "url": "https://leetcode.com/problems/design-hashset/description/",
-     "video": "https://www.thes30.com/problem/5c91d568fdc132001682c131/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d568fdc132001682c131/solutions"
     }
    ],
    "quiz": [
@@ -331,17 +331,17 @@
     {
      "title": "Search in Rotated Sorted Array",
      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/description/",
-     "video": "https://www.thes30.com/problem/5c910dbe6b94da0016a57018/solutions"
+     "s30page": "https://www.thes30.com/problem/5c910dbe6b94da0016a57018/solutions"
     },
     {
      "title": "Search in a Sorted Array of Unknown Size",
      "url": "https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/description/",
-     "video": "https://www.thes30.com/problem/5c913a71ac28430016b3c189/solutions"
+     "s30page": "https://www.thes30.com/problem/5c913a71ac28430016b3c189/solutions"
     },
     {
      "title": "Search a 2D Matrix",
      "url": "https://leetcode.com/problems/search-a-2d-matrix/description/",
-     "video": "https://www.thes30.com/problem/5fcb5fb74280b70004e545c0/solutions"
+     "s30page": "https://www.thes30.com/problem/5fcb5fb74280b70004e545c0/solutions"
     }
    ],
    "quiz": [
@@ -422,17 +422,17 @@
     {
      "title": "Find First and Last position of Element in Sorted Array",
      "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/",
-     "video": "https://www.thes30.com/problem/5ca750e20352c00016ad6bec/solutions"
+     "s30page": "https://www.thes30.com/problem/5ca750e20352c00016ad6bec/solutions"
     },
     {
      "title": "Find Minimum in Rotated Sorted Array",
      "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/",
-     "video": "https://www.thes30.com/problem/5cade554508de5001608676e/solutions"
+     "s30page": "https://www.thes30.com/problem/5cade554508de5001608676e/solutions"
     },
     {
      "title": "Find Peak Element",
      "url": "https://leetcode.com/problems/find-peak-element/description/",
-     "video": "https://www.thes30.com/problem/5cbedee1b8b0fd0016849fa5/solutions"
+     "s30page": "https://www.thes30.com/problem/5cbedee1b8b0fd0016849fa5/solutions"
     }
    ],
    "quiz": [
@@ -498,12 +498,12 @@
    "practice": [
     {
      "title": "Find Missing Number in a sorted array",
-     "video": "https://www.thes30.com/problem/5d36b597f8c7f50017f14135/solutions",
+     "s30page": "https://www.thes30.com/problem/5d36b597f8c7f50017f14135/solutions",
      "note": "Binary Search. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Design Min Heap",
-     "video": "https://www.thes30.com/problem/5d36b787f8c7f50017f14137/solutions",
+     "s30page": "https://www.thes30.com/problem/5d36b787f8c7f50017f14137/solutions",
      "note": "Design. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -553,17 +553,17 @@
     {
      "title": "Group Anagrams",
      "url": "https://leetcode.com/problems/group-anagrams/description/",
-     "video": "https://www.thes30.com/problem/5c910f5a6b94da0016a5701c/solutions"
+     "s30page": "https://www.thes30.com/problem/5c910f5a6b94da0016a5701c/solutions"
     },
     {
      "title": "Isomorphic Strings",
      "url": "https://leetcode.com/problems/isomorphic-strings/description/",
-     "video": "https://www.thes30.com/problem/5d48176c9fdc4a0017f28b97/solutions"
+     "s30page": "https://www.thes30.com/problem/5d48176c9fdc4a0017f28b97/solutions"
     },
     {
      "title": "Word Pattern",
      "url": "https://leetcode.com/problems/word-pattern/description/",
-     "video": "https://www.thes30.com/problem/5cacf37e82bb040016d0df08/solutions"
+     "s30page": "https://www.thes30.com/problem/5cacf37e82bb040016d0df08/solutions"
     }
    ],
    "quiz": [
@@ -646,17 +646,17 @@
     {
      "title": "Subarray Sum Equals K",
      "url": "https://leetcode.com/problems/subarray-sum-equals-k/description/",
-     "video": "https://www.thes30.com/problem/5c9114b66b94da0016a57020/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9114b66b94da0016a57020/solutions"
     },
     {
      "title": "Contiguous Array",
      "url": "https://leetcode.com/problems/contiguous-array/description/",
-     "video": "https://www.thes30.com/problem/5cee595ede257300177ebef2/solutions"
+     "s30page": "https://www.thes30.com/problem/5cee595ede257300177ebef2/solutions"
     },
     {
      "title": "Longest Palindrome",
      "url": "https://leetcode.com/problems/longest-palindrome/description/",
-     "video": "https://www.thes30.com/problem/5cee58d1de257300177ebef1/solutions"
+     "s30page": "https://www.thes30.com/problem/5cee58d1de257300177ebef1/solutions"
     }
    ],
    "quiz": [
@@ -724,12 +724,12 @@
     {
      "title": "Coin Change",
      "url": "https://leetcode.com/problems/coin-change/description/",
-     "video": "https://www.thes30.com/problem/5c92298ce6d6fe0016ffea97/solutions"
+     "s30page": "https://www.thes30.com/problem/5c92298ce6d6fe0016ffea97/solutions"
     },
     {
      "title": "House Robber",
      "url": "https://leetcode.com/problems/house-robber/description/",
-     "video": "https://www.thes30.com/problem/5c9117186b94da0016a57024/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9117186b94da0016a57024/solutions"
     }
    ],
    "ready": true
@@ -747,12 +747,12 @@
     {
      "title": "Paint House",
      "url": "https://leetcode.com/problems/paint-house/description/",
-     "video": "https://www.thes30.com/problem/5c9119fb6b94da0016a5702d/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9119fb6b94da0016a5702d/solutions"
     },
     {
      "title": "Coin Change II",
      "url": "https://leetcode.com/problems/coin-change-ii/description/",
-     "video": "https://www.thes30.com/problem/5c9229c5e6d6fe0016ffea98/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9229c5e6d6fe0016ffea98/solutions"
     }
    ],
    "ready": true
@@ -774,7 +774,7 @@
     {
      "title": "Delete and Earn",
      "url": "https://leetcode.com/problems/delete-and-earn/description/",
-     "video": "https://www.thes30.com/problem/5c9119916b94da0016a5702c/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9119916b94da0016a5702c/solutions"
     }
    ],
    "ready": true
@@ -794,12 +794,12 @@
    "practice": [
     {
      "title": "Two Sum",
-     "video": "https://www.thes30.com/problem/5ce1352194f1640017ba4401/solutions",
+     "s30page": "https://www.thes30.com/problem/5ce1352194f1640017ba4401/solutions",
      "note": "Hashing,Two Pointers,Binary Search. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "0-1 Knapsack Problem",
-     "video": "https://www.thes30.com/problem/5d36b98af8c7f50017f14138/solutions",
+     "s30page": "https://www.thes30.com/problem/5d36b98af8c7f50017f14138/solutions",
      "note": "DP. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -826,17 +826,17 @@
     {
      "title": "Product of Array Except Itself",
      "url": "https://leetcode.com/problems/product-of-array-except-self/description/",
-     "video": "https://www.thes30.com/problem/5ece03ccccde920004d0038f/solutions"
+     "s30page": "https://www.thes30.com/problem/5ece03ccccde920004d0038f/solutions"
     },
     {
      "title": "Diagonal Traverse",
      "url": "https://leetcode.com/problems/diagonal-traverse/description/",
-     "video": "https://www.thes30.com/problem/5c9117956b94da0016a57026/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9117956b94da0016a57026/solutions"
     },
     {
      "title": "Spiral Matrix",
      "url": "https://leetcode.com/problems/spiral-matrix/description/",
-     "video": "https://www.thes30.com/problem/5c92268de6d6fe0016ffea90/solutions"
+     "s30page": "https://www.thes30.com/problem/5c92268de6d6fe0016ffea90/solutions"
     }
    ],
    "ready": true
@@ -854,17 +854,17 @@
     {
      "title": "Find All Numbers Disappeared in an Array",
      "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/description/",
-     "video": "https://www.thes30.com/problem/5c91764ae9fbe7001648a7a6/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91764ae9fbe7001648a7a6/solutions"
     },
     {
      "title": "Max and min",
      "url": "https://www.geeksforgeeks.org/maximum-and-minimum-in-an-array/",
-     "video": "https://www.thes30.com/problem/5c91047b6b94da0016a57012/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91047b6b94da0016a57012/solutions"
     },
     {
      "title": "Game of Life",
      "url": "https://leetcode.com/problems/game-of-life/description/",
-     "video": "https://www.thes30.com/problem/5d3bf52cfeccf7001762a41c/solutions"
+     "s30page": "https://www.thes30.com/problem/5d3bf52cfeccf7001762a41c/solutions"
     }
    ],
    "ready": true
@@ -913,7 +913,7 @@
     {
      "title": "Container With Most Water",
      "url": "https://leetcode.com/problems/container-with-most-water/description/",
-     "video": "https://www.thes30.com/problem/5cf79b72f3d5d900175c5af7/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf79b72f3d5d900175c5af7/solutions"
     }
    ],
    "quiz": [
@@ -977,17 +977,17 @@
     {
      "title": "Merge Sorted Array",
      "url": "https://leetcode.com/problems/merge-sorted-array/description/",
-     "video": "https://www.thes30.com/problem/5cf79ccbf3d5d900175c5af8/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf79ccbf3d5d900175c5af8/solutions"
     },
     {
      "title": "Search a 2D Matrix II",
      "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/description/",
-     "video": "https://www.thes30.com/problem/5c91d3a5fdc132001682c12e/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d3a5fdc132001682c12e/solutions"
     },
     {
      "title": "Remove Duplicates from Sorted Array II",
      "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/description/",
-     "video": "https://www.thes30.com/problem/5ce2c0b588254a0017b846bf/solutions"
+     "s30page": "https://www.thes30.com/problem/5ce2c0b588254a0017b846bf/solutions"
     }
    ],
    "ready": true
@@ -1008,7 +1008,7 @@
     {
      "title": "Took the contest on S30",
      "note": "On the S30 site",
-     "video": "https://www.thes30.com/problem/5db27d9ba368590004f8f324/solutions"
+     "s30page": "https://www.thes30.com/problem/5db27d9ba368590004f8f324/solutions"
     }
    ],
    "ready": true
@@ -1028,12 +1028,12 @@
    "practice": [
     {
      "title": "Pascal's Triangle",
-     "video": "https://www.thes30.com/problem/5ca62c9f621f200016b259d3/solutions",
+     "s30page": "https://www.thes30.com/problem/5ca62c9f621f200016b259d3/solutions",
      "note": "Arrays. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "K-diff Pairs in an Array",
-     "video": "https://www.thes30.com/problem/5d3473198481bc00170f7161/solutions",
+     "s30page": "https://www.thes30.com/problem/5d3473198481bc00170f7161/solutions",
      "note": "Two Pointers, Hashing. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -1060,12 +1060,12 @@
     {
      "title": "Validate Binary Search Tree",
      "url": "https://leetcode.com/problems/validate-binary-search-tree/description/",
-     "video": "https://www.thes30.com/problem/5cf8df424e72bd0017b7f8d2/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf8df424e72bd0017b7f8d2/solutions"
     },
     {
      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
      "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/",
-     "video": "https://www.thes30.com/problem/5cf8dd334e72bd0017b7f8cf/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf8dd334e72bd0017b7f8cf/solutions"
     }
    ],
    "ready": true
@@ -1083,12 +1083,12 @@
     {
      "title": "Construct Binary Tree From Inorder and Postorder Traversal",
      "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/description/",
-     "video": "https://www.thes30.com/problem/5c9113666b94da0016a5701f/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9113666b94da0016a5701f/solutions"
     },
     {
      "title": "Sum Root to Leaf Numbers",
      "url": "https://leetcode.com/problems/sum-root-to-leaf-numbers/description/",
-     "video": "https://www.thes30.com/problem/5cf8dddf4e72bd0017b7f8d0/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf8dddf4e72bd0017b7f8d0/solutions"
     }
    ],
    "ready": true
@@ -1106,12 +1106,12 @@
     {
      "title": "Path Sum II",
      "url": "https://leetcode.com/problems/path-sum-ii/description/",
-     "video": "https://www.thes30.com/problem/5cf8de314e72bd0017b7f8d1/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf8de314e72bd0017b7f8d1/solutions"
     },
     {
      "title": "Symmetric Tree",
      "url": "https://leetcode.com/problems/symmetric-tree/description/",
-     "video": "https://www.thes30.com/problem/5cf8dba34e72bd0017b7f8ce/solutions"
+     "s30page": "https://www.thes30.com/problem/5cf8dba34e72bd0017b7f8ce/solutions"
     }
    ],
    "ready": true
@@ -1129,17 +1129,17 @@
     {
      "title": "Reverse Linked List",
      "url": "https://leetcode.com/problems/reverse-linked-list/description/",
-     "video": "https://www.thes30.com/problem/5dbbeca5f32a0a0004710033/solutions"
+     "s30page": "https://www.thes30.com/problem/5dbbeca5f32a0a0004710033/solutions"
     },
     {
      "title": "Remove Nth Node From End of List",
      "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/description/",
-     "video": "https://www.thes30.com/problem/5cfe233d3a62bc0017e551e2/solutions"
+     "s30page": "https://www.thes30.com/problem/5cfe233d3a62bc0017e551e2/solutions"
     },
     {
      "title": "Linked List Cycle II",
      "url": "https://leetcode.com/problems/linked-list-cycle-ii/description/",
-     "video": "https://www.thes30.com/problem/5cfe24093a62bc0017e551e3/solutions"
+     "s30page": "https://www.thes30.com/problem/5cfe24093a62bc0017e551e3/solutions"
     }
    ],
    "ready": true
@@ -1157,12 +1157,12 @@
     {
      "title": "Binary Search Tree Iterator",
      "url": "https://leetcode.com/problems/binary-search-tree-iterator/description/",
-     "video": "https://www.thes30.com/problem/5e59681cfca77400043c0bf2/solutions"
+     "s30page": "https://www.thes30.com/problem/5e59681cfca77400043c0bf2/solutions"
     },
     {
      "title": "Reorder List",
      "url": "https://leetcode.com/problems/reorder-list/description/",
-     "video": "https://www.thes30.com/problem/5cfe248a3a62bc0017e551e4/solutions"
+     "s30page": "https://www.thes30.com/problem/5cfe248a3a62bc0017e551e4/solutions"
     },
     {
      "title": "Deletion of Node Without Head Pointer",
@@ -1171,7 +1171,7 @@
     {
      "title": "Intersection of Two Linked Lists",
      "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/description/",
-     "video": "https://www.thes30.com/problem/5c922af5e6d6fe0016ffea99/solutions"
+     "s30page": "https://www.thes30.com/problem/5c922af5e6d6fe0016ffea99/solutions"
     }
    ],
    "ready": true
@@ -1191,12 +1191,12 @@
    "practice": [
     {
      "title": "Palindrome Linked List",
-     "video": "https://www.thes30.com/problem/5d3e530940a5360017e17fb5/solutions",
+     "s30page": "https://www.thes30.com/problem/5d3e530940a5360017e17fb5/solutions",
      "note": "LinkedList. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Balanced Binary Tree",
-     "video": "https://www.thes30.com/problem/5d3bf1e6feccf7001762a41a/solutions",
+     "s30page": "https://www.thes30.com/problem/5d3bf1e6feccf7001762a41a/solutions",
      "note": "Trees. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -1223,17 +1223,17 @@
     {
      "title": "Binary Tree Level Order Traversal",
      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/description/",
-     "video": "https://www.thes30.com/problem/5c910e8f6b94da0016a5701a/solutions"
+     "s30page": "https://www.thes30.com/problem/5c910e8f6b94da0016a5701a/solutions"
     },
     {
      "title": "Course Schedule",
      "url": "https://leetcode.com/problems/course-schedule/description/",
-     "video": "https://www.thes30.com/problem/5c91ce0ffdc132001682c124/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91ce0ffdc132001682c124/solutions"
     },
     {
      "title": "Binary Tree Right Side View",
      "url": "https://leetcode.com/problems/binary-tree-right-side-view/description/",
-     "video": "https://www.thes30.com/problem/5d00c3e3b190ff0017faa597/solutions"
+     "s30page": "https://www.thes30.com/problem/5d00c3e3b190ff0017faa597/solutions"
     }
    ],
    "ready": true
@@ -1251,17 +1251,17 @@
     {
      "title": "Cousins in Binary Tree",
      "url": "https://leetcode.com/problems/cousins-in-binary-tree/description/",
-     "video": "https://www.thes30.com/problem/5d00c43db190ff0017faa598/solutions"
+     "s30page": "https://www.thes30.com/problem/5d00c43db190ff0017faa598/solutions"
     },
     {
      "title": "Rotting Oranges",
      "url": "https://leetcode.com/problems/rotting-oranges/description/",
-     "video": "https://www.thes30.com/problem/5d00c35fb190ff0017faa596/solutions"
+     "s30page": "https://www.thes30.com/problem/5d00c35fb190ff0017faa596/solutions"
     },
     {
      "title": "Employee Importance",
      "url": "https://leetcode.com/problems/employee-importance/description/",
-     "video": "https://www.thes30.com/problem/5d8307680a030a00049e6c38/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8307680a030a00049e6c38/solutions"
     }
    ],
    "ready": true
@@ -1279,12 +1279,12 @@
     {
      "title": "Flood Fill",
      "url": "https://leetcode.com/problems/flood-fill/description/",
-     "video": "https://www.thes30.com/problem/5c922c68e6d6fe0016ffea9c/solutions"
+     "s30page": "https://www.thes30.com/problem/5c922c68e6d6fe0016ffea9c/solutions"
     },
     {
      "title": "01 Matrix",
      "url": "https://leetcode.com/problems/01-matrix/description/",
-     "video": "https://www.thes30.com/problem/5c9117dc6b94da0016a57027/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9117dc6b94da0016a57027/solutions"
     }
    ],
    "ready": true
@@ -1302,12 +1302,12 @@
     {
      "title": "Number of Islands",
      "url": "https://leetcode.com/problems/number-of-islands/",
-     "video": "https://www.thes30.com/problem/5dc6993f7d6137000499eb6d/solutions"
+     "s30page": "https://www.thes30.com/problem/5dc6993f7d6137000499eb6d/solutions"
     },
     {
      "title": "Decode String",
      "url": "https://leetcode.com/problems/decode-string/description/",
-     "video": "https://www.thes30.com/problem/5d0322812b3c2b0017093b15/solutions"
+     "s30page": "https://www.thes30.com/problem/5d0322812b3c2b0017093b15/solutions"
     }
    ],
    "ready": true
@@ -1327,12 +1327,12 @@
    "practice": [
     {
      "title": "Valid Sudoku",
-     "video": "https://www.thes30.com/problem/5c9118e56b94da0016a57029/solutions",
+     "s30page": "https://www.thes30.com/problem/5c9118e56b94da0016a57029/solutions",
      "note": "DFS. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Find Largest Value in Each Tree Row",
-     "video": "https://www.thes30.com/problem/5d00c668b190ff0017faa59a/solutions",
+     "s30page": "https://www.thes30.com/problem/5d00c668b190ff0017faa59a/solutions",
      "note": "BFS. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -1359,12 +1359,12 @@
     {
      "title": "Combination Sum",
      "url": "https://leetcode.com/problems/combination-sum/description/",
-     "video": "https://www.thes30.com/problem/5c922960e6d6fe0016ffea96/solutions"
+     "s30page": "https://www.thes30.com/problem/5c922960e6d6fe0016ffea96/solutions"
     },
     {
      "title": "Expression Add Operators",
      "url": "https://leetcode.com/problems/expression-add-operators/description/",
-     "video": "https://www.thes30.com/problem/5c917530e9fbe7001648a7a4/solutions"
+     "s30page": "https://www.thes30.com/problem/5c917530e9fbe7001648a7a4/solutions"
     }
    ],
    "ready": true
@@ -1382,12 +1382,12 @@
     {
      "title": "Subsets",
      "url": "https://leetcode.com/problems/subsets/description/",
-     "video": "https://www.thes30.com/problem/5d47f67758005300171e5aed/solutions"
+     "s30page": "https://www.thes30.com/problem/5d47f67758005300171e5aed/solutions"
     },
     {
      "title": "Palindrome Partitioning",
      "url": "https://leetcode.com/problems/palindrome-partitioning/description/",
-     "video": "https://www.thes30.com/problem/5d03252a2b3c2b0017093b17/solutions"
+     "s30page": "https://www.thes30.com/problem/5d03252a2b3c2b0017093b17/solutions"
     }
    ],
    "ready": true
@@ -1405,12 +1405,12 @@
     {
      "title": "N-Queens",
      "url": "https://leetcode.com/problems/n-queens/description/",
-     "video": "https://www.thes30.com/problem/5d47f83958005300171e5aee/solutions"
+     "s30page": "https://www.thes30.com/problem/5d47f83958005300171e5aee/solutions"
     },
     {
      "title": "Word Search",
      "url": "https://leetcode.com/problems/word-search/description/",
-     "video": "https://www.thes30.com/problem/5c910e196b94da0016a57019/solutions"
+     "s30page": "https://www.thes30.com/problem/5c910e196b94da0016a57019/solutions"
     }
    ],
    "ready": true
@@ -1428,7 +1428,7 @@
     {
      "title": "Implement Trie (Prefix Tree)",
      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/description/",
-     "video": "https://www.thes30.com/problem/5d0b6895321d330017e91ac4/solutions"
+     "s30page": "https://www.thes30.com/problem/5d0b6895321d330017e91ac4/solutions"
     },
     {
      "title": "Longest Word in Dictionary",
@@ -1437,7 +1437,7 @@
     {
      "title": "Replace Words",
      "url": "https://leetcode.com/problems/replace-words/description/",
-     "video": "https://www.thes30.com/problem/5d0b691c321d330017e91ac6/solutions"
+     "s30page": "https://www.thes30.com/problem/5d0b691c321d330017e91ac6/solutions"
     }
    ],
    "ready": true
@@ -1455,12 +1455,12 @@
     {
      "title": "Flatten Nested List Iterator",
      "url": "https://leetcode.com/problems/flatten-nested-list-iterator/description/",
-     "video": "https://www.thes30.com/problem/5d356e2501c44900175265f8/solutions"
+     "s30page": "https://www.thes30.com/problem/5d356e2501c44900175265f8/solutions"
     },
     {
      "title": "LRU Cache",
      "url": "https://leetcode.com/problems/lru-cache/description/",
-     "video": "https://www.thes30.com/problem/5d4e8df7af22160017737e92/solutions"
+     "s30page": "https://www.thes30.com/problem/5d4e8df7af22160017737e92/solutions"
     }
    ],
    "ready": true
@@ -1480,12 +1480,12 @@
    "practice": [
     {
      "title": "Logger Rate Limiter",
-     "video": "https://www.thes30.com/problem/5d6cbfba18a8450017b7dcc7/solutions",
+     "s30page": "https://www.thes30.com/problem/5d6cbfba18a8450017b7dcc7/solutions",
      "note": "Design. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Beautiful Arrangement",
-     "video": "https://www.thes30.com/problem/5d0324832b3c2b0017093b16/solutions",
+     "s30page": "https://www.thes30.com/problem/5d0324832b3c2b0017093b16/solutions",
      "note": "Backtracking. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -1512,12 +1512,12 @@
     {
      "title": "Kth Largest Element in an Array",
      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/description/",
-     "video": "https://www.thes30.com/problem/5c91d2ccfdc132001682c12c/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d2ccfdc132001682c12c/solutions"
     },
     {
      "title": "Merge k Sorted Lists",
      "url": "https://leetcode.com/problems/merge-k-sorted-lists/description/",
-     "video": "https://www.thes30.com/problem/5c922d39e6d6fe0016ffea9f/solutions"
+     "s30page": "https://www.thes30.com/problem/5c922d39e6d6fe0016ffea9f/solutions"
     }
    ],
    "ready": true
@@ -1535,12 +1535,12 @@
     {
      "title": "Design Twitter",
      "url": "https://leetcode.com/problems/design-twitter/description/",
-     "video": "https://www.thes30.com/problem/5c91d732fdc132001682c133/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d732fdc132001682c133/solutions"
     },
     {
      "title": "Design Skip Iterator",
      "url": "https://leetcode.com/discuss/interview-question/341818/Google-or-Onsite-or-Skip-Iterator",
-     "video": "https://www.thes30.com/problem/5d9afc85979c950004c2b671/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9afc85979c950004c2b671/solutions"
     }
    ],
    "ready": true
@@ -1558,17 +1558,17 @@
     {
      "title": "Pow(x, n)",
      "url": "https://leetcode.com/problems/powx-n/description/",
-     "video": "https://www.thes30.com/problem/5d510c848e891a001754b23f/solutions"
+     "s30page": "https://www.thes30.com/problem/5d510c848e891a001754b23f/solutions"
     },
     {
      "title": "Find K Closest Elements",
      "url": "https://leetcode.com/problems/find-k-closest-elements/description/",
-     "video": "https://www.thes30.com/problem/5d1599026310c50017a76309/solutions"
+     "s30page": "https://www.thes30.com/problem/5d1599026310c50017a76309/solutions"
     },
     {
      "title": "Optimize Air Routes",
      "url": "https://leetcode.com/discuss/interview-question/1025705/Amazon-or-OA-or-Prime-Air-time/824897",
-     "video": "https://www.thes30.com/problem/5d545f762ba95000171716b7/solutions"
+     "s30page": "https://www.thes30.com/problem/5d545f762ba95000171716b7/solutions"
     }
    ],
    "ready": true
@@ -1586,17 +1586,17 @@
     {
      "title": "H-Index II",
      "url": "https://leetcode.com/problems/h-index-ii/description/",
-     "video": "https://www.thes30.com/problem/5d5111ca8e891a001754b241/solutions"
+     "s30page": "https://www.thes30.com/problem/5d5111ca8e891a001754b241/solutions"
     },
     {
      "title": "Intersection of Two Arrays II",
      "url": "https://leetcode.com/problems/intersection-of-two-arrays-ii/description/",
-     "video": "https://www.thes30.com/problem/5d5112918e891a001754b242/solutions"
+     "s30page": "https://www.thes30.com/problem/5d5112918e891a001754b242/solutions"
     },
     {
      "title": "Median of Two Sorted Arrays",
      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/description/",
-     "video": "https://www.thes30.com/problem/5d5115a88e891a001754b244/solutions"
+     "s30page": "https://www.thes30.com/problem/5d5115a88e891a001754b244/solutions"
     }
    ],
    "ready": true
@@ -1616,12 +1616,12 @@
    "practice": [
     {
      "title": "Meeting Rooms II",
-     "video": "https://www.thes30.com/problem/5d4e7490af22160017737e90/solutions",
+     "s30page": "https://www.thes30.com/problem/5d4e7490af22160017737e90/solutions",
      "note": "Heap. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Kth Smallest Element in a Sorted Matrix",
-     "video": "https://www.thes30.com/problem/5d149a90df468c00175e9d94/solutions",
+     "s30page": "https://www.thes30.com/problem/5d149a90df468c00175e9d94/solutions",
      "note": "Binary Search. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -1718,12 +1718,12 @@
     {
      "title": "Custom Sort String",
      "url": "https://leetcode.com/problems/custom-sort-string/description/",
-     "video": "https://www.thes30.com/problem/5c91d913fdc132001682c137/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d913fdc132001682c137/solutions"
     },
     {
      "title": "Longest Substring Without Repeating Characters",
      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/description/",
-     "video": "https://www.thes30.com/problem/5d58f7c543a6700017fbd74e/solutions"
+     "s30page": "https://www.thes30.com/problem/5d58f7c543a6700017fbd74e/solutions"
     }
    ],
    "quiz": [
@@ -1787,12 +1787,12 @@
     {
      "title": "Find the Index of the First Occurrence in a String",
      "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/description/",
-     "video": "https://www.thes30.com/problem/5d590aa40083b30017c1f1cf/solutions"
+     "s30page": "https://www.thes30.com/problem/5d590aa40083b30017c1f1cf/solutions"
     },
     {
      "title": "Find All Anagrams in a String",
      "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/description/",
-     "video": "https://www.thes30.com/problem/5d590be00083b30017c1f1d0/solutions"
+     "s30page": "https://www.thes30.com/problem/5d590be00083b30017c1f1d0/solutions"
     }
    ],
    "ready": true
@@ -1810,12 +1810,12 @@
     {
      "title": "Interger to English Words",
      "url": "https://leetcode.com/problems/integer-to-english-words/description/",
-     "video": "https://www.thes30.com/problem/5d5941ea50603b0017fe8b5c/solutions"
+     "s30page": "https://www.thes30.com/problem/5d5941ea50603b0017fe8b5c/solutions"
     },
     {
      "title": "Basic Calculator II",
      "url": "https://leetcode.com/problems/basic-calculator-ii/description/",
-     "video": "https://www.thes30.com/problem/5d59422a50603b0017fe8b5d/solutions"
+     "s30page": "https://www.thes30.com/problem/5d59422a50603b0017fe8b5d/solutions"
     }
    ],
    "ready": true
@@ -1833,17 +1833,17 @@
     {
      "title": "Kth Smallest Element in a BST",
      "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/description/",
-     "video": "https://www.thes30.com/problem/5c91d1e3fdc132001682c12b/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d1e3fdc132001682c12b/solutions"
     },
     {
      "title": "Lowest Common Ancestor of a Binary Search Tree",
      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/",
-     "video": "https://www.thes30.com/problem/5c95b5217b811500163c26ad/solutions"
+     "s30page": "https://www.thes30.com/problem/5c95b5217b811500163c26ad/solutions"
     },
     {
      "title": "Lowest Common Ancestor of a Binary Tree",
      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/description/",
-     "video": "https://www.thes30.com/problem/5c95b5f37b811500163c26ae/solutions"
+     "s30page": "https://www.thes30.com/problem/5c95b5f37b811500163c26ae/solutions"
     }
    ],
    "ready": true
@@ -1861,17 +1861,17 @@
     {
      "title": "Populating Next Right Pointers in Each Node",
      "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/description/",
-     "video": "https://www.thes30.com/problem/5ca88e7f93fbf30016e58a2f/solutions"
+     "s30page": "https://www.thes30.com/problem/5ca88e7f93fbf30016e58a2f/solutions"
     },
     {
      "title": "Recover Binary Search Tree",
      "url": "https://leetcode.com/problems/recover-binary-search-tree/description/",
-     "video": "https://www.thes30.com/problem/5d723950affc120004254941/solutions"
+     "s30page": "https://www.thes30.com/problem/5d723950affc120004254941/solutions"
     },
     {
      "title": "Morris Inorder Traversal",
      "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/description/",
-     "video": "https://www.thes30.com/problem/64e9ab3aae57e90002e3440a/solutions"
+     "s30page": "https://www.thes30.com/problem/64e9ab3aae57e90002e3440a/solutions"
     }
    ],
    "ready": true
@@ -1891,12 +1891,12 @@
    "practice": [
     {
      "title": "Minimum Window Substring",
-     "video": "https://www.thes30.com/problem/5c910d096b94da0016a57016/solutions",
+     "s30page": "https://www.thes30.com/problem/5c910d096b94da0016a57016/solutions",
      "note": "Strings. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Flatten Binary Tree to Linked List",
-     "video": "https://www.thes30.com/problem/5d723a69affc120004254942/solutions",
+     "s30page": "https://www.thes30.com/problem/5d723a69affc120004254942/solutions",
      "note": "Trees. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -1923,12 +1923,12 @@
     {
      "title": "Maximal Square",
      "url": "https://leetcode.com/problems/maximal-square/description/",
-     "video": "https://www.thes30.com/problem/5cabdcab26ffbd0016f26016/solutions"
+     "s30page": "https://www.thes30.com/problem/5cabdcab26ffbd0016f26016/solutions"
     },
     {
      "title": "Partition Array for Maximum Sum",
      "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/description/",
-     "video": "https://www.thes30.com/problem/5d62a58d8810db0017c15fc8/solutions"
+     "s30page": "https://www.thes30.com/problem/5d62a58d8810db0017c15fc8/solutions"
     }
    ],
    "ready": true
@@ -1946,12 +1946,12 @@
     {
      "title": "Word Break",
      "url": "https://leetcode.com/problems/word-break/description/",
-     "video": "https://www.thes30.com/problem/5ca8952c93fbf30016e58a30/solutions"
+     "s30page": "https://www.thes30.com/problem/5ca8952c93fbf30016e58a30/solutions"
     },
     {
      "title": "Unique Paths",
      "url": "https://leetcode.com/problems/unique-paths/description/",
-     "video": "https://www.thes30.com/problem/5cee5589de257300177ebef0/solutions"
+     "s30page": "https://www.thes30.com/problem/5cee5589de257300177ebef0/solutions"
     }
    ],
    "ready": true
@@ -1968,12 +1968,12 @@
    "practice": [
     {
      "title": "Design Parking Lot",
-     "video": "https://www.thes30.com/problem/5c91d4f4fdc132001682c130/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91d4f4fdc132001682c130/solutions"
     },
     {
      "title": "Copy List with Random Pointer",
      "url": "https://leetcode.com/problems/copy-list-with-random-pointer/description/",
-     "video": "https://www.thes30.com/problem/5e57c02110a94a00042305d2/solutions"
+     "s30page": "https://www.thes30.com/problem/5e57c02110a94a00042305d2/solutions"
     }
    ],
    "ready": true
@@ -1991,12 +1991,12 @@
     {
      "title": "Find the Town Judge",
      "url": "https://leetcode.com/problems/find-the-town-judge/description/",
-     "video": "https://www.thes30.com/problem/5c91cbc3fdc132001682c11e/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91cbc3fdc132001682c11e/solutions"
     },
     {
      "title": "The Maze",
      "url": "https://leetcode.com/problems/the-maze/description/",
-     "video": "https://www.thes30.com/problem/5d688ae079fd880017e4af5d/solutions"
+     "s30page": "https://www.thes30.com/problem/5d688ae079fd880017e4af5d/solutions"
     }
    ],
    "ready": true
@@ -2036,12 +2036,12 @@
    "practice": [
     {
      "title": "Word Ladder",
-     "video": "https://www.thes30.com/problem/5d6a32744649d800177102ca/solutions",
+     "s30page": "https://www.thes30.com/problem/5d6a32744649d800177102ca/solutions",
      "note": "BFS, Graph. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Minimum Cost For Tickets",
-     "video": "https://www.thes30.com/problem/5d6a37c64649d800177102cb/solutions",
+     "s30page": "https://www.thes30.com/problem/5d6a37c64649d800177102cb/solutions",
      "note": "Dp. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2068,17 +2068,17 @@
     {
      "title": "H-Index",
      "url": "https://leetcode.com/problems/h-index/description/",
-     "video": "https://www.thes30.com/problem/5c9112ae6b94da0016a5701d/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9112ae6b94da0016a5701d/solutions"
     },
     {
      "title": "Trapping Rain Water",
      "url": "https://leetcode.com/problems/trapping-rain-water/description/",
-     "video": "https://www.thes30.com/problem/5d6b8568e2953600174abdec/solutions"
+     "s30page": "https://www.thes30.com/problem/5d6b8568e2953600174abdec/solutions"
     },
     {
      "title": "Rotate Array",
      "url": "https://leetcode.com/problems/rotate-array/description/",
-     "video": "https://www.thes30.com/problem/5c9103586b94da0016a57010/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9103586b94da0016a57010/solutions"
     }
    ],
    "ready": true
@@ -2096,17 +2096,17 @@
     {
      "title": "Array Partition",
      "url": "https://leetcode.com/problems/array-partition/description/",
-     "video": "https://www.thes30.com/problem/5d6b87cfe2953600174abded/solutions"
+     "s30page": "https://www.thes30.com/problem/5d6b87cfe2953600174abded/solutions"
     },
     {
      "title": "Maximim Subarray",
      "url": "https://leetcode.com/problems/maximum-subarray/description/",
-     "video": "https://www.thes30.com/problem/5c9115066b94da0016a57021/solutions"
+     "s30page": "https://www.thes30.com/problem/5c9115066b94da0016a57021/solutions"
     },
     {
      "title": "Next Permutation",
      "url": "https://leetcode.com/problems/next-permutation/description/",
-     "video": "https://www.thes30.com/problem/5d6b84f6e2953600174abdeb/solutions"
+     "s30page": "https://www.thes30.com/problem/5d6b84f6e2953600174abdeb/solutions"
     }
    ],
    "ready": true
@@ -2124,12 +2124,12 @@
     {
      "title": "Design Phone Directory",
      "url": "https://leetcode.com/problems/design-phone-directory/description/",
-     "video": "https://www.thes30.com/problem/5d709bc5fd81f40017fbe072/solutions"
+     "s30page": "https://www.thes30.com/problem/5d709bc5fd81f40017fbe072/solutions"
     },
     {
      "title": "Design Search Autocomplete System",
      "url": "https://leetcode.com/problems/design-search-autocomplete-system/description/",
-     "video": "https://www.thes30.com/problem/5d6cbf1a18a8450017b7dcc6/solutions"
+     "s30page": "https://www.thes30.com/problem/5d6cbf1a18a8450017b7dcc6/solutions"
     }
    ],
    "ready": true
@@ -2147,12 +2147,12 @@
     {
      "title": "LFU Cache",
      "url": "https://leetcode.com/problems/lfu-cache/description/",
-     "video": "https://www.thes30.com/problem/5c922df9e6d6fe0016ffeaa2/solutions"
+     "s30page": "https://www.thes30.com/problem/5c922df9e6d6fe0016ffeaa2/solutions"
     },
     {
      "title": "Design Snake Game",
      "url": "https://leetcode.com/problems/design-snake-game/description/",
-     "video": "https://www.thes30.com/problem/5d0872b95256f80017234c7f/solutions"
+     "s30page": "https://www.thes30.com/problem/5d0872b95256f80017234c7f/solutions"
     }
    ],
    "ready": true
@@ -2192,12 +2192,12 @@
    "practice": [
     {
      "title": "Best Time to Buy and Sell Stock II",
-     "video": "https://www.thes30.com/problem/5d788cf0f358510004d7d8aa/solutions",
+     "s30page": "https://www.thes30.com/problem/5d788cf0f358510004d7d8aa/solutions",
      "note": "Arrays. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Peeking Iterator",
-     "video": "https://www.thes30.com/problem/5e6f0045bc6e0e0004905dd0/solutions",
+     "s30page": "https://www.thes30.com/problem/5e6f0045bc6e0e0004905dd0/solutions",
      "note": "Design. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2224,12 +2224,12 @@
     {
      "title": "Daily Temperatures",
      "url": "https://leetcode.com/problems/daily-temperatures/description/",
-     "video": "https://www.thes30.com/problem/5d7888e0f358510004d7d8a6/solutions"
+     "s30page": "https://www.thes30.com/problem/5d7888e0f358510004d7d8a6/solutions"
     },
     {
      "title": "Next Greater Element II",
      "url": "https://leetcode.com/problems/next-greater-element-ii/description/",
-     "video": "https://www.thes30.com/problem/5d78892bf358510004d7d8a7/solutions"
+     "s30page": "https://www.thes30.com/problem/5d78892bf358510004d7d8a7/solutions"
     }
    ],
    "ready": true
@@ -2247,12 +2247,12 @@
     {
      "title": "Exclusive Time of Functions",
      "url": "https://leetcode.com/problems/exclusive-time-of-functions/description/",
-     "video": "https://www.thes30.com/problem/5d788ab7f358510004d7d8a8/solutions"
+     "s30page": "https://www.thes30.com/problem/5d788ab7f358510004d7d8a8/solutions"
     },
     {
      "title": "Valid Parenthesis",
      "url": "https://leetcode.com/problems/valid-parentheses/description/",
-     "video": "https://www.thes30.com/problem/5d788b22f358510004d7d8a9/solutions"
+     "s30page": "https://www.thes30.com/problem/5d788b22f358510004d7d8a9/solutions"
     }
    ],
    "ready": true
@@ -2270,12 +2270,12 @@
     {
      "title": "Candy",
      "url": "https://leetcode.com/problems/candy/description/",
-     "video": "https://www.thes30.com/problem/5d79d549292b0f0004aa9d77/solutions"
+     "s30page": "https://www.thes30.com/problem/5d79d549292b0f0004aa9d77/solutions"
     },
     {
      "title": "Task Scheduler",
      "url": "https://leetcode.com/problems/task-scheduler/description/",
-     "video": "https://www.thes30.com/problem/5d79d5a2292b0f0004aa9d78/solutions"
+     "s30page": "https://www.thes30.com/problem/5d79d5a2292b0f0004aa9d78/solutions"
     }
    ],
    "ready": true
@@ -2293,12 +2293,12 @@
     {
      "title": "Jump Game",
      "url": "https://leetcode.com/problems/jump-game/description/",
-     "video": "https://www.thes30.com/problem/5d79d49b292b0f0004aa9d75/solutions"
+     "s30page": "https://www.thes30.com/problem/5d79d49b292b0f0004aa9d75/solutions"
     },
     {
      "title": "Jump Game II",
      "url": "https://leetcode.com/problems/jump-game-ii/description/",
-     "video": "https://www.thes30.com/problem/5d79d507292b0f0004aa9d76/solutions"
+     "s30page": "https://www.thes30.com/problem/5d79d507292b0f0004aa9d76/solutions"
     }
    ],
    "ready": true
@@ -2316,12 +2316,12 @@
     {
      "title": "Queue Reconstruction by Height",
      "url": "https://leetcode.com/problems/queue-reconstruction-by-height/description/",
-     "video": "https://www.thes30.com/problem/5d79d5fe292b0f0004aa9d79/solutions"
+     "s30page": "https://www.thes30.com/problem/5d79d5fe292b0f0004aa9d79/solutions"
     },
     {
      "title": "Partition Labels",
      "url": "https://leetcode.com/problems/partition-labels/description/",
-     "video": "https://www.thes30.com/problem/5d79d642292b0f0004aa9d7a/solutions"
+     "s30page": "https://www.thes30.com/problem/5d79d642292b0f0004aa9d7a/solutions"
     }
    ],
    "ready": true
@@ -2361,12 +2361,12 @@
    "practice": [
     {
      "title": "Evaluate Reverse Polish Notation",
-     "video": "https://www.thes30.com/problem/5d79d6b1292b0f0004aa9d7b/solutions",
+     "s30page": "https://www.thes30.com/problem/5d79d6b1292b0f0004aa9d7b/solutions",
      "note": "Stack. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     },
     {
      "title": "Remove K Digits",
-     "video": "https://www.thes30.com/problem/5e6a7bb4726539000453feae/solutions",
+     "s30page": "https://www.thes30.com/problem/5e6a7bb4726539000453feae/solutions",
      "note": "Greedy. S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2393,12 +2393,12 @@
     {
      "title": "Remove Invalid Parenthesis",
      "url": "https://leetcode.com/problems/remove-invalid-parentheses/description/",
-     "video": "https://www.thes30.com/problem/5d82290b7056c70004a6e447/solutions"
+     "s30page": "https://www.thes30.com/problem/5d82290b7056c70004a6e447/solutions"
     },
     {
      "title": "Clone Graph",
      "url": "https://leetcode.com/problems/clone-graph/description/",
-     "video": "https://www.thes30.com/problem/5d82295d7056c70004a6e448/solutions"
+     "s30page": "https://www.thes30.com/problem/5d82295d7056c70004a6e448/solutions"
     }
    ],
    "ready": true
@@ -2416,12 +2416,12 @@
     {
      "title": "Minesweeper",
      "url": "https://leetcode.com/problems/minesweeper/description/",
-     "video": "https://www.thes30.com/problem/5d8306290a030a00049e6c37/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8306290a030a00049e6c37/solutions"
     },
     {
      "title": "Snakes and Ladders",
      "url": "https://leetcode.com/problems/snakes-and-ladders/description/",
-     "video": "https://www.thes30.com/problem/5d8ae38cdc6201000406a250/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8ae38cdc6201000406a250/solutions"
     }
    ],
    "ready": true
@@ -2439,12 +2439,12 @@
     {
      "title": "Edit Distance",
      "url": "https://leetcode.com/problems/edit-distance/description/",
-     "video": "https://www.thes30.com/problem/5d1adf3ac51fff00179f5f89/solutions"
+     "s30page": "https://www.thes30.com/problem/5d1adf3ac51fff00179f5f89/solutions"
     },
     {
      "title": "Regular Expression Matching",
      "url": "https://leetcode.com/problems/regular-expression-matching/description/",
-     "video": "https://www.thes30.com/problem/5d89b9b1901e430004c744c6/solutions"
+     "s30page": "https://www.thes30.com/problem/5d89b9b1901e430004c744c6/solutions"
     }
    ],
    "ready": true
@@ -2462,12 +2462,12 @@
     {
      "title": "Arithmetic Slices",
      "url": "https://leetcode.com/problems/arithmetic-slices/description/",
-     "video": "https://www.thes30.com/problem/5d8a3e4ab9b5220004ea706a/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8a3e4ab9b5220004ea706a/solutions"
     },
     {
      "title": "Triangle",
      "url": "https://leetcode.com/problems/triangle/description/",
-     "video": "https://www.thes30.com/problem/5d8a3e97b9b5220004ea706b/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8a3e97b9b5220004ea706b/solutions"
     }
    ],
    "ready": true
@@ -2485,12 +2485,12 @@
     {
      "title": "Longest Increasing Subsequence",
      "url": "https://leetcode.com/problems/longest-increasing-subsequence/description/",
-     "video": "https://www.thes30.com/problem/5d8f084565d07400049429c3/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8f084565d07400049429c3/solutions"
     },
     {
      "title": "Russian Doll Envelopes",
      "url": "https://leetcode.com/problems/russian-doll-envelopes/description/",
-     "video": "https://www.thes30.com/problem/5d8e4bb21731460004ea5103/solutions"
+     "s30page": "https://www.thes30.com/problem/5d8e4bb21731460004ea5103/solutions"
     }
    ],
    "ready": true
@@ -2510,7 +2510,7 @@
    "practice": [
     {
      "title": "Shortest Path in a Grid with Obstacles Elimination",
-     "video": "https://www.thes30.com/problem/625d1112df8f1c0004a4d5ca/solutions",
+     "s30page": "https://www.thes30.com/problem/625d1112df8f1c0004a4d5ca/solutions",
      "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2537,12 +2537,12 @@
     {
      "title": "Burst Balloons",
      "url": "https://leetcode.com/problems/burst-balloons/description/",
-     "video": "https://www.thes30.com/problem/5d92d73740f7e00004f60157/solutions"
+     "s30page": "https://www.thes30.com/problem/5d92d73740f7e00004f60157/solutions"
     },
     {
      "title": "Super Egg Drop",
      "url": "https://leetcode.com/problems/super-egg-drop/description/",
-     "video": "https://www.thes30.com/problem/5d16dfdff44383001751b769/solutions"
+     "s30page": "https://www.thes30.com/problem/5d16dfdff44383001751b769/solutions"
     }
    ],
    "ready": true
@@ -2560,12 +2560,12 @@
     {
      "title": "Critical Connections in a Network",
      "url": "https://leetcode.com/problems/critical-connections-in-a-network/description/",
-     "video": "https://www.thes30.com/problem/5d92dba640f7e00004f60158/solutions"
+     "s30page": "https://www.thes30.com/problem/5d92dba640f7e00004f60158/solutions"
     },
     {
      "title": "Minimize Malware Spread",
      "url": "https://leetcode.com/problems/minimize-malware-spread/description/",
-     "video": "https://www.thes30.com/problem/5d92dcd540f7e00004f60159/solutions"
+     "s30page": "https://www.thes30.com/problem/5d92dcd540f7e00004f60159/solutions"
     }
    ],
    "ready": true
@@ -2582,12 +2582,12 @@
    "practice": [
     {
      "title": "Optimal Placement of Buiildings in a grid",
-     "video": "https://www.thes30.com/problem/5d9a08eb9414b20004c44d9e/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9a08eb9414b20004c44d9e/solutions"
     },
     {
      "title": "Brace Expansion",
      "url": "https://leetcode.com/problems/brace-expansion/description/",
-     "video": "https://www.thes30.com/problem/5d9b270aedf41f0004e0c3e8/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9b270aedf41f0004e0c3e8/solutions"
     }
    ],
    "ready": true
@@ -2605,12 +2605,12 @@
     {
      "title": "Shortest Way to Form String",
      "url": "https://leetcode.com/problems/shortest-way-to-form-string/description/",
-     "video": "https://www.thes30.com/problem/5d9c180c0e397a0004a2c251/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9c180c0e397a0004a2c251/solutions"
     },
     {
      "title": "Minimum Domino Rotations For Equal Row",
      "url": "https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/description/",
-     "video": "https://www.thes30.com/problem/5d9c18e80e397a0004a2c252/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9c18e80e397a0004a2c252/solutions"
     }
    ],
    "ready": true
@@ -2630,7 +2630,7 @@
    "practice": [
     {
      "title": "Find Leaves of Binary Tree",
-     "video": "https://www.thes30.com/problem/625d1294df8f1c0004a4d5cb/solutions",
+     "s30page": "https://www.thes30.com/problem/625d1294df8f1c0004a4d5cb/solutions",
      "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2657,12 +2657,12 @@
     {
      "title": "Wildcard Matching",
      "url": "https://leetcode.com/problems/wildcard-matching/description/",
-     "video": "https://www.thes30.com/problem/5d1adf84c51fff00179f5f8a/solutions"
+     "s30page": "https://www.thes30.com/problem/5d1adf84c51fff00179f5f8a/solutions"
     },
     {
      "title": "Campus Bikes",
      "url": "https://leetcode.com/problems/campus-bikes/description/",
-     "video": "https://www.thes30.com/problem/5d9c1a1cbc84d30004dc67d4/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9c1a1cbc84d30004dc67d4/solutions"
     }
    ],
    "ready": true
@@ -2680,12 +2680,12 @@
     {
      "title": "Repeated DNA Sequences",
      "url": "https://leetcode.com/problems/repeated-dna-sequences/description/",
-     "video": "https://www.thes30.com/problem/5d1d744f8f983700178357d8/solutions"
+     "s30page": "https://www.thes30.com/problem/5d1d744f8f983700178357d8/solutions"
     },
     {
      "title": "Favourite Genres",
      "url": "https://leetcode.com/discuss/interview-question/373006",
-     "video": "https://www.thes30.com/problem/5d9ec5f99db2f900049a246b/solutions"
+     "s30page": "https://www.thes30.com/problem/5d9ec5f99db2f900049a246b/solutions"
     }
    ],
    "ready": true
@@ -2703,12 +2703,12 @@
     {
      "title": "Robot Bounded In Circle",
      "url": "https://leetcode.com/problems/robot-bounded-in-circle/description/",
-     "video": "https://www.thes30.com/problem/5da02742ed0d080004580307/solutions"
+     "s30page": "https://www.thes30.com/problem/5da02742ed0d080004580307/solutions"
     },
     {
      "title": "Calculate Amount Paid in Taxes",
      "url": "https://leetcode.com/problems/calculate-amount-paid-in-taxes/description/",
-     "video": "https://www.thes30.com/problem/5da56e2f2c030700044593f0/solutions"
+     "s30page": "https://www.thes30.com/problem/5da56e2f2c030700044593f0/solutions"
     }
    ],
    "ready": true
@@ -2726,12 +2726,12 @@
     {
      "title": "Longest Palindromic Substring",
      "url": "https://leetcode.com/problems/longest-palindromic-substring/description/",
-     "video": "https://www.thes30.com/problem/5da29c0a676cee0004a6a53e/solutions"
+     "s30page": "https://www.thes30.com/problem/5da29c0a676cee0004a6a53e/solutions"
     },
     {
      "title": "Ugly Number II",
      "url": "https://leetcode.com/problems/ugly-number-ii/",
-     "video": "https://www.thes30.com/problem/5c92290fe6d6fe0016ffea95/solutions"
+     "s30page": "https://www.thes30.com/problem/5c92290fe6d6fe0016ffea95/solutions"
     }
    ],
    "ready": true
@@ -2749,17 +2749,17 @@
     {
      "title": "Divide Two Integers",
      "url": "https://leetcode.com/problems/divide-two-integers/description/",
-     "video": "https://www.thes30.com/problem/5d51140f8e891a001754b243/solutions"
+     "s30page": "https://www.thes30.com/problem/5d51140f8e891a001754b243/solutions"
     },
     {
      "title": "Single Number",
      "url": "https://leetcode.com/problems/single-number/description/",
-     "video": "https://www.thes30.com/problem/5d6cc63c18a8450017b7dccc/solutions"
+     "s30page": "https://www.thes30.com/problem/5d6cc63c18a8450017b7dccc/solutions"
     },
     {
      "title": "Single Number III",
      "url": "https://leetcode.com/problems/single-number-iii/description/",
-     "video": "https://www.thes30.com/problem/5d788d48f358510004d7d8ab/solutions"
+     "s30page": "https://www.thes30.com/problem/5d788d48f358510004d7d8ab/solutions"
     }
    ],
    "ready": true
@@ -2779,7 +2779,7 @@
    "practice": [
     {
      "title": "Longest String Chain",
-     "video": "https://www.thes30.com/problem/625d13f1df8f1c0004a4d5cc/solutions",
+     "s30page": "https://www.thes30.com/problem/625d13f1df8f1c0004a4d5cc/solutions",
      "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2806,7 +2806,7 @@
     {
      "title": "Find Object in a Grid",
      "url": "https://leetcode.com/discuss/interview-question/390551/google-onsite-find-object-in-a-grid",
-     "video": "https://www.thes30.com/problem/5da56e332c030700044593f1/solutions"
+     "s30page": "https://www.thes30.com/problem/5da56e332c030700044593f1/solutions"
     }
    ],
    "ready": true
@@ -2828,12 +2828,12 @@
     {
      "title": "Serialize and Deserialize Binary Tree",
      "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/description/",
-     "video": "https://www.thes30.com/problem/5da579102c030700044593f5/solutions"
+     "s30page": "https://www.thes30.com/problem/5da579102c030700044593f5/solutions"
     },
     {
      "title": "Binary Tree Vertical Order Traversal",
      "url": "https://leetcode.com/problems/binary-tree-vertical-order-traversal/description/",
-     "video": "https://www.thes30.com/problem/5ef6d36467e8950004027288/solutions"
+     "s30page": "https://www.thes30.com/problem/5ef6d36467e8950004027288/solutions"
     }
    ],
    "ready": true
@@ -2851,12 +2851,12 @@
     {
      "title": "Confusing Number II",
      "url": "https://leetcode.com/problems/confusing-number-ii/",
-     "video": "https://www.thes30.com/problem/5da56d562c030700044593ed/solutions"
+     "s30page": "https://www.thes30.com/problem/5da56d562c030700044593ed/solutions"
     },
     {
      "title": "Matchsticks to Square",
      "url": "https://leetcode.com/problems/matchsticks-to-square/description/",
-     "video": "https://www.thes30.com/problem/5d0cc3e4b4b8bc0017fc8dd5/solutions"
+     "s30page": "https://www.thes30.com/problem/5d0cc3e4b4b8bc0017fc8dd5/solutions"
     }
    ],
    "ready": true
@@ -2874,12 +2874,12 @@
     {
      "title": "String to Integer (atoi)",
      "url": "https://leetcode.com/problems/string-to-integer-atoi/description/",
-     "video": "https://www.thes30.com/problem/5da577fe2c030700044593f4/solutions"
+     "s30page": "https://www.thes30.com/problem/5da577fe2c030700044593f4/solutions"
     },
     {
      "title": "Reorder Data in Log Files",
      "url": "https://leetcode.com/problems/reorder-data-in-log-files/description/",
-     "video": "https://www.thes30.com/problem/5dca64cba7ae4400043cf501/solutions"
+     "s30page": "https://www.thes30.com/problem/5dca64cba7ae4400043cf501/solutions"
     }
    ],
    "ready": true
@@ -2897,12 +2897,12 @@
     {
      "title": "Word Squares",
      "url": "https://leetcode.com/problems/word-squares/description/",
-     "video": "https://www.thes30.com/problem/5db28109a368590004f8f325/solutions"
+     "s30page": "https://www.thes30.com/problem/5db28109a368590004f8f325/solutions"
     },
     {
      "title": "Camelcase Matching",
      "url": "https://leetcode.com/problems/camelcase-matching/description/",
-     "video": "https://www.thes30.com/problem/5db2917a8160e90004703992/solutions"
+     "s30page": "https://www.thes30.com/problem/5db2917a8160e90004703992/solutions"
     }
    ],
    "ready": true
@@ -2939,7 +2939,7 @@
    "practice": [
     {
      "title": "Find And Replace in String",
-     "video": "https://www.thes30.com/problem/625d16cadf8f1c0004a4d5cd/solutions",
+     "s30page": "https://www.thes30.com/problem/625d16cadf8f1c0004a4d5cd/solutions",
      "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -2966,22 +2966,22 @@
     {
      "title": "Best Time to Buy and Sell Stock",
      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/",
-     "video": "https://www.thes30.com/problem/5c911a456b94da0016a5702e/solutions"
+     "s30page": "https://www.thes30.com/problem/5c911a456b94da0016a5702e/solutions"
     },
     {
      "title": "Best Time to Buy and Sell Stock III",
      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/description/",
-     "video": "https://www.thes30.com/problem/5db2a0518160e90004703993/solutions"
+     "s30page": "https://www.thes30.com/problem/5db2a0518160e90004703993/solutions"
     },
     {
      "title": "Best Time to Buy and Sell Stock IV",
      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/description/",
-     "video": "https://www.thes30.com/problem/5db2a19a8160e90004703995/solutions"
+     "s30page": "https://www.thes30.com/problem/5db2a19a8160e90004703995/solutions"
     },
     {
      "title": "Best Time to Buy and Sell Stock with Cooldown",
      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/description/",
-     "video": "https://www.thes30.com/problem/5f5b7516e32d990004ba3349/solutions"
+     "s30page": "https://www.thes30.com/problem/5f5b7516e32d990004ba3349/solutions"
     }
    ],
    "ready": true
@@ -2999,17 +2999,17 @@
     {
      "title": "Find the Celebrity",
      "url": "https://leetcode.com/problems/find-the-celebrity/description/",
-     "video": "https://www.thes30.com/problem/5c91cd55fdc132001682c122/solutions"
+     "s30page": "https://www.thes30.com/problem/5c91cd55fdc132001682c122/solutions"
     },
     {
      "title": "Verifying an Alien Dictionary",
      "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/description/",
-     "video": "https://www.thes30.com/problem/5ef47db68636580004a6101d/solutions"
+     "s30page": "https://www.thes30.com/problem/5ef47db68636580004a6101d/solutions"
     },
     {
      "title": "Alien Dictionary",
      "url": "https://leetcode.com/problems/alien-dictionary/description/",
-     "video": "https://www.thes30.com/problem/5ef6cd1a67e8950004027284/solutions"
+     "s30page": "https://www.thes30.com/problem/5ef6cd1a67e8950004027284/solutions"
     }
    ],
    "ready": true
@@ -3027,7 +3027,7 @@
     {
      "title": "Nested List Weight Sum",
      "url": "https://leetcode.com/problems/nested-list-weight-sum/description/",
-     "video": "https://www.thes30.com/problem/5dd914355845c40004095e90/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd914355845c40004095e90/solutions"
     }
    ],
    "ready": true
@@ -3045,12 +3045,12 @@
     {
      "title": "Distribute Coins in Binary Tree",
      "url": "https://leetcode.com/problems/distribute-coins-in-binary-tree/description/",
-     "video": "https://www.thes30.com/problem/5dca53b4a7ae4400043cf4fe/solutions"
+     "s30page": "https://www.thes30.com/problem/5dca53b4a7ae4400043cf4fe/solutions"
     },
     {
      "title": "Broken Calculator",
      "url": "https://leetcode.com/problems/broken-calculator/description/",
-     "video": "https://www.thes30.com/problem/5dbfe4086b925b00044a3145/solutions"
+     "s30page": "https://www.thes30.com/problem/5dbfe4086b925b00044a3145/solutions"
     }
    ],
    "ready": true
@@ -3068,12 +3068,12 @@
     {
      "title": "Stream of Characters",
      "url": "https://leetcode.com/problems/stream-of-characters/description/",
-     "video": "https://www.thes30.com/problem/5dca6983a7ae4400043cf502/solutions"
+     "s30page": "https://www.thes30.com/problem/5dca6983a7ae4400043cf502/solutions"
     },
     {
      "title": "Sum of the products of all possible Subsets",
      "url": "https://www.geeksforgeeks.org/sum-products-possible-subsets/",
-     "video": "https://www.thes30.com/problem/5dce5dd8eaf5b2000493e41e/solutions"
+     "s30page": "https://www.thes30.com/problem/5dce5dd8eaf5b2000493e41e/solutions"
     },
     {
      "title": "Sparse search",
@@ -3097,7 +3097,7 @@
    "practice": [
     {
      "title": "Step-By-Step Directions From a Binary Tree Node to Another",
-     "video": "https://www.thes30.com/problem/625d1925df8f1c0004a4d5ce/solutions",
+     "s30page": "https://www.thes30.com/problem/625d1925df8f1c0004a4d5ce/solutions",
      "note": "S30's mock problem. Solve it before opening the S30 page, which shows the solution."
     }
    ],
@@ -3124,7 +3124,7 @@
     {
      "title": "Shortest Word Distance",
      "url": "https://leetcode.com/problems/shortest-word-distance/description/",
-     "video": "https://www.thes30.com/problem/5dd91e5b5845c40004095e91/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd91e5b5845c40004095e91/solutions"
     }
    ],
    "ready": true
@@ -3142,12 +3142,12 @@
     {
      "title": "Shortest Word Distance II",
      "url": "https://leetcode.com/problems/shortest-word-distance-ii/description/",
-     "video": "https://www.thes30.com/problem/5dd91f735845c40004095e92/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd91f735845c40004095e92/solutions"
     },
     {
      "title": "Shortest Word Distance III",
      "url": "https://leetcode.com/problems/shortest-word-distance-iii/description/",
-     "video": "https://www.thes30.com/problem/5dd920b35845c40004095e93/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd920b35845c40004095e93/solutions"
     }
    ],
    "ready": true
@@ -3165,12 +3165,12 @@
     {
      "title": "Capacity To Ship Packages Within D Days",
      "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/description/",
-     "video": "https://www.thes30.com/problem/5edcce2632fed40004e5f141/solutions"
+     "s30page": "https://www.thes30.com/problem/5edcce2632fed40004e5f141/solutions"
     },
     {
      "title": "Reverse Nodes in k-Group",
      "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/description/",
-     "video": "https://www.thes30.com/problem/5edccfb432fed40004e5f142/solutions"
+     "s30page": "https://www.thes30.com/problem/5edccfb432fed40004e5f142/solutions"
     }
    ],
    "ready": true
@@ -3188,12 +3188,12 @@
     {
      "title": "Online Election",
      "url": "https://leetcode.com/problems/online-election/description/",
-     "video": "https://www.thes30.com/problem/5edcd1db32fed40004e5f144/solutions"
+     "s30page": "https://www.thes30.com/problem/5edcd1db32fed40004e5f144/solutions"
     },
     {
      "title": "Largest Rectangle in Histogram",
      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/description/",
-     "video": "https://www.thes30.com/problem/5edcd08d32fed40004e5f143/solutions"
+     "s30page": "https://www.thes30.com/problem/5edcd08d32fed40004e5f143/solutions"
     }
    ],
    "ready": true
@@ -3211,12 +3211,12 @@
     {
      "title": "Max Consecutive Ones III",
      "url": "https://leetcode.com/problems/max-consecutive-ones-iii/description/",
-     "video": "https://www.thes30.com/problem/5dd90f2a5845c40004095e8f/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd90f2a5845c40004095e8f/solutions"
     },
     {
      "title": "Remove All Adjacent Duplicates In String",
      "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/description/",
-     "video": "https://www.thes30.com/problem/5edceebc32fed40004e5f148/solutions"
+     "s30page": "https://www.thes30.com/problem/5edceebc32fed40004e5f148/solutions"
     }
    ],
    "ready": true
@@ -3233,12 +3233,12 @@
    "practice": [
     {
      "title": "Array Threshhold",
-     "video": "https://www.thes30.com/problem/5f19be837d19e700048d79da/solutions"
+     "s30page": "https://www.thes30.com/problem/5f19be837d19e700048d79da/solutions"
     },
     {
      "title": "Sparse Matrix Multiplication",
      "url": "https://leetcode.com/problems/sparse-matrix-multiplication/description/",
-     "video": "https://www.thes30.com/problem/5dd921995845c40004095e94/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd921995845c40004095e94/solutions"
     }
    ],
    "ready": true
@@ -3256,7 +3256,7 @@
     {
      "title": "Read N Characters Given read4 II - Call Multiple Times",
      "url": "https://leetcode.com/problems/read-n-characters-given-read4-ii-call-multiple-times/description/",
-     "video": "https://www.thes30.com/problem/5dd923075845c40004095e95/solutions"
+     "s30page": "https://www.thes30.com/problem/5dd923075845c40004095e95/solutions"
     }
    ],
    "ready": true
@@ -3274,7 +3274,7 @@
     {
      "title": "Optimize Water Distribution in a Village",
      "url": "https://leetcode.com/problems/optimize-water-distribution-in-a-village/description/",
-     "video": "https://www.thes30.com/problem/5da56dd62c030700044593ee/solutions"
+     "s30page": "https://www.thes30.com/problem/5da56dd62c030700044593ee/solutions"
     }
    ],
    "ready": true
