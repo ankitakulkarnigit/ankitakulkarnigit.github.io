@@ -1,0 +1,880 @@
+{
+ "track": "dsa",
+ "title": "DSA",
+ "stops": [
+  {
+   "id": "dsa-01-bigo",
+   "section": "Arrays & strings",
+   "title": "Big-O and how to practise",
+   "minutes": 35,
+   "s30": "Warmup",
+   "summary": "Time and space cost, reading constraints, the 4-step solve loop",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "Big-O describes how the work grows as the input grows. You drop constants and keep the biggest term: a loop inside a loop over the same array is **O(n²)**, a single pass is **O(n)**, halving the search space each step is **O(log n)**."
+    },
+    {
+     "p": "The fastest way to pick an approach is to read the constraints. A judge runs roughly 10⁷ to 10⁸ simple steps a second, so the input size tells you which complexity will pass:"
+    },
+    {
+     "table": {
+      "head": [
+       "If n is up to",
+       "You can afford",
+       "Typical idea"
+      ],
+      "rows": [
+       [
+        "10",
+        "O(n!)",
+        "Try every ordering"
+       ],
+       [
+        "20",
+        "O(2ⁿ)",
+        "Backtracking over subsets"
+       ],
+       [
+        "500",
+        "O(n³)",
+        "Three nested loops, interval DP"
+       ],
+       [
+        "5,000",
+        "O(n²)",
+        "Two nested loops, 2D DP"
+       ],
+       [
+        "10⁵ to 10⁶",
+        "O(n log n) or O(n)",
+        "Sorting, hashing, two pointers, heaps"
+       ],
+       [
+        "10⁹ and up",
+        "O(log n) or O(1)",
+        "Binary search, maths"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "The solve loop"
+    },
+    {
+     "p": "Use the same four steps on every problem, out loud, so they become habit before a real interview:"
+    },
+    {
+     "list": [
+      "**Understand.** Restate the problem, ask about edge cases (empty input, duplicates, negatives), and write one example by hand.",
+      "**Brute force.** Say the obvious solution and its cost, even if it is slow. It proves you understand the problem.",
+      "**Optimise.** Ask what work is repeated. Can a hash map remember it? Can sorting or two pointers prune it?",
+      "**Code and test.** Write it, then trace your example by hand and try one edge case before you run it."
+     ]
+    },
+    {
+     "code": "def two_sum(nums, target):\n    seen = {}                       # value -> index\n    for i, x in enumerate(nums):\n        if target - x in seen:      # O(1) lookup replaces the inner loop\n            return [seen[target - x], i]\n        seen[x] = i\n    return []\n# brute force: O(n²) time, O(1) space\n# with a hash map: O(n) time, O(n) space"
+    }
+   ],
+   "practice": [
+    {
+     "title": "Two Sum",
+     "url": "https://leetcode.com/problems/two-sum/",
+     "note": "Do the brute force first, then the hash map. Say both costs.",
+     "core": true
+    },
+    {
+     "title": "Contains Duplicate",
+     "url": "https://leetcode.com/problems/contains-duplicate/",
+     "note": "Three ways: nested loops, sorting, a set. Compare their costs."
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+     "note": "One pass, remembering the cheapest price so far."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the time complexity of two nested loops that each run over the whole array?",
+     "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2ⁿ)"
+     ],
+     "answer": 2,
+     "why": "Each of the n outer steps does n inner steps, so n × n."
+    },
+    {
+     "q": "The constraints say n ≤ 10⁵. Which approach is the safe target?",
+     "options": [
+      "O(n²)",
+      "O(n log n) or better",
+      "O(n³)",
+      "O(2ⁿ)"
+     ],
+     "answer": 1,
+     "why": "10⁵ squared is 10¹⁰ steps, far too slow. n log n is about 1.7 million steps, which is comfortable."
+    },
+    {
+     "q": "Storing every element of an array in a hash set costs how much extra space?",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+     ],
+     "answer": 2,
+     "why": "The set grows with the input: one entry per element in the worst case."
+    },
+    {
+     "q": "Why say the brute-force solution before optimising?",
+     "options": [
+      "Interviewers only accept brute force",
+      "It shows you understand the problem and gives you a baseline to improve on",
+      "It is always fast enough",
+      "It avoids having to write code"
+     ],
+     "answer": 1,
+     "why": "A working slow answer is worth more than a half-finished fast one, and spotting its repeated work is usually how you find the faster idea."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "dsa-02-prefix",
+   "section": "Arrays & strings",
+   "title": "Arrays and prefix sums",
+   "minutes": 45,
+   "s30": "Arrays-1, Hashing-2",
+   "summary": "Product of Array Except Self, Subarray Sum Equals K, Contiguous Array",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "A **prefix sum** array stores running totals: `prefix[i]` is the sum of the first i numbers. Once you have it, the sum of any slice `nums[l..r]` is `prefix[r+1] - prefix[l]`, an O(1) answer after one O(n) pass."
+    },
+    {
+     "p": "The trick gets really useful with a hash map. A subarray ending at index j sums to k exactly when some earlier prefix equals `current - k`. So you walk once, keep a count of every prefix sum seen so far, and add up matches. This works even with negative numbers, where a sliding window fails."
+    },
+    {
+     "p": "The same idea works for products and other running values: build the answer from what is on the left and what is on the right of each index."
+    },
+    {
+     "h": "The template"
+    },
+    {
+     "code": "def count_subarrays_with_sum(nums, k):\n    seen = {0: 1}          # prefix sum -> how many times we've seen it\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)   # earlier prefixes that make a k-sum\n        seen[total] = seen.get(total, 0) + 1\n    return count"
+    },
+    {
+     "h": "Worked trace: nums = [1, 2, 1, -1, 2], k = 3"
+    },
+    {
+     "table": {
+      "head": [
+       "x",
+       "running total",
+       "total − k",
+       "matches",
+       "count"
+      ],
+      "rows": [
+       [
+        "1",
+        "1",
+        "−2",
+        "0",
+        "0"
+       ],
+       [
+        "2",
+        "3",
+        "0",
+        "1 (the empty prefix)",
+        "1"
+       ],
+       [
+        "1",
+        "4",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "−1",
+        "3",
+        "0",
+        "1",
+        "3"
+       ],
+       [
+        "2",
+        "5",
+        "2",
+        "0",
+        "3"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The three subarrays are [1, 2], [2, 1] and [1, 2, 1, −1]."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Product of Array Except Self",
+     "url": "https://leetcode.com/problems/product-of-array-except-self/",
+     "note": "A left-products pass, then a right-products pass. No division.",
+     "core": true
+    },
+    {
+     "title": "Subarray Sum Equals K",
+     "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+     "note": "The template above, nearly word for word."
+    },
+    {
+     "title": "Contiguous Array",
+     "url": "https://leetcode.com/problems/contiguous-array/",
+     "note": "Treat 0 as −1; equal counts means a prefix sum repeats. Store the first index of each sum."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "With prefix[0] = 0 and prefix[i] = sum of the first i numbers, what is the sum of nums[2..5]?",
+     "options": [
+      "prefix[5] − prefix[2]",
+      "prefix[6] − prefix[2]",
+      "prefix[6] − prefix[1]",
+      "prefix[5] − prefix[1]"
+     ],
+     "answer": 1,
+     "why": "prefix[6] covers indices 0 to 5, and prefix[2] covers 0 and 1. Subtracting leaves 2 to 5."
+    },
+    {
+     "q": "Why does the hash map start as {0: 1}?",
+     "options": [
+      "To avoid a KeyError",
+      "So a subarray that starts at index 0 is counted",
+      "Because k is never 0",
+      "It speeds up the lookups"
+     ],
+     "answer": 1,
+     "why": "If the running total itself equals k, the matching earlier prefix is the empty one, with sum 0."
+    },
+    {
+     "q": "Why does this beat a sliding window for Subarray Sum Equals K?",
+     "options": [
+      "It uses less memory",
+      "It still works with negative numbers",
+      "It runs in O(log n)",
+      "It doesn't need the array to be read"
+     ],
+     "answer": 1,
+     "why": "With negatives, growing a window can lower the sum, so you can't tell when to shrink. Prefix sums don't care about the sign."
+    },
+    {
+     "q": "In Contiguous Array, what does it mean when the same running total appears twice?",
+     "options": [
+      "The array is sorted",
+      "The slice between those two points has equal 0s and 1s",
+      "There is a duplicate value",
+      "The answer is 0"
+     ],
+     "answer": 1,
+     "why": "With 0 counted as −1, a slice that sums to zero has equal numbers of each, and a zero-sum slice is exactly where a prefix repeats."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "dsa-03-hashing",
+   "section": "Arrays & strings",
+   "title": "Hashing",
+   "minutes": 40,
+   "s30": "Hashing-1",
+   "summary": "Group Anagrams, Isomorphic Strings, Word Pattern",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "A hash map gives you average **O(1)** insert and lookup. Most hashing problems are one of three shapes:"
+    },
+    {
+     "list": [
+      "**Counting.** How often does each value appear? (`collections.Counter`)",
+      "**Grouping by a key.** Turn each item into a canonical form, so items that belong together share a key. Anagrams share their sorted letters, or their 26-letter count.",
+      "**Two-way mapping.** When a must always map to b and b must always come from a, keep a map in both directions."
+     ]
+    },
+    {
+     "p": "The skill is choosing the key. Ask: what do all the items in one group have in common that no other item has?"
+    },
+    {
+     "h": "The template"
+    },
+    {
+     "code": "from collections import defaultdict\n\ndef group_anagrams(words):\n    groups = defaultdict(list)\n    for w in words:\n        key = [0] * 26                 # letter counts: O(len) instead of sorting\n        for ch in w:\n            key[ord(ch) - ord('a')] += 1\n        groups[tuple(key)].append(w)  # lists can't be keys; tuples can\n    return list(groups.values())"
+    }
+   ],
+   "practice": [
+    {
+     "title": "Group Anagrams",
+     "url": "https://leetcode.com/problems/group-anagrams/",
+     "note": "Try both keys: the sorted word, and the 26-count tuple.",
+     "core": true
+    },
+    {
+     "title": "Isomorphic Strings",
+     "url": "https://leetcode.com/problems/isomorphic-strings/",
+     "note": "Two maps, one each way. 'ab' → 'aa' must fail."
+    },
+    {
+     "title": "Word Pattern",
+     "url": "https://leetcode.com/problems/word-pattern/",
+     "note": "Isomorphic Strings again, with words instead of letters."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which key groups anagrams together?",
+     "options": [
+      "The word's length",
+      "The word's first letter",
+      "The word's letters in sorted order",
+      "The word's hash code"
+     ],
+     "answer": 2,
+     "why": "Anagrams use exactly the same letters, so sorting them gives the same string. Length or first letter would merge words that aren't anagrams."
+    },
+    {
+     "q": "Why use a tuple, not a list, as the dictionary key in Python?",
+     "options": [
+      "Tuples are faster to build",
+      "Lists are mutable, so they can't be hashed",
+      "Tuples use less memory",
+      "Lists can't hold numbers"
+     ],
+     "answer": 1,
+     "why": "A key must keep the same hash forever. A list could change after insertion, so Python refuses it."
+    },
+    {
+     "q": "Why does Isomorphic Strings need maps in both directions?",
+     "options": [
+      "To make it faster",
+      "Because one map can't catch two letters mapping to the same letter",
+      "Because strings are immutable",
+      "It doesn't; one map is enough"
+     ],
+     "answer": 1,
+     "why": "With only s → t, 'ab' → 'aa' looks fine (a → a, b → a). The reverse map spots that a in t already came from a."
+    },
+    {
+     "q": "What is the worst-case lookup time in a hash map?",
+     "options": [
+      "Always O(1)",
+      "O(log n)",
+      "O(n), if many keys collide",
+      "O(n²)"
+     ],
+     "answer": 2,
+     "why": "It's O(1) on average. If many keys land in one bucket, a lookup can scan them all. In interviews you state average O(1)."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "dsa-04-twoptr",
+   "section": "Arrays & strings",
+   "title": "Two pointers",
+   "minutes": 45,
+   "s30": "Two Pointers-1",
+   "summary": "Sort Colors, 3Sum, Container With Most Water",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "Two indexes walk the array so you never need a nested loop. There are three common setups:"
+    },
+    {
+     "list": [
+      "**From both ends**, on sorted data or when the answer depends on width: move the pointer that can only make things better.",
+      "**Same direction**, a slow writer and a fast reader: for removing or compacting items in place.",
+      "**Three regions**, as in the Dutch national flag: low, mid and high pointers split the array into three parts in one pass."
+     ]
+    },
+    {
+     "p": "The question to ask at every step is: which pointer can I move without throwing away the answer? Being able to explain that is what proves the solution is correct."
+    },
+    {
+     "h": "The template"
+    },
+    {
+     "code": "def pair_with_sum(sorted_nums, target):\n    lo, hi = 0, len(sorted_nums) - 1\n    while lo < hi:\n        s = sorted_nums[lo] + sorted_nums[hi]\n        if s == target:\n            return lo, hi\n        if s < target:\n            lo += 1      # need a bigger sum: only moving lo can help\n        else:\n            hi -= 1      # need a smaller sum: only moving hi can help\n    return None\n\n# 3Sum = sort, then for each i run pair_with_sum on the rest\n# for -nums[i], skipping duplicate values."
+    }
+   ],
+   "practice": [
+    {
+     "title": "3Sum",
+     "url": "https://leetcode.com/problems/3sum/",
+     "note": "Sort, fix one number, two-pointer the rest. Skip duplicates in all three places.",
+     "core": true
+    },
+    {
+     "title": "Sort Colors",
+     "url": "https://leetcode.com/problems/sort-colors/",
+     "note": "Dutch flag: low, mid, high. Don't advance mid after a swap with high."
+    },
+    {
+     "title": "Container With Most Water",
+     "url": "https://leetcode.com/problems/container-with-most-water/",
+     "note": "Always move the shorter wall, and be ready to say why."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "In a sorted pair search, the sum is too small. What do you do?",
+     "options": [
+      "Move hi left",
+      "Move lo right",
+      "Move both",
+      "Restart from the middle"
+     ],
+     "answer": 1,
+     "why": "Only a bigger left value can raise the sum. Moving hi left would make it smaller still."
+    },
+    {
+     "q": "In Container With Most Water, why move the shorter wall?",
+     "options": [
+      "It is always on the left",
+      "The shorter wall limits the height, so keeping it can never give a bigger area",
+      "To keep the loop O(log n)",
+      "Because the taller wall might be the answer"
+     ],
+     "answer": 1,
+     "why": "Width only shrinks from here on. With the short wall kept, the height can't go up, so every area using it is already beaten."
+    },
+    {
+     "q": "What does 3Sum cost with sorting plus two pointers?",
+     "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(n³)"
+     ],
+     "answer": 2,
+     "why": "Sorting is O(n log n). Then n starting points times an O(n) two-pointer scan gives O(n²), which dominates."
+    },
+    {
+     "q": "In Sort Colors, after you swap nums[mid] with nums[high], why not advance mid?",
+     "options": [
+      "The new nums[mid] hasn't been checked yet",
+      "mid is already at the end",
+      "It would break the sort order of 0s",
+      "You should advance it"
+     ],
+     "answer": 0,
+     "why": "The value that came from high is unknown: it could be a 0, a 1 or a 2. Look at it before moving on."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "dsa-05-window",
+   "section": "Arrays & strings",
+   "title": "Sliding window",
+   "minutes": 45,
+   "s30": "Strings-1, Strings-2, Misc-5",
+   "summary": "Longest Substring Without Repeating Characters, Find All Anagrams, Max Consecutive Ones III",
+   "body": [
+    {
+     "h": "Learn"
+    },
+    {
+     "p": "The brute-force way checks every subarray, which is O(n²). A sliding window keeps two pointers, `left` and `right`, and a little bit of state about what is between them. You push `right` forward one step at a time, and whenever the window breaks the rule, you pull `left` forward until it is valid again."
+    },
+    {
+     "p": "It only works when the rule is **monotonic**: if a window is invalid, every bigger window around it is invalid too. \"No repeated characters\" is like that. \"Sum equals k with negative numbers\" is not."
+    },
+    {
+     "h": "The template"
+    },
+    {
+     "code": "def longest_valid(s):\n    count = {}                      # what's inside the window\n    left = best = 0\n    for right, ch in enumerate(s):\n        count[ch] = count.get(ch, 0) + 1     # 1. grow: take s[right]\n        while count[ch] > 1:                  # 2. shrink while invalid\n            count[s[left]] -= 1\n            left += 1\n        best = max(best, right - left + 1)   # 3. record the answer\n    return best"
+    },
+    {
+     "p": "Swap the state (a counter, a sum, a count of zeros) and the \"invalid\" test, and the same three steps solve most window problems."
+    },
+    {
+     "h": "Worked trace: \"abcabcbb\""
+    },
+    {
+     "table": {
+      "head": [
+       "right",
+       "char",
+       "window after shrinking",
+       "best"
+      ],
+      "rows": [
+       [
+        "0",
+        "a",
+        "a",
+        "1"
+       ],
+       [
+        "1",
+        "b",
+        "ab",
+        "2"
+       ],
+       [
+        "2",
+        "c",
+        "abc",
+        "3"
+       ],
+       [
+        "3",
+        "a",
+        "bca (dropped the first a)",
+        "3"
+       ],
+       [
+        "4",
+        "b",
+        "cab",
+        "3"
+       ],
+       [
+        "7",
+        "b",
+        "b",
+        "3"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "title": "Longest Substring Without Repeating Characters",
+     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+     "note": "The template, almost word for word.",
+     "core": true
+    },
+    {
+     "title": "Find All Anagrams in a String",
+     "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+     "note": "The window is always the pattern's length; slide it and compare counts."
+    },
+    {
+     "title": "Max Consecutive Ones III",
+     "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+     "note": "The state is the number of zeros in the window."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "When does a variable-size sliding window fit a problem?",
+     "options": [
+      "Any problem about subsets of an array",
+      "A contiguous subarray or substring, where growing the window can only make it more invalid",
+      "Only when the array is sorted",
+      "When you need every pair of elements"
+     ],
+     "answer": 1,
+     "why": "The window must be contiguous, and the rule must be monotonic: once a window breaks the rule, any larger window containing it breaks it too. That is what makes shrinking from the left safe."
+    },
+    {
+     "q": "What is the time cost of the grow-then-shrink template?",
+     "options": [
+      "O(n log n)",
+      "O(n²)",
+      "O(n), because each index enters and leaves the window at most once",
+      "O(k·n)"
+     ],
+     "answer": 2,
+     "why": "The inner while loop looks scary, but left only ever moves forward. Across the whole run, right moves n times and left moves at most n times."
+    },
+    {
+     "q": "In Max Consecutive Ones III (flip at most k zeros), when is the window invalid?",
+     "options": [
+      "When it contains a one",
+      "When its length is more than k",
+      "When it holds more than k zeros",
+      "When it ends in a zero"
+     ],
+     "answer": 2,
+     "why": "Track the count of zeros in the window. Shrink from the left while that count is above k; every valid window is a candidate answer."
+    },
+    {
+     "q": "Why does Subarray Sum Equals K need prefix sums instead of a sliding window?",
+     "options": [
+      "Because the numbers can be negative, so growing the window doesn't always grow the sum",
+      "Because k can be zero",
+      "Because the array is too long",
+      "It doesn't; a window works fine"
+     ],
+     "answer": 0,
+     "why": "With negatives the rule stops being monotonic, so you can't decide when to shrink. Prefix sums plus a hash map of counts solve it in O(n)."
+    }
+   ],
+   "kind": "lesson",
+   "ready": true
+  },
+  {
+   "id": "dsa-cp1",
+   "section": "Arrays & strings",
+   "kind": "checkpoint",
+   "title": "Checkpoint 1",
+   "minutes": 45,
+   "s30": "Mock 1-3",
+   "summary": "Two timed problems: arrays, hashing, pointers",
+   "body": [
+    {
+     "p": "Two problems, 45 minutes, no notes. Talk out loud as if someone is listening. Neither problem is one you practised, so you'll have to spot the pattern yourself."
+    }
+   ],
+   "practice": [
+    {
+     "title": "Remove Duplicates from Sorted Array II",
+     "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+     "note": "Medium"
+    },
+    {
+     "title": "Trapping Rain Water",
+     "url": "https://leetcode.com/problems/trapping-rain-water/",
+     "note": "Hard"
+    }
+   ],
+   "rubric": [
+    "Asked about input size, edge cases and output format first",
+    "Said the brute force and its cost before optimising",
+    "Named the pattern and why it fits",
+    "Stated time and space complexity",
+    "Traced the code by hand on an example",
+    "Tested an edge case: empty, one item, all the same"
+   ],
+   "ready": true
+  },
+  {
+   "id": "dsa-06-bsearch",
+   "section": "Search",
+   "title": "Binary search",
+   "summary": "Search in Rotated Sorted Array, First and Last Position, Find Peak Element",
+   "s30": "Binary Search-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-07-bsanswer",
+   "section": "Search",
+   "title": "Binary search on the answer",
+   "summary": "Capacity To Ship Packages, Find K Closest Elements, Median of Two Sorted Arrays",
+   "s30": "Binary-Search-3/4, Misc-3",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-08-stacks",
+   "section": "Search",
+   "title": "Stacks and monotonic stacks",
+   "summary": "Valid Parentheses, Daily Temperatures, Largest Rectangle in Histogram",
+   "s30": "Stack-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-09-design",
+   "section": "Search",
+   "title": "Design basics",
+   "summary": "Design HashMap, Min Stack, Implement Queue using Stacks",
+   "s30": "Design-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-10-lists",
+   "section": "Search",
+   "title": "Linked lists",
+   "summary": "Reverse Linked List, Linked List Cycle II, Reorder List",
+   "s30": "LinkedList-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-cp2",
+   "section": "Search",
+   "title": "Checkpoint 2",
+   "summary": "Two timed problems: search, stacks, lists",
+   "s30": "Mock 4-5",
+   "ready": false,
+   "kind": "checkpoint"
+  },
+  {
+   "id": "dsa-11-trees",
+   "section": "Trees",
+   "title": "Trees and recursion",
+   "summary": "Symmetric Tree, Path Sum II, Construct Tree from Preorder and Inorder",
+   "s30": "Trees-1/2/3",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-12-bst",
+   "section": "Trees",
+   "title": "Binary search trees",
+   "summary": "Validate BST, Kth Smallest in a BST, Lowest Common Ancestor",
+   "s30": "Trees-1/4",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-13-bfs",
+   "section": "Trees",
+   "title": "BFS",
+   "summary": "Level Order Traversal, Right Side View, Rotting Oranges",
+   "s30": "BFS-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-14-dfs",
+   "section": "Trees",
+   "title": "DFS and grids",
+   "summary": "Flood Fill, Number of Islands, 01 Matrix",
+   "s30": "DFS-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-15-topo",
+   "section": "Trees",
+   "title": "Topological sort",
+   "summary": "Course Schedule, Alien Dictionary",
+   "s30": "BFS-1, Graph-3",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-cp3",
+   "section": "Trees",
+   "title": "Checkpoint 3",
+   "summary": "Two timed problems: trees and graphs",
+   "s30": "Mock 6",
+   "ready": false,
+   "kind": "checkpoint"
+  },
+  {
+   "id": "dsa-16-heaps",
+   "section": "Heaps & design",
+   "title": "Heaps and top-K",
+   "summary": "Kth Largest Element, Merge k Sorted Lists, Top K Frequent Elements",
+   "s30": "Heaps-1/2",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-17-backtrack",
+   "section": "Heaps & design",
+   "title": "Backtracking",
+   "summary": "Subsets, Combination Sum, Word Search, N-Queens",
+   "s30": "Backtracking-1/2/3",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-18-tries",
+   "section": "Heaps & design",
+   "title": "Tries",
+   "summary": "Implement Trie, Replace Words, Search Autocomplete System",
+   "s30": "Tries-1, Design-6",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-19-classics",
+   "section": "Heaps & design",
+   "title": "Design classics",
+   "summary": "LRU Cache, LFU Cache, Design Twitter",
+   "s30": "Design-3/4/7",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-cp4",
+   "section": "Heaps & design",
+   "title": "Checkpoint 4",
+   "summary": "Two timed problems: heaps, backtracking, design",
+   "s30": "Mock 7",
+   "ready": false,
+   "kind": "checkpoint"
+  },
+  {
+   "id": "dsa-20-dp1",
+   "section": "DP & graphs",
+   "title": "DP 1: one dimension",
+   "summary": "House Robber, Coin Change, Word Break",
+   "s30": "DP-1/5",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-21-dp2",
+   "section": "DP & graphs",
+   "title": "DP 2: grids and knapsack",
+   "summary": "Unique Paths, Coin Change II, Maximal Square",
+   "s30": "DP-2/4/5",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-22-dp3",
+   "section": "DP & graphs",
+   "title": "DP 3: strings and subsequences",
+   "summary": "Longest Increasing Subsequence, Edit Distance, Longest Palindromic Substring",
+   "s30": "DP-6/7/9",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-23-greedy",
+   "section": "DP & graphs",
+   "title": "Greedy and intervals",
+   "summary": "Jump Game, Partition Labels, Task Scheduler, Merge Intervals",
+   "s30": "Greedy-1/2/3",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-24-graphs",
+   "section": "DP & graphs",
+   "title": "Advanced graphs",
+   "summary": "Union-find and Dijkstra: Optimize Water Distribution, Network Delay Time, Critical Connections",
+   "s30": "Graph-2/3",
+   "ready": false,
+   "kind": "lesson"
+  },
+  {
+   "id": "dsa-cp5",
+   "section": "DP & graphs",
+   "title": "Final checkpoint",
+   "summary": "A full 60-minute mock, two mixed problems",
+   "s30": "Company kits",
+   "ready": false,
+   "kind": "checkpoint"
+  }
+ ]
+}

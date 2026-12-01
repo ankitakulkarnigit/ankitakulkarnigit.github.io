@@ -10,7 +10,7 @@
   var RUN_URL = "https://github.com/" + REPO + "/actions/workflows/pages.yml";
   var STORE_KEY = "morning-digest:v1";
   var app = document.getElementById("app");
-  var DATA = null, GITA = null, WORDS = null;
+  var DATA = null, GITA = null, WORDS = null, STUDY = null;
 
   // ------------------------------------------------------------ storage
 
@@ -19,7 +19,8 @@
     read: {}, saved: {}, keptVerses: [], lastVisit: null, visitDay: null, visitStamp: null,
     games: {}, streak: { last: null, count: 0, best: 0 }, pending: [], verseOffset: 0,
     welcomed: false, owner: false,
-    sleuth: null, sleuthStats: { played: 0, won: 0, dist: [0, 0, 0, 0, 0, 0] }
+    sleuth: null, sleuthStats: { played: 0, won: 0, dist: [0, 0, 0, 0, 0, 0] },
+    study: { done: {}, quiz: {}, ticks: {}, track: "dsa", streak: { last: null, count: 0, best: 0 } }
   };
   var S = load();
 
@@ -93,11 +94,12 @@
 
   // ------------------------------------------------------------ views
 
-  var views = { today: viewToday, play: viewPlay, saved: viewSaved, sources: viewSources, you: viewYou };
+  var views = { today: viewToday, play: viewPlay, study: viewStudy, saved: viewSaved, sources: viewSources, you: viewYou };
 
   function route() {
     var name = (location.hash || "#today").slice(1).split("/")[0];
     if (!views[name]) name = "today";
+    if (studyTimer) { clearInterval(studyTimer); studyTimer = null; }  // the checkpoint timer stops when you leave
     $$(".tabs a").forEach(function (a) {
       if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -127,6 +129,7 @@
     if (!S.welcomed) html += welcomeCard();
     html += gitaCard();
     html += gamesTeaser();
+    html += studyTeaser();
 
     // Topic chips
     var counts = {};
@@ -443,6 +446,7 @@
       '<div class="sketch card alt"><label style="display:flex;gap:.7rem;align-items:center;cursor:pointer;font-weight:600">' +
       '<input class="switch" type="checkbox" id="ownerMode"' + (S.owner ? " checked" : "") + "> I run this digest</label>" +
       '<p class="note" style="margin:.4rem 0 0">Shows a refresh button on days the morning build hasn\'t run yet. It opens the build on GitHub, which only the repo owner can start.</p></div>' +
+      studyProgressCard() +
       '<div class="sketch card"><p style="margin:0 0 .6rem;font-weight:600">Start fresh</p>' +
       '<div class="row"><button class="btn sketch small" type="button" data-clear="read">Clear reading history</button>' +
       '<button class="btn sketch small" type="button" data-clear="all">Reset everything</button></div></div>';
@@ -450,6 +454,7 @@
 
   afterRender.you = function () {
     var f = $("#you");
+    bindStudyProgress();
     $("#ownerMode").addEventListener("change", function (e) { S.owner = e.target.checked; save(); });
     $$("[data-pick]", f).forEach(function (b) {
       b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
@@ -469,6 +474,325 @@
       });
     });
   };
+
+  // ------------------------------------------------------------ study
+
+  // Two tracks of lessons from data/study/*.json. A stop opens only when the stop before it is done.
+  // Progress is kept in S.study (this browser only); "finished" means passing the quiz and ticking the
+  // core practice item, or for a checkpoint, solving both problems and ticking 4 of 6 rubric items.
+  var TRACKS = ["dsa", "sd"];
+  var quizRun = null, studyTimer = null, timerLeft = 0, timerFor = null;
+
+  function studyState() {
+    var s = S.study;
+    if (!s || typeof s !== "object") s = S.study = {};
+    ["done", "quiz", "ticks"].forEach(function (k) { if (!s[k] || typeof s[k] !== "object") s[k] = {}; });
+    if (!s.streak) s.streak = { last: null, count: 0, best: 0 };
+    if (TRACKS.indexOf(s.track) < 0) s.track = "dsa";
+    return s;
+  }
+  function stopsOf(t) { return (STUDY && STUDY[t] && STUDY[t].stops) || []; }
+  function findStop(id) {
+    for (var i = 0; i < TRACKS.length; i++) {
+      var list = stopsOf(TRACKS[i]);
+      for (var j = 0; j < list.length; j++) if (list[j].id === id) return { track: TRACKS[i], list: list, i: j, stop: list[j] };
+    }
+    return null;
+  }
+  function isDone(id) { return !!studyState().done[id]; }
+  function isOpen(list, i) { return i === 0 || isDone(list[i - 1].id); }
+  function nextStop(t) {
+    var list = stopsOf(t);
+    for (var i = 0; i < list.length; i++) if (!isDone(list[i].id)) return { stop: list[i], i: i, list: list };
+    return null;
+  }
+  function doneCount(t) { return stopsOf(t).filter(function (s) { return isDone(s.id); }).length; }
+  function inline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  }
+  function ticks(id) { var t = studyState().ticks; return t[id] || (t[id] = {}); }
+  function quizNeed(st) { return Math.ceil(st.quiz.length * 0.75); }
+
+  function lessonGate(st) {
+    var tk = ticks(st.id);
+    if (st.kind === "checkpoint") {
+      var solved = st.practice.every(function (p, i) { return tk["p" + i]; });
+      var rub = (st.rubric || []).filter(function (r, i) { return tk["r" + i]; }).length;
+      return [
+        { ok: solved, text: "Both problems solved" },
+        { ok: rub >= 4, text: "Rubric: 4 of " + st.rubric.length + " (you have " + rub + ")" }
+      ];
+    }
+    var best = studyState().quiz[st.id], need = quizNeed(st), core = -1;
+    st.practice.forEach(function (p, i) { if (p.core && core < 0) core = i; });
+    return [
+      { ok: best >= need, text: "Quiz: " + need + " of " + st.quiz.length + " or better" + (best != null ? " (best so far " + best + ")" : "") },
+      { ok: !!tk["p" + core], text: /^sd-/.test(st.id) ? "Core exercise done in your own notes" : "Core problem solved" }
+    ];
+  }
+
+  function stickers(t) {
+    var sections = [], by = {};
+    stopsOf(t).forEach(function (s) {
+      if (!by[s.section]) { by[s.section] = []; sections.push(s.section); }
+      by[s.section].push(s);
+    });
+    return '<div class="stickers" aria-label="Section stickers">' + sections.map(function (sec, i) {
+      var got = by[sec].every(function (s) { return isDone(s.id); });
+      return '<span class="sticker' + (got ? "" : " off") + '" style="--r:' + (i % 2 ? 3 : -4) + 'deg" title="' + (got ? "Earned" : "Finish every stop in this section") + '">' + esc(sec) + "</span>";
+    }).join("") + "</div>";
+  }
+
+  function viewStudy() {
+    if (!STUDY) return '<div class="sketch card empty" style="margin-top:2rem"><p class="big">Lessons didn\'t load</p><p class="muted">Try refreshing in a minute.</p></div>';
+    var sub = (location.hash || "").split("/")[1];
+    return sub ? viewLesson(decodeURIComponent(sub)) : viewTrail();
+  }
+
+  function viewTrail() {
+    var ss = studyState(), t = ss.track, list = stopsOf(t), n = doneCount(t), nx = nextStop(t);
+    var pct = list.length ? Math.round(n / list.length * 100) : 0;
+    var html = '<p class="date">' + esc(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })) + "</p>" +
+      "<h1>Study</h1>" +
+      '<p class="lede">One stop at a time. The next lesson opens when you finish this one.</p>' +
+      '<div class="track-switch" role="group" aria-label="Track">' + TRACKS.map(function (k) {
+        return '<button class="chip" type="button" data-track="' + k + '" aria-pressed="' + (k === t) + '">' + esc(STUDY[k].title) + "<small>" + doneCount(k) + "/" + stopsOf(k).length + "</small></button>";
+      }).join("") + "</div>" +
+      '<div class="stats">' +
+      '<div class="stat sketch"><b>' + n + "</b><span>" + (n === 1 ? "stop" : "stops") + " done</span></div>" +
+      '<div class="stat sketch alt"><b>' + ss.streak.count + "</b><span>day study streak</span></div>" +
+      '<div class="stat sketch"><b>' + pct + "%</b><span>of the trail</span></div></div>";
+    if (nx) {
+      html += '<div class="sketch card teaser"><div><p class="k" style="margin:0">Next stop: ' + esc(nx.stop.title) + "</p>" +
+        '<p class="muted" style="margin:0;font-size:.92rem">' + (nx.stop.ready ? (nx.stop.kind === "checkpoint" ? "A timed mock, about " + (nx.stop.minutes || 45) + " minutes" : "About " + (nx.stop.minutes || 45) + " minutes: read, one template, practice, a short quiz") : "Being written. It will appear here soon.") + "</p></div>" +
+        (nx.stop.ready ? '<a class="btn sketch primary" href="#study/' + esc(nx.stop.id) + '">' + (ticks(nx.stop.id).seen ? "Continue" : "Start") + "</a>" : "") + "</div>";
+    } else {
+      html += '<div class="sketch card teaser"><p class="k" style="margin:0">Trail complete. Brilliant work!</p></div>';
+    }
+    html += '<div class="meter" role="img" aria-label="' + pct + '% complete"><i style="width:' + pct + '%"></i></div>' + stickers(t) +
+      '<div class="section-head"><span class="num">~</span><h2>The trail</h2></div><ol class="trail">' +
+      list.map(function (s, i) {
+        var done = isDone(s.id), open = isOpen(list, i), cur = open && !done;
+        var state = done ? "done" : cur ? "cur" : "locked", cp = s.kind === "checkpoint";
+        var mark = done ? "✓" : cur ? "→" : String(i + 1);
+        var title = (done || cur) && s.ready ? '<a class="t" href="#study/' + esc(s.id) + '">' + esc(s.title) + "</a>" : '<span class="t">' + esc(s.title) + "</span>";
+        var subline = state === "locked" ? (isOpen(list, i - 1) ? "Opens after " + esc(list[i - 1].title) : "Locked") :
+          cur && !s.ready ? "Being written" : esc(s.summary);
+        return '<li class="stop ' + state + (cp ? " cp" : "") + '"><span class="dot" aria-hidden="true"><span>' + (cp && !done ? "★" : mark) + "</span></span><div>" +
+          title + '<div class="s">' + (done ? '<span class="visually-hidden">Done. </span>' : cur ? '<span class="visually-hidden">Current stop. </span>' : '<span class="visually-hidden">Locked. </span>') + subline + "</div></div></li>";
+      }).join("") + "</ol>" +
+      '<p class="note">Practice problems come from the S30 curriculum and open on LeetCode. Progress lives in this browser; move it between devices from the <a href="#you">You</a> tab.</p>';
+    return html;
+  }
+
+  function viewLesson(id) {
+    var f = findStop(id);
+    if (!f) return '<p class="crumbs"><a href="#study">← Study</a></p><div class="sketch card empty"><p class="big">No such lesson</p></div>';
+    var st = f.stop, list = f.list;
+    if (!isOpen(list, f.i)) {
+      return '<p class="crumbs"><a href="#study">← Study</a></p><h1>' + esc(st.title) + '</h1><div class="sketch card empty"><p class="big">Locked for now</p>' +
+        '<p class="muted">Finish <a href="#study/' + esc(list[f.i - 1].id) + '">' + esc(list[f.i - 1].title) + "</a> first.</p></div>";
+    }
+    if (!st.ready) {
+      return '<p class="crumbs"><a href="#study">← Study</a></p><h1>' + esc(st.title) + '</h1><div class="sketch card empty"><p class="big">Being written</p><p class="muted">' + esc(st.summary) + "</p></div>";
+    }
+    var tk = ticks(st.id);
+    if (!tk.seen) { tk.seen = 1; save(); }
+    var head = '<p class="crumbs"><a href="#study">Study</a> · ' + esc(STUDY[f.track].title) + " · Stop " + (f.i + 1) + " of " + list.length + "</p>" +
+      "<h1>" + esc(st.title) + "</h1>" +
+      '<div class="lesson-meta"><span class="tag">' + (st.minutes || 45) + " min</span>" + (st.s30 ? '<span class="tag">From S30: ' + esc(st.s30) + "</span>" : "") +
+      (isDone(st.id) ? '<span class="tag done-tag">Done ' + esc(fmtDate(studyState().done[st.id])) + "</span>" : "") + "</div>";
+    var html = head + (st.body || []).map(block).join("");
+    var cp = st.kind === "checkpoint";
+    function stepH(t) { return '<h3 class="step-h">' + t + "</h3>"; }
+    if (cp) {
+      html += '<div class="sketch card timer-card"><div class="timer" id="timer" role="timer">' + fmtTimer(timerFor === st.id ? timerLeft : (st.minutes || 45) * 60) + "</div>" +
+        '<div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn sketch primary" type="button" id="tStart">Start timer</button><button class="btn sketch" type="button" id="tReset">Reset</button></div></div>';
+    }
+    html += (cp ? "" : stepH("Practise")) +
+      st.practice.map(function (p, i) {
+        return '<div class="prob"><input type="checkbox" id="pr' + i + '" data-tick="p' + i + '"' + (tk["p" + i] ? " checked" : "") + '><label class="grow" for="pr' + i + '">' +
+          (p.url ? '<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>" : esc(p.title)) +
+          (p.core ? ' <span class="pill core">core</span>' : "") + (p.note ? '<br><span class="note">' + inline(p.note) + "</span>" : "") + "</label></div>";
+      }).join("");
+    if (cp) {
+      html += '<h3 class="step-h">Score yourself</h3><p class="note">Tick what you actually did.</p>' +
+        st.rubric.map(function (r, i) {
+          return '<label class="rub"><input type="checkbox" data-tick="r' + i + '"' + (tk["r" + i] ? " checked" : "") + "> " + esc(r) + "</label>";
+        }).join("");
+    } else {
+      quizRun = { id: st.id, answers: {} };
+      html += stepH("Quick check") + st.quiz.map(function (q, qi) {
+        return '<div class="q"><p>' + (qi + 1) + ". " + inline(q.q) + "</p>" + q.options.map(function (o, oi) {
+          return '<button class="opt" type="button" data-q="' + qi + '" data-o="' + oi + '">' + inline(o) + "</button>";
+        }).join("") + '<p class="why" hidden></p></div>';
+      }).join("");
+    }
+    var nx = list[f.i + 1];
+    html += '<div class="sketch card gate" id="gate"><h3>' + (cp ? "Pass the checkpoint" : "Finish this stop") + '</h3><ul id="gateList"></ul>' +
+      '<div class="row">' + (isDone(st.id) ? "" : '<button class="btn sketch primary" type="button" id="complete" disabled>Mark complete</button>') +
+      (cp ? "" : '<button class="btn sketch" type="button" id="retake">Retake quiz</button>') + "</div>" +
+      '<p class="celebrate" id="toast" aria-live="polite">' + (isDone(st.id) && nx ? 'Done. Next up: <a href="#study/' + esc(nx.id) + '">' + esc(nx.title) + "</a>" : "") + "</p>" +
+      (cp ? '<p class="note">Didn\'t pass? The stop stays open. Review the lessons it covers and try again the next day.</p>' : "") + "</div>";
+    return html;
+  }
+
+  function block(b) {
+    if (b.h) return '<h3 class="step-h">' + esc(b.h) + "</h3>";
+    if (b.p) return "<p>" + inline(b.p) + "</p>";
+    if (b.list) return "<ul class=\"lesson-list\">" + b.list.map(function (x) { return "<li>" + inline(x) + "</li>"; }).join("") + "</ul>";
+    if (b.code) return '<pre class="code"><code>' + esc(b.code).replace(/(#[^\n]*)/g, '<span class="c">$1</span>') + "</code></pre>";
+    if (b.table) {
+      return '<div class="scroll"><table class="trace"><thead><tr>' + b.table.head.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        b.table.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return '<td data-l="' + esc(b.table.head[i]) + '">' + inline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    }
+    if (b.svg) return '<div class="sketch card fig">' + b.svg + "</div>";  // our own committed file, not user data
+    return "";
+  }
+  function fmtTimer(s) { return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+
+  afterRender.study = function () {
+    $$("[data-track]").forEach(function (b) {
+      b.addEventListener("click", function () { studyState().track = b.dataset.track; save(); route(); });
+    });
+    var sub = (location.hash || "").split("/")[1];
+    var f = sub && findStop(decodeURIComponent(sub));
+    if (!f || !f.stop.ready || !isOpen(f.list, f.i)) return;
+    var st = f.stop, tk = ticks(st.id);
+
+    function paintGate() {
+      var g = lessonGate(st), gl = $("#gateList");
+      gl.innerHTML = g.map(function (x) { return '<li class="' + (x.ok ? "ok" : "") + '">' + esc(x.text) + "</li>"; }).join("");
+      var btn = $("#complete");
+      if (btn) btn.disabled = !g.every(function (x) { return x.ok; });
+    }
+    $$("[data-tick]").forEach(function (c) {
+      c.addEventListener("change", function () {
+        if (c.checked) tk[c.dataset.tick] = 1; else delete tk[c.dataset.tick];
+        save(); paintGate();
+      });
+    });
+    $$(".opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var qi = +b.dataset.q, oi = +b.dataset.o, q = st.quiz[qi], box = b.closest(".q");
+        if (qi in quizRun.answers) return;
+        quizRun.answers[qi] = oi === q.answer;
+        $$(".opt", box).forEach(function (o) {
+          o.disabled = true;
+          if (+o.dataset.o === q.answer) o.classList.add("right");
+        });
+        if (oi !== q.answer) b.classList.add("wrong");
+        var why = $(".why", box);
+        why.innerHTML = (oi === q.answer ? "<b>Right.</b> " : "<b>Not quite.</b> ") + inline(q.why);
+        why.hidden = false;
+        var answered = Object.keys(quizRun.answers).length;
+        if (answered === st.quiz.length) {
+          var score = Object.keys(quizRun.answers).filter(function (k) { return quizRun.answers[k]; }).length;
+          var qs = studyState().quiz;
+          if (qs[st.id] == null || score > qs[st.id]) qs[st.id] = score;
+          save();
+          $("#toast").textContent = score >= quizNeed(st) ? "Quiz passed: " + score + " of " + st.quiz.length + "." : score + " of " + st.quiz.length + ". Read the notes above and retake it.";
+        }
+        paintGate();
+      });
+    });
+    var rt = $("#retake");
+    if (rt) rt.addEventListener("click", function () {
+      quizRun.answers = {};
+      $$(".opt").forEach(function (o) { o.disabled = false; o.classList.remove("right", "wrong"); });
+      $$(".why").forEach(function (w) { w.hidden = true; });
+      $("#toast").textContent = "";
+      var first = $(".opt"); if (first) first.closest(".q").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var cb = $("#complete");
+    if (cb) cb.addEventListener("click", function () {
+      var ss = studyState();
+      ss.done[st.id] = today();
+      var d = dayIndex(), k = ss.streak;
+      if (k.last !== d) { k.count = k.last === d - 1 ? k.count + 1 : 1; k.last = d; k.best = Math.max(k.best || 0, k.count); }
+      save(); route();
+      var t = $("#toast");
+      var nx = f.list[f.i + 1];
+      if (t) t.innerHTML = nx ? "Stop complete! " + '<a href="#study/' + esc(nx.id) + '">' + esc(nx.title) + "</a> is now open." : "Trail complete. Brilliant work!";
+      if (t) t.scrollIntoView({ block: "center" });
+    });
+    var ts = $("#tStart");
+    if (ts) {
+      if (timerFor !== st.id) { timerFor = st.id; timerLeft = (st.minutes || 45) * 60; }
+      var show = function () { var el = $("#timer"); if (el) el.textContent = fmtTimer(timerLeft); };
+      ts.addEventListener("click", function () {
+        if (studyTimer) { clearInterval(studyTimer); studyTimer = null; ts.textContent = "Resume"; return; }
+        if (!timerLeft) return;
+        ts.textContent = "Pause";
+        studyTimer = setInterval(function () {
+          timerLeft = Math.max(0, timerLeft - 1); show();
+          if (!timerLeft) { clearInterval(studyTimer); studyTimer = null; ts.textContent = "Time's up"; }
+        }, 1000);
+      });
+      $("#tReset").addEventListener("click", function () {
+        if (studyTimer) clearInterval(studyTimer);
+        studyTimer = null; timerLeft = (st.minutes || 45) * 60; show(); ts.textContent = "Start timer";
+      });
+    }
+    paintGate();
+  };
+
+  // Today: a nudge toward the next stop in each track.
+  function studyTeaser() {
+    if (!STUDY) return "";
+    var rows = TRACKS.map(function (t) {
+      var nx = nextStop(t);
+      if (!nx) return "<li>" + esc(STUDY[t].title) + ": trail complete</li>";
+      return "<li>" + esc(STUDY[t].title) + ": " + (nx.stop.ready ? '<a href="#study/' + esc(nx.stop.id) + '">' + esc(nx.stop.title) + "</a>" : esc(nx.stop.title) + " (being written)") + "</li>";
+    }).join("");
+    var k = studyState().streak, alive = k.last != null && k.last >= dayIndex() - 1 && k.count;
+    return '<div class="sketch card teaser study-teaser"><div><p class="k" style="margin:0">Continue studying</p>' +
+      '<ul class="next-list">' + rows + "</ul>" + (alive ? '<p class="note" style="margin:0">' + plural(k.count, "day") + " study streak</p>" : "") + "</div>" +
+      '<a class="btn sketch primary" href="#study">Study</a></div>';
+  }
+
+  // You: move progress between browsers with a copy-paste code.
+  function studyProgressCard() {
+    var ss = studyState(), n = Object.keys(ss.done).length;
+    return '<div class="sketch card"><p style="margin:0 0 .3rem;font-weight:600">Study progress</p>' +
+      '<p class="muted" style="margin:0 0 .6rem">' + plural(n, "stop") + " done · " + plural(ss.streak.count, "day") + " streak · best " + plural(ss.streak.best || 0, "day") + "</p>" +
+      '<p class="note" style="margin:0 0 .6rem">Progress is saved in this browser only. To carry it to another device, copy this code there and paste it into Import.</p>' +
+      '<label class="field"><span>Your progress code</span><textarea id="studyCode" rows="3" readonly></textarea></label>' +
+      '<div class="row"><button class="btn sketch small" type="button" id="studyCopy">Copy code</button><span class="note" id="studyCopyMsg" role="status"></span></div>' +
+      '<label class="field" style="margin-top:1rem"><span>Import a code from another device</span><textarea id="studyImport" rows="3"></textarea></label>' +
+      '<div class="row"><button class="btn sketch small" type="button" id="studyImportBtn">Import</button><span class="note" id="studyImportMsg" role="status"></span></div></div>';
+  }
+  function bindStudyProgress() {
+    var code = $("#studyCode");
+    if (!code) return;
+    code.value = btoa(unescape(encodeURIComponent(JSON.stringify(studyState()))));
+    $("#studyCopy").addEventListener("click", function () {
+      code.select();
+      var ok = function () { $("#studyCopyMsg").textContent = "Copied."; };
+      if (navigator.clipboard) navigator.clipboard.writeText(code.value).then(ok, function () { $("#studyCopyMsg").textContent = "Select the code and copy it."; });
+      else { try { document.execCommand("copy"); ok(); } catch (e) {} }
+    });
+    $("#studyImportBtn").addEventListener("click", function () {
+      var msg = $("#studyImportMsg");
+      try {
+        var x = JSON.parse(decodeURIComponent(escape(atob($("#studyImport").value.trim()))));
+        if (!x || typeof x.done !== "object") throw new Error("bad");
+        var ss = studyState();
+        Object.keys(x.done).forEach(function (id) { if (typeof x.done[id] === "string" && (!ss.done[id] || x.done[id] < ss.done[id])) ss.done[id] = x.done[id]; });
+        Object.keys(x.quiz || {}).forEach(function (id) { var v = +x.quiz[id]; if (v >= 0 && !(ss.quiz[id] >= v)) ss.quiz[id] = v; });
+        Object.keys(x.ticks || {}).forEach(function (id) {
+          var t = x.ticks[id]; if (!t || typeof t !== "object") return;
+          var mine = ss.ticks[id] || (ss.ticks[id] = {});
+          Object.keys(t).forEach(function (k) { if (t[k]) mine[k] = 1; });
+        });
+        if (x.streak && (x.streak.best || 0) > (ss.streak.best || 0)) ss.streak.best = x.streak.best;
+        if (x.streak && x.streak.last != null && (ss.streak.last == null || x.streak.last > ss.streak.last)) { ss.streak.last = x.streak.last; ss.streak.count = x.streak.count; }
+        save();
+        msg.textContent = "Imported. You now have " + plural(Object.keys(ss.done).length, "stop") + " done.";
+        code.value = btoa(unescape(encodeURIComponent(JSON.stringify(ss))));
+      } catch (e) { msg.textContent = "That code didn't work. Copy it again from the other device."; }
+    });
+  }
 
   // ------------------------------------------------------------ games
 
@@ -864,9 +1188,12 @@
   function start() {
     Promise.all([
       fetch("data/digest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch("data/gita.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+      fetch("data/gita.json").then(function (r) { return r.json(); }).catch(function () { return null; }),
+      Promise.all(["dsa", "sd"].map(function (t) {
+        return fetch("data/study/" + t + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      })).then(function (a) { return { dsa: a[0], sd: a[1] }; }).catch(function () { return null; })
     ]).then(function (res) {
-      DATA = res[0]; GITA = res[1];
+      DATA = res[0]; GITA = res[1]; STUDY = res[2];
       DATA.games.shuffle = DATA.games.shuffle.slice(0, 2);  // two words a day, even from older builds
       // "New since your last visit": compare with the previous day's visit, not the last page load.
       var d = today();

@@ -20,6 +20,13 @@ Live at **https://ankitakulkarnigit.github.io/morning-digest/**
 - **Two small daily puzzles.** A mini crossword and a word shuffle. On days with an API key, Claude picks
   the words and writes the clues from that day's stories, and a small Python layout engine fits them into
   a grid. Solve both for a streak.
+- **A study trail for DSA and system design.** The Study tab walks two tracks one stop at a time:
+  each lesson has a short explainer, a code template or design checklist, practice problems (mostly
+  from the S30 curriculum, linked to LeetCode) and a four-question quiz. The next stop opens only after
+  you pass the quiz and tick the core problem; every few stops is a timed checkpoint with a self-scored
+  rubric. Lessons live in [`data/study/`](data/study) and are written once, not regenerated daily.
+  Progress is kept in your browser (the lock is honour-system); the You tab has a code to copy it to
+  another device.
 
 ## How it fits together
 
